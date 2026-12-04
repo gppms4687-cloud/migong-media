@@ -46,6 +46,9 @@ def main(argv=None) -> int:
     sub.add_parser("limits")
     sub.add_parser("whoami")
     sub.add_parser("recent")
+    sub.add_parser("threads-auth-url")
+    ta = sub.add_parser("threads-auth-exchange")
+    ta.add_argument("code")
     sub.add_parser("refresh-tokens")
     sub.add_parser("auth-url")
     sub.add_parser("auth-exchange").add_argument("code")
@@ -102,6 +105,29 @@ def main(argv=None) -> int:
         print(f"✅ 연결 성공: @{me.get('username')} (ID {me.get('user_id') or me.get('id')}, 유형 {me.get('account_type', '-')})")
         if s.ig_user_id and str(me.get("user_id") or me.get("id")) != str(s.ig_user_id):
             print("⚠️ .env 의 IG_USER_ID 가 응답 ID와 다릅니다. 위 ID로 바꿔 주세요.")
+        if s.threads_token:
+            th = ThreadsClient(s.threads_base, s.threads_token, s.threads_user_id, dry_run=False)
+            tme = th._req("GET", "me", {"fields": "id,username"})
+            print(f"✅ 스레드 연결 성공: @{tme.get('username')} (ID {tme.get('id')})")
+        else:
+            print("스레드: 토큰 없음 (아직 연결 안 함)")
+    elif args.cmd in ("threads-auth-url", "threads-auth-exchange"):
+        import os
+
+        from .api import ThreadsLogin
+
+        need = [k for k in ("THREADS_APP_ID", "THREADS_APP_SECRET", "THREADS_REDIRECT_URI") if not os.environ.get(k)]
+        if need:
+            sys.exit(f".env 에 {', '.join(need)} 를 먼저 넣어 주세요 (Meta 앱 → 사용 사례 → Threads API → 설정)")
+        login = ThreadsLogin(os.environ["THREADS_APP_ID"], os.environ["THREADS_APP_SECRET"], os.environ["THREADS_REDIRECT_URI"])
+        if args.cmd == "threads-auth-url":
+            print("이 주소를 브라우저에서 열고 '허용'을 누른 뒤, 이동한 주소의 code= 뒤 값을 복사하세요:\n" + login.authorize_url())
+        else:
+            res = login.exchange(args.code)
+            target = C.ROOT / ".tokens.refreshed"
+            target.write_text(f"THREADS_ACCESS_TOKEN={res['access_token']}\nTHREADS_USER_ID={res['user_id']}\n", encoding="utf-8")
+            target.chmod(0o600)
+            print(f"스레드 장기 토큰 발급 완료 (약 {int(res.get('expires_in') or 0) // 86400}일). {target.name} 의 두 줄을 .env 와 GitHub Secrets 에 옮기고 파일은 지우세요.")
     elif args.cmd == "recent":
         # 읽기 전용: 최근 게시물 10개 (중복 게시 방지 확인용)
         ig = InstagramClient(s.ig_base, s.ig_token, s.ig_user_id, dry_run=False)

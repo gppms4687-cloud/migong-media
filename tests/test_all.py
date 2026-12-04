@@ -182,3 +182,9 @@ def test_story_dry_run(post_dir):
     pipeline.build(post_dir)
     assert (post_dir / "out" / "story.jpg").exists()
     assert "ig_story" in pipeline.publish_post(post_dir, C.Settings(), dry_run=True)
+
+
+def test_threads_raw_text():
+    from insta_auto.captions import build_threads_text
+    text, topic = build_threads_text({"text": "반찬 칸 정리했어요✨\n저장해두셨다가 꺼내보세요🙌\n#유아반찬 #냉장고정리"}, False)
+    assert topic == "유아반찬" and text.startswith("반찬 칸")

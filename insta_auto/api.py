@@ -241,6 +241,44 @@ InstagramClient.story_video_container = _story_video_container
 InstagramClient.conversations = _conversations
 
 
+class ThreadsLogin:
+    """스레드 토큰 발급 도우미 (Threads API 공식 문서: Get Access Tokens and Permissions).
+    ① threads.net/oauth/authorize 에서 허용 → 리디렉트 주소의 ?code=... 복사 (1시간·1회용)
+    ② code → 단기 토큰 (POST graph.threads.net/oauth/access_token)
+    ③ 단기 → 장기 60일 (GET graph.threads.net/access_token, grant_type=th_exchange_token)
+    """
+
+    SCOPES = "threads_basic,threads_content_publish"
+
+    def __init__(self, app_id: str, app_secret: str, redirect_uri: str, session=None):
+        self.app_id, self.secret, self.redirect = app_id, app_secret, redirect_uri
+        self.http = session or requests.Session()
+
+    def authorize_url(self) -> str:
+        from urllib.parse import urlencode
+
+        return "https://threads.net/oauth/authorize?" + urlencode({
+            "client_id": self.app_id, "redirect_uri": self.redirect,
+            "response_type": "code", "scope": self.SCOPES})
+
+    def exchange(self, code: str) -> dict:
+        code = code.split("#")[0].strip()
+        r = self.http.post("https://graph.threads.net/oauth/access_token", data={
+            "client_id": self.app_id, "client_secret": self.secret, "grant_type": "authorization_code",
+            "redirect_uri": self.redirect, "code": code}, timeout=60)
+        short = r.json()
+        if r.status_code >= 400 or "access_token" not in short:
+            raise ApiError(f"code 교환 실패: {short.get('error_message') or short}")
+        r2 = self.http.get("https://graph.threads.net/access_token", params={
+            "grant_type": "th_exchange_token", "client_secret": self.secret,
+            "access_token": short["access_token"]}, timeout=60)
+        long = r2.json()
+        if r2.status_code >= 400 or "access_token" not in long:
+            raise ApiError(f"장기 토큰 교환 실패: {long.get('error', long)}")
+        return {"access_token": long["access_token"], "expires_in": long.get("expires_in"),
+                "user_id": short.get("user_id")}
+
+
 class InstagramLogin:
     """인스타그램 로그인 방식 토큰 발급 도우미 (공식 Business Login 문서의 3단계).
     ① 승인 URL을 브라우저로 열어 허용 → 리디렉트 주소의 ?code=... 복사 (1시간 유효, 1회용)

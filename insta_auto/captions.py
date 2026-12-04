@@ -61,6 +61,15 @@ def build_threads_text(t: dict, coupang: bool = False) -> tuple[str, str | None]
     본문(선택), 해시태그 3~5개.
     반환: (본문, topic_tag)  — 스레드 API는 게시물당 토픽 태그 1개만 인정하므로 첫 해시태그를 topic_tag로 보낸다.
     """
+    if t.get("text"):  # GPT가 쓴 스레드 본문을 그대로 쓰는 경우 (2026-12-05)
+        text = t["text"].strip()
+        if coupang and C.COUPANG_DISCLOSURE not in text:
+            text += "\n\n" + C.COUPANG_DISCLOSURE
+        if threads_len(text) > C.THREADS_TEXT_MAX:
+            raise RuleError(f"스레드 본문은 500자 이하 (현재 약 {threads_len(text)}자)")
+        tags = re.findall(r"#([^\s#]+)", text) or [h.lstrip("#") for h in t.get("hashtags", [])]
+        topic = re.sub(r"[.&]", "", tags[0])[:50] if tags else None
+        return text, topic
     first = t["title"].strip()
     if not first.endswith("정리했어요✨"):
         first = re.sub(r"\s*$", "", first) + " 정리했어요✨"

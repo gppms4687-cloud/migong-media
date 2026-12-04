@@ -206,7 +206,9 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True) -> dict:
             st[pid] = done
             _save_state(st)
 
-    if "threads" not in done and post.get("threads", {}).get("enabled", True):
+    if "threads" not in done and post.get("threads", {}).get("enabled", True) and not s.threads_token and not dry_run:
+        log.warning("스레드 토큰(THREADS_ACCESS_TOKEN)이 없어 스레드 게시는 건너뜁니다.")
+    elif "threads" not in done and post.get("threads", {}).get("enabled", True):
         text, topic = build_threads_text(post["threads"], coupang)
         imgs = urls[: C.THREADS_CAROUSEL_MAX]
         if len(imgs) >= 2:
