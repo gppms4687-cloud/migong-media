@@ -27,6 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg   # 릴스 메타데이터 검사(ffprobe)용
       - run: pip install -r requirements.txt
       - name: 예약 게시 (approved=true 이고 시간이 된 게시물만)
         env:
