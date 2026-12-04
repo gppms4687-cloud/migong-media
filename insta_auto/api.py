@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -139,8 +140,26 @@ class InstagramClient(_Client):
                 raise ApiError(f"컨테이너 처리 대기 시간 초과: {st}")
             time.sleep(every_s)
 
-    def publish(self, creation_id: str) -> str:
-        return self._req("POST", f"{self.uid}/media_publish", {"creation_id": creation_id})["id"]
+    def publish(self, creation_id: str, caption: str | None = None, media_type: str | None = None) -> str:
+        try:
+            return self._req("POST", f"{self.uid}/media_publish", {"creation_id": creation_id})["id"]
+        except ApiError as e:
+            # 실제 관찰(2026-12-04 두 번): 신규 앱은 media_publish가 403 code 4(호출 한도)를 돌려줘도
+            # 게시는 이미 된 경우가 있다 → 중복 게시를 막기 위해 최근 게시물에서 같은 캡션을 찾아 본다.
+            if "code 4" not in str(e) or not caption:
+                raise
+            time.sleep(30)
+            recent = self._req("GET", f"{self.uid}/media", {"fields": "id,caption,timestamp,media_type", "limit": 5})
+            head = caption.strip().splitlines()[0]
+            for m in recent.get("data", []):
+                if media_type and m.get("media_type") != media_type:
+                    continue
+                if (m.get("caption") or "").strip().splitlines()[:1] == [head]:
+                    ts = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+                    if datetime.now(timezone.utc) - ts < timedelta(minutes=15):
+                        log.warning("⚠️ 게시 응답은 한도 오류였지만 실제로 게시됨을 확인했습니다 (id %s)", m["id"])
+                        return m["id"]
+            raise
 
     def publishing_usage(self) -> dict:
         return self._req("GET", f"{self.uid}/content_publishing_limit", {"fields": "quota_usage,config"})

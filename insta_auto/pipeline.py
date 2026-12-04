@@ -155,7 +155,7 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True) -> dict:
                 done["_ig_carousel_container"] = cid
                 st[pid] = done
                 _save_state(st)
-        done["ig_carousel"] = ig.publish(cid)
+        done["ig_carousel"] = ig.publish(cid, caption, "CAROUSEL_ALBUM")
         if not dry_run:
             st[pid] = done
             _save_state(st)
@@ -172,7 +172,7 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True) -> dict:
                 done["_ig_reel_container"] = rid
                 st[pid] = done
                 _save_state(st)
-        done["ig_reel"] = ig.publish(rid)
+        done["ig_reel"] = ig.publish(rid, caption, "VIDEO")
         if not dry_run:
             st[pid] = done
             _save_state(st)
