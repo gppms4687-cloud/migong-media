@@ -1,0 +1,226 @@
+"""게시물 1건 = content/<폴더>/post.json.
+
+build   : 원본 메타데이터 제거 → 캐러셀/릴스 렌더링 → 캡션·스레드 본문 생성 → out/ 에 저장
+check   : 규칙 검사 (크기, 장수, 캡션 4줄, 해시태그 3~5, ALT, 출처, 메타데이터 잔존 여부, 업로드 시간)
+publish : approved=true 이고 예약 시간이 된 게시물만 인스타(캐러셀+릴스)·스레드에 게시
+"""
+from __future__ import annotations
+
+import json
+import logging
+from datetime import datetime, timedelta
+from pathlib import Path
+
+from PIL import Image
+
+from . import config as C
+from .api import InstagramClient, ThreadsClient
+from .captions import build_ig_caption, build_threads_text, check_alt
+from .hosting import MediaHost
+from .metadata import image_metadata_report, strip_image, video_metadata_report
+from .extras import check_coupang, render_inpock_thumb, render_story, write_inpock_sheet
+from .render import render_carousel, render_reel, reel_subtitles
+
+log = logging.getLogger("insta_auto")
+STATE = C.ROOT / "state" / "published.json"
+
+
+def load_post(post_dir: Path) -> dict:
+    return json.loads((post_dir / "post.json").read_text(encoding="utf-8"))
+
+
+def slot_time(post: dict) -> datetime:
+    dt = datetime.strptime(post["slot"], "%Y-%m-%d %H:%M").replace(tzinfo=C.KST)
+    if dt.strftime("%H:%M") not in C.UPLOAD_SLOTS_KST:
+        raise ValueError(f"업로드 시간은 {C.UPLOAD_SLOTS_KST} 중 하나여야 합니다: {post['slot']}")
+    return dt
+
+
+# ── build ────────────────────────────────────────────────
+def build(post_dir: Path) -> Path:
+    post = load_post(post_dir)
+    out = post_dir / "out"
+    clean = out / "clean_src"
+    # 1) 원본 사진의 EXIF/XMP/ICC/GPS 제거본을 만들어 그것만 사용
+    for s in post["slides"]:
+        if s.get("image"):
+            src = post_dir / s["image"]
+            dst = clean / (Path(s["image"]).stem + ".jpg")
+            strip_image(src, dst)
+            s["image"] = str(dst.relative_to(post_dir))
+    # 2) 캐러셀
+    slides = render_carousel(post, post_dir, out)
+    # 3) 릴스 (같은 주제, 번호 자막)
+    reel_cfg = post.get("reel", {})
+    if reel_cfg.get("enabled", True):
+        render_reel(slides, reel_subtitles(post), out / "reel.mp4", reel_cfg.get("seconds_per_slide", 3.0))
+    # 3-1) 스토리 9:16 (선택)
+    if post.get("story", {}).get("enabled"):
+        render_story(slides[0], out / "story.jpg", post["story"].get("text"))
+    # 4) 글
+    coupang = post.get("coupang", {}).get("enabled", False)
+    if coupang:  # 인포크 수동 등록용 900x900 썸네일 + 체크리스트
+        items = post["coupang"].get("items") or []
+        thumbs = [render_inpock_thumb(post_dir / it["image"], out / f"inpock_{i + 1}.jpg")
+                  for i, it in enumerate(items) if it.get("image")]
+        write_inpock_sheet(post, out, thumbs)
+    (out / "caption.txt").write_text(build_ig_caption(post["caption"], coupang), encoding="utf-8")
+    text, topic = build_threads_text(post["threads"], coupang)
+    (out / "threads.txt").write_text(text + f"\n\n[topic_tag: {topic}]", encoding="utf-8")
+    log.info("빌드 완료: %s", out)
+    return out
+
+
+# ── check ────────────────────────────────────────────────
+def check(post_dir: Path) -> list[str]:
+    """문제 목록 반환 (빈 리스트면 통과). 육안 검수는 사람이 out/ 폴더를 열어 직접 한다."""
+    post = load_post(post_dir)
+    out = post_dir / "out"
+    problems: list[str] = []
+    try:
+        slot_time(post)
+    except Exception as e:
+        problems.append(str(e))
+    slides = sorted(out.glob("slide_*.jpg"))
+    if not C.CAROUSEL_ITEMS_MIN <= len(slides) <= C.CAROUSEL_ITEMS_MAX:
+        problems.append(f"캐러셀 장수 {len(slides)} (규칙: {C.CAROUSEL_ITEMS_MIN}~{C.CAROUSEL_ITEMS_MAX}장)")
+    for p in slides:
+        with Image.open(p) as im:
+            if im.size != C.CAROUSEL_SIZE or im.format != "JPEG":
+                problems.append(f"{p.name}: {im.size} {im.format} (1080x1080 JPEG 필요)")
+        if (rep := image_metadata_report(p)):
+            problems.append(f"{p.name}: 메타데이터 남음 {rep}")
+    alts = [s.get("alt") for s in post["slides"]]
+    for i, a in enumerate(alts, 1):
+        try:
+            check_alt(a or "")
+        except Exception as e:
+            problems.append(f"{i}번 슬라이드 ALT: {e}")
+    reel = out / "reel.mp4"
+    if post.get("reel", {}).get("enabled", True):
+        if not reel.exists():
+            problems.append("reel.mp4 없음 (build 먼저 실행)")
+        elif (tags := video_metadata_report(reel)):
+            problems.append(f"reel.mp4 메타데이터 남음: {tags}")
+    try:
+        build_ig_caption(post["caption"], post.get("coupang", {}).get("enabled", False))
+        build_threads_text(post["threads"], post.get("coupang", {}).get("enabled", False))
+    except Exception as e:
+        problems.append(str(e))
+    cp = post.get("coupang", {})
+    if cp.get("enabled"):
+        for it in cp.get("items") or [{"link": cp.get("partners_link")}]:
+            problems += check_coupang(it.get("link"))
+    if post.get("location"):
+        problems.append("규칙상 위치태그는 넣지 않습니다 (location 필드 제거)")
+    return problems
+
+
+# ── publish ──────────────────────────────────────────────
+def _state() -> dict:
+    return json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+
+
+def _save_state(st: dict) -> None:
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True) -> dict:
+    post = load_post(post_dir)
+    out = post_dir / "out"
+    pid = post_dir.name
+    st = _state()
+    done = st.get(pid, {})
+    coupang = post.get("coupang", {}).get("enabled", False)
+    ai = post.get("ai_generated")  # 실사풍 AI 이미지면 true → is_ai_generated 로 전달
+    host = MediaHost(s, dry_run)
+    ig = InstagramClient(s.ig_base, s.ig_token, s.ig_user_id, dry_run)
+    th = ThreadsClient(s.threads_base, s.threads_token, s.threads_user_id, dry_run)
+    slides = sorted(out.glob("slide_*.jpg"))
+    urls = [host.url_for(p, f"{pid}/{p.name}") for p in slides]
+    alts = [s_.get("alt") for s_ in post["slides"]]
+    caption = (out / "caption.txt").read_text(encoding="utf-8")
+
+    if "ig_carousel" not in done:
+        # 지난번에 만든 컨테이너(24시간 유효)가 있으면 다시 만들지 않고 그것으로 게시만 재시도 → 호출 수 절약
+        cid = done.get("_ig_carousel_container")
+        if not cid:
+            kids = [ig.image_container(u, alt_text=a, carousel_item=True) for u, a in zip(urls, alts)]
+            for k in kids:
+                ig.wait_ready(k, every_s=15, first_wait_s=10)
+            cid = ig.carousel_container(kids, caption, ai)
+            ig.wait_ready(cid, every_s=15, first_wait_s=10)
+            if not dry_run:
+                done["_ig_carousel_container"] = cid
+                st[pid] = done
+                _save_state(st)
+        done["ig_carousel"] = ig.publish(cid)
+        if not dry_run:
+            st[pid] = done
+            _save_state(st)
+
+    reel = out / "reel.mp4"
+    if reel.exists() and post.get("reel", {}).get("enabled", True) and "ig_reel" not in done:
+        # 1:1 슬라이드를 릴스 표지로 쓰면 9:16에서 잘리므로, 지정한 9:16 표지가 있을 때만 사용
+        cover = post.get("reel", {}).get("cover_url")
+        rid = done.get("_ig_reel_container")
+        if not rid:
+            rid = ig.reel_container_resumable(reel, caption, cover_url=cover, ai_generated=ai)
+            ig.wait_ready(rid, timeout_s=900, every_s=30, first_wait_s=30)
+            if not dry_run:
+                done["_ig_reel_container"] = rid
+                st[pid] = done
+                _save_state(st)
+        done["ig_reel"] = ig.publish(rid)
+        if not dry_run:
+            st[pid] = done
+            _save_state(st)
+
+    story = out / "story.jpg"
+    if story.exists() and post.get("story", {}).get("enabled") and "ig_story" not in done:
+        sid = ig.story_container(host.url_for(story, f"{pid}/story.jpg"))
+        ig.wait_ready(sid)
+        done["ig_story"] = ig.publish(sid)
+        if not dry_run:
+            st[pid] = done
+            _save_state(st)
+
+    if "threads" not in done and post.get("threads", {}).get("enabled", True):
+        text, topic = build_threads_text(post["threads"], coupang)
+        imgs = urls[: C.THREADS_CAROUSEL_MAX]
+        if len(imgs) >= 2:
+            kids = [th.image_container(u, carousel_item=True) for u in imgs]
+            for k in kids:
+                th.wait_ready(k)
+            cid = th.carousel_container(kids, text, topic)
+        else:
+            cid = th.image_container(imgs[0], text=text, topic_tag=topic)
+        th.wait_ready(cid)
+        done["threads"] = th.publish(cid)
+        if not dry_run:
+            st[pid] = done
+            _save_state(st)
+
+    done["_calls"] = len(ig.calls) + len(th.calls)
+    return done
+
+
+def due_posts(content_dir: Path, now: datetime, grace: timedelta = timedelta(hours=3)) -> list[Path]:
+    """approved=true, 예약시간 ≤ 현재 < 예약시간+grace, 아직 게시 안 된 것.
+    GitHub Actions 예약 실행은 몇 분~수십 분 늦을 수 있어 grace를 둔다."""
+    st = _state()
+    due = []
+    for pj in sorted(content_dir.glob("*/post.json")):
+        post = json.loads(pj.read_text(encoding="utf-8"))
+        if not post.get("approved"):
+            continue
+        try:
+            t = slot_time(post)
+        except ValueError as e:  # 지금 규칙에 없는 시간대 게시물은 건너뛰고 기록만
+            log.warning("건너뜀 %s: %s", pj.parent.name, e)
+            continue
+        done = st.get(pj.parent.name, {})
+        if t <= now < t + grace and not {"ig_carousel", "threads"} <= done.keys():
+            due.append(pj.parent)
+    return due

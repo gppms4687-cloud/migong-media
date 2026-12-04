@@ -1,0 +1,91 @@
+"""캡션(인스타)과 스레드 본문 만들기 + 규칙 검사."""
+from __future__ import annotations
+
+import re
+
+from . import config as C
+
+
+class RuleError(ValueError):
+    pass
+
+
+def _tags(tags: list[str]) -> list[str]:
+    out = []
+    for t in tags:
+        t = t.strip().lstrip("#").replace(" ", "")
+        if t and f"#{t}" not in out:
+            out.append(f"#{t}")
+    return out
+
+
+def check_hashtags(tags: list[str]) -> list[str]:
+    tags = _tags(tags)
+    if not (C.HASHTAG_MIN <= len(tags) <= C.HASHTAG_MAX):
+        raise RuleError(f"해시태그는 {C.HASHTAG_MIN}~{C.HASHTAG_MAX}개여야 합니다. 현재 {len(tags)}개")
+    return tags
+
+
+def build_ig_caption(c: dict, coupang: bool = False) -> str:
+    """4줄 캡션: 훅 / 요약 / (빈 줄) 👉저장·공유 / 해시태그. 쿠팡 상품이면 대가성 문구를 덧붙인다."""
+    hook = c["hook"].strip()
+    summary = c["summary"].strip()
+    cta = c.get("cta", "👉 나중에 꺼내보게 저장하고, 필요한 친구에게 공유해 주세요").strip()
+    if not cta.startswith("👉"):
+        cta = "👉 " + cta
+    tags = " ".join(check_hashtags(c["hashtags"]))
+    lines = [hook, summary, cta, tags]
+    if any("\n" in x for x in lines[:3]):
+        raise RuleError("훅/요약/CTA는 각각 한 줄이어야 합니다 (캡션 4줄 규칙).")
+    caption = "\n".join(lines[:2] + [""] + lines[2:])  # 규칙: 👉 줄 위에 한 줄 띄움
+    if coupang:
+        caption += "\n\n" + C.COUPANG_DISCLOSURE + "\n🛒 제품 링크는 프로필 링크(인포크)에 모아뒀어요"
+    if len(caption) > C.IG_CAPTION_MAX:
+        raise RuleError(f"인스타 캡션은 {C.IG_CAPTION_MAX}자 이하 (현재 {len(caption)}자)")
+    return caption
+
+
+def threads_len(text: str) -> int:
+    """스레드 500자 한도: 공식 문서상 이모지는 UTF-8 바이트 수로 센다. 보수적으로 이모지를 바이트로 계산."""
+    n = 0
+    for ch in text:
+        n += len(ch.encode("utf-8")) if ord(ch) > 0xFFFF or 0x2600 <= ord(ch) <= 0x27BF else 1
+    return n
+
+
+def build_threads_text(t: dict, coupang: bool = False) -> tuple[str, str | None]:
+    """스레드 본문 (각색본).
+
+    1줄: '<주제> 정리했어요✨'
+    2줄: '저장해두셨다가 <언제> 꺼내보세요🙌'  (상품이면 인포크 안내 추가)
+    본문(선택), 해시태그 3~5개.
+    반환: (본문, topic_tag)  — 스레드 API는 게시물당 토픽 태그 1개만 인정하므로 첫 해시태그를 topic_tag로 보낸다.
+    """
+    first = t["title"].strip()
+    if not first.endswith("정리했어요✨"):
+        first = re.sub(r"\s*$", "", first) + " 정리했어요✨"
+    second = f"저장해두셨다가 {t['when'].strip()} 꺼내보세요🙌"
+    lines = [first, second]
+    if coupang:
+        lines.append("제품 링크는 프로필 인포크링크에 모아뒀어요 🔗")
+    if t.get("body"):
+        lines += ["", t["body"].strip()]
+    tags = check_hashtags(t["hashtags"])
+    lines += ["", " ".join(tags)]
+    if coupang:
+        lines += ["", C.COUPANG_DISCLOSURE]
+    text = "\n".join(lines)
+    if threads_len(text) > C.THREADS_TEXT_MAX:
+        raise RuleError(f"스레드 본문은 500자 이하 (현재 약 {threads_len(text)}자)")
+    topic = tags[0].lstrip("#")
+    topic = re.sub(r"[.&]", "", topic)[:50]
+    return text, topic
+
+
+def check_alt(alt: str) -> str:
+    alt = alt.strip()
+    if not alt:
+        raise RuleError("ALT 텍스트가 비어 있습니다 (규칙: ALT에 키워드 포함)")
+    if len(alt) > C.IG_ALT_TEXT_MAX:
+        raise RuleError(f"ALT 텍스트는 {C.IG_ALT_TEXT_MAX}자 이하")
+    return alt

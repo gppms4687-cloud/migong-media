@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+# 원본 사진(EXIF·GPS 포함 가능)은 저장소에 올리지 않는다. out/ (메타데이터 제거·검수 완료본)만 올린다.
+content/*/src/
+content/*/out/clean_src/
+.tokens.refreshed
