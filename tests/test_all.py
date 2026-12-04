@@ -72,7 +72,7 @@ def test_build_check_and_dry_run_publish(post_dir):
     assert (out / "reel.mp4").exists()
     assert [p for p in pipeline.check(post_dir) if "캐러셀 장수" not in p] == []  # 예시는 3장
     res = pipeline.publish_post(post_dir, C.Settings(), dry_run=True)
-    assert {"ig_carousel", "ig_reel", "threads"} <= res.keys()
+    assert {"ig_carousel", "ig_story_video", "threads"} <= res.keys()
     assert not pipeline.STATE.exists()  # dry-run은 기록도 남기지 않음
 
 

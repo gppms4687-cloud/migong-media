@@ -231,7 +231,13 @@ def _conversations(self: InstagramClient, limit: int = 20) -> list[dict]:
     return res.get("data", [])
 
 
+def _story_video_container(self: InstagramClient, video_url: str) -> str:
+    """스토리 영상(9:16, 60초 이하 권장). media_type=STORIES + video_url (공개 URL)."""
+    return self._req("POST", f"{self.uid}/media", {"media_type": "STORIES", "video_url": video_url})["id"]
+
+
 InstagramClient.story_container = _story_container
+InstagramClient.story_video_container = _story_video_container
 InstagramClient.conversations = _conversations
 
 

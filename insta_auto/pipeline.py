@@ -102,6 +102,15 @@ def check(post_dir: Path) -> list[str]:
             problems.append("reel.mp4 없음 (build 먼저 실행)")
         elif (tags := video_metadata_report(reel)):
             problems.append(f"reel.mp4 메타데이터 남음: {tags}")
+        elif post.get("reel", {}).get("as", "story") == "story":
+            import subprocess
+            try:
+                dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                            "default=nw=1:nk=1", str(reel)], capture_output=True, text=True).stdout)
+                if dur > 60:
+                    problems.append(f"스토리 영상은 60초 이하여야 합니다 (지금 {dur:.0f}초)")
+            except (ValueError, FileNotFoundError):
+                pass
     try:
         build_ig_caption(post["caption"], post.get("coupang", {}).get("enabled", False))
         build_threads_text(post["threads"], post.get("coupang", {}).get("enabled", False))
@@ -161,7 +170,18 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True) -> dict:
             _save_state(st)
 
     reel = out / "reel.mp4"
-    if reel.exists() and post.get("reel", {}).get("enabled", True) and "ig_reel" not in done:
+    # 2026-12-05 규칙: 릴스는 여행·직접 편집 영상일 때만(reel.as="reels"). 그 외 9:16 영상은 스토리로 올린다(기본).
+    reel_as = post.get("reel", {}).get("as", "story")
+    if reel.exists() and post.get("reel", {}).get("enabled", True) and reel_as == "story" \
+            and "ig_story_video" not in done:
+        vid = ig.story_video_container(host.url_for(reel, f"{pid}/reel.mp4"))
+        ig.wait_ready(vid, timeout_s=900, every_s=30, first_wait_s=30)
+        done["ig_story_video"] = ig.publish(vid)
+        if not dry_run:
+            st[pid] = done
+            _save_state(st)
+
+    if reel.exists() and post.get("reel", {}).get("enabled", True) and reel_as == "reels" and "ig_reel" not in done:
         # 1:1 슬라이드를 릴스 표지로 쓰면 9:16에서 잘리므로, 지정한 9:16 표지가 있을 때만 사용
         cover = post.get("reel", {}).get("cover_url")
         rid = done.get("_ig_reel_container")

@@ -32,7 +32,8 @@
   ],
   "reel": {
     "enabled": true,
-    "prebuilt": true
+    "prebuilt": true,
+    "as": "reels"
   },
   "caption": {
     "hook": "아이 낮잠이 끝났는데, 서울 겨울축제는 지금 어디로 가면 좋을까요? ❄️",
