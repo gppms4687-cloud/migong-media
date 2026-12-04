@@ -45,6 +45,7 @@ def main(argv=None) -> int:
     d.add_argument("--content", type=Path, default=C.ROOT / "content")
     sub.add_parser("limits")
     sub.add_parser("whoami")
+    sub.add_parser("recent")
     sub.add_parser("refresh-tokens")
     sub.add_parser("auth-url")
     sub.add_parser("auth-exchange").add_argument("code")
@@ -101,6 +102,13 @@ def main(argv=None) -> int:
         print(f"✅ 연결 성공: @{me.get('username')} (ID {me.get('user_id') or me.get('id')}, 유형 {me.get('account_type', '-')})")
         if s.ig_user_id and str(me.get("user_id") or me.get("id")) != str(s.ig_user_id):
             print("⚠️ .env 의 IG_USER_ID 가 응답 ID와 다릅니다. 위 ID로 바꿔 주세요.")
+    elif args.cmd == "recent":
+        # 읽기 전용: 최근 게시물 10개 (중복 게시 방지 확인용)
+        ig = InstagramClient(s.ig_base, s.ig_token, s.ig_user_id, dry_run=False)
+        res = ig._req("GET", f"{s.ig_user_id}/media", {"fields": "id,media_type,media_product_type,timestamp,caption", "limit": 10})
+        for m in res.get("data", []):
+            cap = (m.get("caption") or "").splitlines()[0][:40] if m.get("caption") else ""
+            print(f"- {m.get('timestamp')} {m.get('media_product_type') or ''}/{m.get('media_type')} id={m.get('id')} | {cap}")
     elif args.cmd == "refresh-tokens":
         # 새 토큰은 화면에 찍지 않고 .tokens.refreshed 파일(저장소 제외, 본인만 읽기)에만 저장한다.
         target = C.ROOT / ".tokens.refreshed"

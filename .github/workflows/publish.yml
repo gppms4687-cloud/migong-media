@@ -10,7 +10,12 @@ on:
     - cron: "30,50 4 * * *"   # 13:30 KST
     - cron: "30,50 7 * * *"   # 16:30 KST
     - cron: "30,50 10 * * *"  # 19:30 KST
-  workflow_dispatch: {}        # 수동 실행 버튼
+  workflow_dispatch:           # 수동 실행 버튼
+    inputs:
+      post:
+        description: "특정 게시물 폴더만 지금 바로 게시 (예: content/2026-12-04_1930_family-fridge-guide). 비우면 예약 시간 기준"
+        required: false
+        default: ""
 
 permissions:
   contents: write              # 게시 기록(state/published.json) 커밋용
@@ -40,8 +45,11 @@ jobs:
           PUBLIC_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
           # 저장소 Variables에 LIVE_PUBLISH=yes 를 넣기 전까지는 dry-run만 돈다
           LIVE_PUBLISH: ${{ vars.LIVE_PUBLISH || 'no' }}
+          POST: ${{ github.event.inputs.post }}
         run: |
-          if [ "$LIVE_PUBLISH" = "yes" ]; then python -m insta_auto due --live; else python -m insta_auto due; fi
+          if [ -n "$POST" ]; then
+            if [ "$LIVE_PUBLISH" = "yes" ]; then python -m insta_auto publish "$POST" --live; else python -m insta_auto publish "$POST"; fi
+          elif [ "$LIVE_PUBLISH" = "yes" ]; then python -m insta_auto due --live; else python -m insta_auto due; fi
       - name: 게시 기록 저장
         if: always()
         run: |
@@ -60,7 +68,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python -m insta_auto whoami
+      - run: python -m insta_auto whoami && python -m insta_auto recent
         env:
           IG_LOGIN_TYPE: ${{ vars.IG_LOGIN_TYPE || 'instagram' }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
