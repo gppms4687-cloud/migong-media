@@ -194,7 +194,9 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True) -> dict:
         cover = post.get("reel", {}).get("cover_url")
         rid = done.get("_ig_reel_container")
         if not rid:
-            rid = ig.reel_container_resumable(reel, caption, cover_url=cover, ai_generated=ai)
+            rid = ig.reel_container_resumable(reel, caption, cover_url=cover, ai_generated=ai,
+                                               # 2026-12-05 사용자 요청: 릴스는 프로필 기본 그리드에 안 보이게(릴스 탭에만)
+                                               share_to_feed=post.get("reel", {}).get("share_to_feed", False))
             ig.wait_ready(rid, timeout_s=900, every_s=30, first_wait_s=30)
             if not dry_run:
                 done["_ig_reel_container"] = rid
