@@ -82,7 +82,10 @@ def check(post_dir: Path) -> list[str]:
     except Exception as e:
         problems.append(str(e))
     slides = sorted(out.glob("slide_*.jpg"))
-    if not C.CAROUSEL_ITEMS_MIN <= len(slides) <= C.CAROUSEL_ITEMS_MAX:
+    if post.get("feed_format") == "single_image":
+        if len(slides) != 1 or len(post["slides"]) != 1:
+            problems.append("단일 이미지 게시물은 피드 사진과 ALT가 각각 한 개여야 합니다.")
+    elif not C.CAROUSEL_ITEMS_MIN <= len(slides) <= C.CAROUSEL_ITEMS_MAX:
         problems.append(f"캐러셀 장수 {len(slides)} (규칙: {C.CAROUSEL_ITEMS_MIN}~{C.CAROUSEL_ITEMS_MAX}장)")
     for p in slides:
         with Image.open(p) as im:
@@ -151,20 +154,25 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True) -> dict:
     alts = [s_.get("alt") for s_ in post["slides"]]
     caption = (out / "caption.txt").read_text(encoding="utf-8")
 
-    if "ig_carousel" not in done:
-        # 지난번에 만든 컨테이너(24시간 유효)가 있으면 다시 만들지 않고 그것으로 게시만 재시도 → 호출 수 절약
-        cid = done.get("_ig_carousel_container")
+    single = post.get("feed_format") == "single_image"
+    feed_key = "ig_image" if single else "ig_carousel"
+    container_key = "_ig_image_container" if single else "_ig_carousel_container"
+    if feed_key not in done:
+        cid = done.get(container_key)
         if not cid:
-            kids = [ig.image_container(u, alt_text=a, carousel_item=True) for u, a in zip(urls, alts)]
-            for k in kids:
-                ig.wait_ready(k, every_s=15, first_wait_s=10)
-            cid = ig.carousel_container(kids, caption, ai)
+            if single:
+                cid = ig.image_container(urls[0], alt_text=alts[0], caption=caption, ai_generated=ai)
+            else:
+                kids = [ig.image_container(u, alt_text=a, carousel_item=True) for u, a in zip(urls, alts)]
+                for k in kids:
+                    ig.wait_ready(k, every_s=15, first_wait_s=10)
+                cid = ig.carousel_container(kids, caption, ai)
             ig.wait_ready(cid, every_s=15, first_wait_s=10)
             if not dry_run:
-                done["_ig_carousel_container"] = cid
+                done[container_key] = cid
                 st[pid] = done
                 _save_state(st)
-        done["ig_carousel"] = ig.publish(cid, caption, "CAROUSEL_ALBUM")
+        done[feed_key] = ig.publish(cid, caption, "IMAGE" if single else "CAROUSEL_ALBUM")
         if not dry_run:
             st[pid] = done
             _save_state(st)
@@ -246,6 +254,7 @@ def due_posts(content_dir: Path, now: datetime, grace: timedelta = timedelta(hou
             log.warning("건너뜀 %s: %s", pj.parent.name, e)
             continue
         done = st.get(pj.parent.name, {})
-        if t <= now < t + grace and not {"ig_carousel", "threads"} <= done.keys():
+        feed_key = "ig_image" if post.get("feed_format") == "single_image" else "ig_carousel"
+        if t <= now < t + grace and not {feed_key, "threads"} <= done.keys():
             due.append(pj.parent)
     return due

@@ -79,7 +79,7 @@ class InstagramClient(_Client):
             p["caption"] = caption
             if ai_generated is not None:  # 캐러셀 자식에는 is_ai_generated 사용 불가 (공식 문서)
                 p["is_ai_generated"] = str(ai_generated).lower()
-        return self._req("POST", f"{self.uid}/media", p)["id"]
+        return self._post_media_ai(p)["id"]
 
     def _post_media_ai(self, p: dict) -> dict:
         """is_ai_generated 를 이 로그인 방식이 거부하면 빼고 다시 시도하고 경고한다."""
