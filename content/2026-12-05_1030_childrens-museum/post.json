@@ -33,7 +33,7 @@
   "reel": {
     "enabled": true,
     "prebuilt": true,
-    "as": "story"
+    "as": "reels"
   },
   "caption": {
     "hook": "무료 관람인데 아기 몫도 예약해야 할까요?",

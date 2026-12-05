@@ -102,7 +102,7 @@ def check(post_dir: Path) -> list[str]:
             problems.append("reel.mp4 없음 (build 먼저 실행)")
         elif (tags := video_metadata_report(reel)):
             problems.append(f"reel.mp4 메타데이터 남음: {tags}")
-        elif post.get("reel", {}).get("as", "story") == "story":
+        elif post.get("reel", {}).get("as", "reels") == "story":
             import subprocess
             try:
                 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
@@ -170,8 +170,8 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True) -> dict:
             _save_state(st)
 
     reel = out / "reel.mp4"
-    # 2026-12-05 규칙: 릴스는 여행·직접 편집 영상일 때만(reel.as="reels"). 그 외 9:16 영상은 스토리로 올린다(기본).
-    reel_as = post.get("reel", {}).get("as", "story")
+    # 2026-12-05 오전 변경: 영상은 다시 릴스가 기본(reel.as="reels"). 스토리는 reel.as="story"일 때만.
+    reel_as = post.get("reel", {}).get("as", "reels")
     if reel.exists() and post.get("reel", {}).get("enabled", True) and reel_as == "story" \
             and "ig_story_video" not in done:
         vid = ig.story_video_container(host.url_for(reel, f"{pid}/reel.mp4"))

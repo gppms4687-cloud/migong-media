@@ -33,7 +33,7 @@
   "reel": {
     "enabled": true,
     "prebuilt": true,
-    "as": "story"
+    "as": "reels"
   },
   "caption": {
     "hook": "매트리스 소재부터 확인하셨나요?",

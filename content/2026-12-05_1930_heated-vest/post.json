@@ -33,7 +33,7 @@
   "reel": {
     "enabled": true,
     "prebuilt": true,
-    "as": "story"
+    "as": "reels"
   },
   "caption": {
     "hook": "발열조끼 위에 패딩을 여러 겹 입어도 될까요?",

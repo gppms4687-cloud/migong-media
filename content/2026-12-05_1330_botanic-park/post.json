@@ -33,7 +33,7 @@
   "reel": {
     "enabled": true,
     "prebuilt": true,
-    "as": "story"
+    "as": "reels"
   },
   "caption": {
     "hook": "오후 4시에 출발하면 온실을 볼 수 있을까요?",
