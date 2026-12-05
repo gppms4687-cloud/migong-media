@@ -106,6 +106,7 @@ def main(argv=None) -> int:
         if s.ig_user_id and str(me.get("user_id") or me.get("id")) != str(s.ig_user_id):
             print("⚠️ .env 의 IG_USER_ID 가 응답 ID와 다릅니다. 위 ID로 바꿔 주세요.")
         if s.threads_token:
+            print(f"스레드 토큰 확인: 길이 {len(s.threads_token)}자, 앞 2글자 '{s.threads_token[:2]}' (정상: TH로 시작)")
             th = ThreadsClient(s.threads_base, s.threads_token, s.threads_user_id, dry_run=False)
             tme = th._req("GET", "me", {"fields": "id,username"})
             print(f"✅ 스레드 연결 성공: @{tme.get('username')} (ID {tme.get('id')})")
