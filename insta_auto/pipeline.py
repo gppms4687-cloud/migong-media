@@ -209,20 +209,23 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True) -> dict:
     if "threads" not in done and post.get("threads", {}).get("enabled", True) and not s.threads_token and not dry_run:
         log.warning("스레드 토큰(THREADS_ACCESS_TOKEN)이 없어 스레드 게시는 건너뜁니다.")
     elif "threads" not in done and post.get("threads", {}).get("enabled", True):
-        text, topic = build_threads_text(post["threads"], coupang)
-        imgs = urls[: C.THREADS_CAROUSEL_MAX]
-        if len(imgs) >= 2:
-            kids = [th.image_container(u, carousel_item=True) for u in imgs]
-            for k in kids:
-                th.wait_ready(k)
-            cid = th.carousel_container(kids, text, topic)
-        else:
-            cid = th.image_container(imgs[0], text=text, topic_tag=topic)
-        th.wait_ready(cid)
-        done["threads"] = th.publish(cid)
-        if not dry_run:
-            st[pid] = done
-            _save_state(st)
+      try:
+          text, topic = build_threads_text(post["threads"], coupang)
+          imgs = urls[: C.THREADS_CAROUSEL_MAX]
+          if len(imgs) >= 2:
+              kids = [th.image_container(u, carousel_item=True) for u in imgs]
+              for k in kids:
+                  th.wait_ready(k)
+              cid = th.carousel_container(kids, text, topic)
+          else:
+              cid = th.image_container(imgs[0], text=text, topic_tag=topic)
+          th.wait_ready(cid)
+          done["threads"] = th.publish(cid)
+          if not dry_run:
+              st[pid] = done
+              _save_state(st)
+      except Exception as e:  # 스레드 실패가 인스타 게시를 막지 않게
+        log.warning("스레드 게시 실패(인스타는 정상): %s", e)
 
     done["_calls"] = len(ig.calls) + len(th.calls)
     return done
