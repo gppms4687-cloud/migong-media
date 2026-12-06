@@ -2,8 +2,8 @@
 
 python -m insta_auto build   content/<폴더>     # 렌더링 + 캡션 생성
 python -m insta_auto check   content/<폴더>     # 규칙 검사
-python -m insta_auto publish content/<폴더> [--live]   # 1건 게시 (기본은 dry-run)
-python -m insta_auto due [--live]               # 지금 예약시간이 된 승인 게시물 모두 게시 (스케줄러가 호출)
+python -m insta_auto publish content/<폴더> [--live]   # 로컬은 dry-run, 실게시는 GitHub Actions 전용
+python -m insta_auto due [--live]               # 로컬은 dry-run, 실게시는 GitHub Actions 전용
 python -m insta_auto limits                     # 24시간 게시 한도 사용량 조회
 python -m insta_auto refresh-tokens             # 장기 토큰 갱신 (출력만, 저장은 직접)
 python -m insta_auto reply "댓글 내용"           # 답글 초안 (게시 안 함)
@@ -25,9 +25,13 @@ from .pipeline import build, check, due_posts, publish_post
 
 
 def _live(args, s: C.Settings) -> bool:
-    """실제 게시는 --live 와 환경변수 LIVE_PUBLISH=yes 가 둘 다 있어야 한다 (이중 안전장치)."""
+    """실게시를 GitHub Actions로만 제한하고 --live + LIVE_PUBLISH=yes를 함께 확인한다."""
+    import os
+
+    if args.live and os.environ.get("GITHUB_ACTIONS") != "true":
+        sys.exit("실제 게시는 GitHub Actions에서만 허용됩니다. 저장소의 publish 워크플로를 실행하세요.")
     if args.live and not s.live_publish:
-        sys.exit("--live 를 쓰려면 환경변수 LIVE_PUBLISH=yes 도 필요합니다. (실수 방지)")
+        sys.exit("--live 를 쓰려면 GitHub 저장소 변수 LIVE_PUBLISH=yes 도 필요합니다. (실수 방지)")
     return bool(args.live and s.live_publish)
 
 
