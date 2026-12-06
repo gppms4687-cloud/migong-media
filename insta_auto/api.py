@@ -45,11 +45,16 @@ class _Client:
             raise ApiError("액세스 토큰이 없습니다 (.env 또는 GitHub Secrets 확인)")
         params["access_token"] = self.token
         url = path if path.startswith("http") else f"{self.base}/{path.lstrip('/')}"
-        for attempt in range(3):
+        # 조회(GET)는 일시적인 서버 오류 때 재시도해도 안전하지만,
+        # 게시/컨테이너 생성(POST)은 서버에서 처리된 뒤 오류 응답만 돌아올 수 있다.
+        # POST를 자동 재전송하면 동일 게시물이 두 번 올라갈 수 있으므로 절대 재시도하지 않는다.
+        attempts = 3 if method.upper() == "GET" else 1
+        for attempt in range(attempts):
             r = self.http.request(method, url, params=params, timeout=60, **kw)
             if r.status_code < 500:
                 break
-            time.sleep(5 * (attempt + 1))
+            if attempt + 1 < attempts:
+                time.sleep(5 * (attempt + 1))
         data = r.json() if r.content else {}
         if r.status_code >= 400 or "error" in data:
             err = data.get("error", {})
@@ -150,11 +155,14 @@ class InstagramClient(_Client):
                 raise
             time.sleep(30)
             recent = self._req("GET", f"{self.uid}/media", {"fields": "id,caption,timestamp,media_type", "limit": 5})
-            head = caption.strip().splitlines()[0]
+            # 첫 줄만 비교하면 같은 훅을 재사용한 다른 게시물을 오인할 수 있으므로
+            # 전체 캡션이 정확히 같은 최근 게시물만 복구 대상으로 인정한다.
+            expected = "\n".join(line.rstrip() for line in caption.strip().splitlines())
             for m in recent.get("data", []):
                 if media_type and m.get("media_type") != media_type:
                     continue
-                if (m.get("caption") or "").strip().splitlines()[:1] == [head]:
+                actual = "\n".join(line.rstrip() for line in (m.get("caption") or "").strip().splitlines())
+                if actual == expected:
                     ts = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
                     if datetime.now(timezone.utc) - ts < timedelta(minutes=15):
                         log.warning("⚠️ 게시 응답은 한도 오류였지만 실제로 게시됨을 확인했습니다 (id %s)", m["id"])
