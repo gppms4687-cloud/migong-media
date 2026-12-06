@@ -258,6 +258,9 @@ def due_posts(content_dir: Path, now: datetime, grace: timedelta = timedelta(hou
             continue
         done = st.get(pj.parent.name, {})
         feed_key = "ig_image" if post.get("feed_format") == "single_image" else "ig_carousel"
-        if t <= now < t + grace and not {feed_key, "threads"} <= done.keys():
+        required = {feed_key}
+        if post.get("threads", {}).get("enabled", True):
+            required.add("threads")
+        if t <= now < t + grace and not required <= done.keys():
             due.append(pj.parent)
     return due
