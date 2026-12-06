@@ -4,6 +4,7 @@ python -m insta_auto build   content/<폴더>     # 렌더링 + 캡션 생성
 python -m insta_auto check   content/<폴더>     # 규칙 검사
 python -m insta_auto publish content/<폴더> [--live]   # 로컬은 dry-run, 실게시는 GitHub Actions 전용
 python -m insta_auto due [--live]               # 로컬은 dry-run, 실게시는 GitHub Actions 전용
+python -m insta_auto delete-media <ID> [--live]   # 삭제도 GitHub Actions 전용
 python -m insta_auto limits                     # 24시간 게시 한도 사용량 조회
 python -m insta_auto refresh-tokens             # 장기 토큰 갱신 (출력만, 저장은 직접)
 python -m insta_auto reply "댓글 내용"           # 답글 초안 (게시 안 함)
@@ -47,6 +48,9 @@ def main(argv=None) -> int:
     d = sub.add_parser("due")
     d.add_argument("--live", action="store_true")
     d.add_argument("--content", type=Path, default=C.ROOT / "content")
+    dm = sub.add_parser("delete-media")
+    dm.add_argument("media_id")
+    dm.add_argument("--live", action="store_true")
     sub.add_parser("limits")
     sub.add_parser("whoami")
     sub.add_parser("recent")
@@ -91,6 +95,11 @@ def main(argv=None) -> int:
                 logging.exception("게시 실패 %s: %s", pd.name, e)
                 failed += 1
         return 1 if failed else 0
+    elif args.cmd == "delete-media":
+        live = _live(args, s)
+        ig = InstagramClient(s.ig_base, s.ig_token, s.ig_user_id, dry_run=not live)
+        deleted_id = ig.delete_media(args.media_id)
+        print(json.dumps({"deleted_id": deleted_id, "dry_run": not live}, ensure_ascii=False))
     elif args.cmd == "limits":
         ig = InstagramClient(s.ig_base, s.ig_token, s.ig_user_id, dry_run=False)
         th = ThreadsClient(s.threads_base, s.threads_token, s.threads_user_id, dry_run=False)
