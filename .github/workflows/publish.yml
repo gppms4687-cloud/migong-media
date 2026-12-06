@@ -16,6 +16,10 @@ on:
         description: "특정 게시물 폴더만 지금 바로 게시 (예: content/2026-12-04_1930_family-fridge-guide). 비우면 예약 시간 기준"
         required: false
         default: ""
+      delete_media_id:
+        description: "기존 Instagram 게시물을 공식 API로 삭제할 때 미디어 ID 입력. 삭제와 게시는 한 실행에서 함께 하지 않음"
+        required: false
+        default: ""
 
 permissions:
   contents: write              # 게시 기록(state/published.json) 커밋용
@@ -46,8 +50,14 @@ jobs:
           # 저장소 Variables에 LIVE_PUBLISH=yes 를 넣기 전까지는 dry-run만 돈다
           LIVE_PUBLISH: ${{ vars.LIVE_PUBLISH || 'no' }}
           POST: ${{ github.event.inputs.post }}
+          DELETE_MEDIA_ID: ${{ github.event.inputs.delete_media_id }}
         run: |
-          if [ -n "$POST" ]; then
+          if [ -n "$DELETE_MEDIA_ID" ] && [ -n "$POST" ]; then
+            echo "삭제와 게시는 별도 실행해야 합니다." >&2
+            exit 1
+          elif [ -n "$DELETE_MEDIA_ID" ]; then
+            if [ "$LIVE_PUBLISH" = "yes" ]; then python -m insta_auto delete-media "$DELETE_MEDIA_ID" --live; else python -m insta_auto delete-media "$DELETE_MEDIA_ID"; fi
+          elif [ -n "$POST" ]; then
             if [ "$LIVE_PUBLISH" = "yes" ]; then python -m insta_auto publish "$POST" --live; else python -m insta_auto publish "$POST"; fi
           elif [ "$LIVE_PUBLISH" = "yes" ]; then python -m insta_auto due --live; else python -m insta_auto due; fi
       - name: 게시 기록 저장
