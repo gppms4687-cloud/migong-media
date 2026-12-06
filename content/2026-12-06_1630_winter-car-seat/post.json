@@ -1,0 +1,37 @@
+{
+  "_설명": "GPT 작업물 migong-content-topics/posts/2026-12-06-winter-car-seat 검수 후 등록.",
+  "slot": "2026-12-06 16:30",
+  "approved": true,
+  "ai_generated": true,
+  "feed_format": "single_image",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "왼쪽 자료사진에는 2007년 · 격자무늬 유아용 카시트 모습이 보입니다. 오른쪽에는 1. 두꺼운 겉옷 — 앉히기 전에 벗겨요. 2. 안에 입는 옷 — 얇은 옷을 겹쳐요. 3. 어깨띠 확인 — 끈이 집히면 더 조여요. 4. 담요 위치 — 버클 채운 뒤 띠 위에. 5. 차에 둘 여벌 — 마른 옷과 담요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "차 안에서도 패딩을 입혀야 할까요?",
+    "summary": "패딩을 벗기고 어깨띠를 조인 뒤 담요로 보온해요.",
+    "cta": "👉 필요할 때 꺼내 보도록 저장하고 함께 아이를 돌보는 분께 공유해 주세요.",
+    "hashtags": [
+      "#겨울카시트",
+      "#카시트안전",
+      "#아이와차이동"
+    ]
+  },
+  "threads": {
+    "enabled": true,
+    "text": "겨울에 아이를 카시트에 앉히는 순서를 정리했어요✨\n다음에 바로 꺼내 보도록 저장해 두세요.\n\n01 · 두꺼운 겉옷 — 충돌 때 패딩이 눌리면 아이와 어깨띠 사이에 빈틈이 생겨요.\n02 · 안에 입는 옷 — 몸에 맞는 얇은 옷으로 보온하면 어깨띠를 몸 가까이 채울 수 있어요.\n03 · 어깨띠 확인 — 버클을 채운 뒤 어깨에서 끈을 집어 보세요. 여분이 잡히면 다시 조여요.\n04 · 담요 위치 — 담요나 벗긴 외투는 어깨띠 위에 덮고 얼굴은 드러내 주세요.\n05 · 차에 둘 여벌 — 눈에 젖거나 차가 멈출 때를 대비해 마른 옷과 담요를 챙겨요.\n\n#겨울카시트 #카시트안전 #아이와차이동\n사진·편집물 Cschirp / CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/ · https://commons.wikimedia.org/wiki/File:Child_car_seat.JPG (크롭·자막 추가)"
+  },
+  "coupang": {
+    "enabled": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "_설명": "GPT 작업물 migong-content-topics/posts/2026-12-06-winter-layers 검수 후 등록.",
+  "slot": "2026-12-06 13:30",
+  "approved": true,
+  "ai_generated": true,
+  "feed_format": "single_image",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "왼쪽 자료사진에는 2008년 · 빨강과 노랑 뜨개장갑 모습이 보입니다. 오른쪽에는 1. 기본 옷차림 — 얇은 옷을 여러 겹. 2. 겹 수 기준 — 어른보다 한 겹 더. 3. 머리·손·발 — 모자·장갑·방한화. 4. 옷이 젖으면 — 마른 옷으로 바로 교체. 5. 쉬는 곳 — 실내에서 몸 녹이기."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "눈놀이 가방에 여벌 장갑이 있나요?",
+    "summary": "얇게 겹쳐 입히고 젖은 옷을 갈아입도록 여벌을 챙겨요.",
+    "cta": "👉 필요할 때 꺼내 보도록 저장하고 함께 아이를 돌보는 분께 공유해 주세요.",
+    "hashtags": [
+      "#겨울옷입히기",
+      "#유아눈놀이",
+      "#겨울산책"
+    ]
+  },
+  "threads": {
+    "enabled": true,
+    "text": "눈 오는 날 아이와 산책할 때 챙길 것을 정리했어요✨\n다음에 바로 꺼내 보도록 저장해 두세요.\n\n01 · 기본 옷차림 — 움직일 때 따뜻하고 건조하게 지낼 수 있게 얇은 옷을 겹쳐 입혀요.\n02 · 겹 수 기준 — 큰 아기와 어린아이는 같은 날씨에 어른이 입는 옷보다 한 겹 더 입히는 게 출발점이에요.\n03 · 머리·손·발 — 나가기 전 머리와 손, 발까지 따뜻하게 덮였는지 살펴봐요.\n04 · 옷이 젖으면 — 눈에 젖은 장갑이나 양말을 바꿀 수 있게 여벌을 챙겨요.\n05 · 쉬는 곳 — 야외 놀이 사이에 따뜻한 실내에 들어와 몸을 녹일 시간을 잡아요.\n\n#겨울옷입히기 #유아눈놀이 #겨울산책\n사진·편집물 Petritap / CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:Finnish_mittens.jpg (크롭·자막 추가)"
+  },
+  "coupang": {
+    "enabled": false
+  }
+}
