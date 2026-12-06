@@ -112,6 +112,8 @@ def test_live_client_sends_expected_requests():
             sent.append((method, url, dict(params)))
             if method == "GET":
                 return FakeResp({"status_code": "FINISHED"})
+            if method == "DELETE":
+                return FakeResp({"success": True, "deleted_id": url.rsplit("/", 1)[-1]})
             return FakeResp({"id": f"id{len(sent)}"})
 
     ig = InstagramClient("https://graph.instagram.com/v26.0", "TOKEN", "123", dry_run=False, session=FakeSession())
@@ -121,6 +123,15 @@ def test_live_client_sends_expected_requests():
     assert sent[0][2]["is_carousel_item"] == "true" and sent[0][2]["alt_text"] == "alt"
     assert sent[1][2]["media_type"] == "CAROUSEL"
     assert sent[2][1].endswith("/123/media_publish")
+
+    sent.clear()
+    ig_fb = InstagramClient("https://graph.facebook.com/v26.0", "TOKEN", "123", dry_run=False, session=FakeSession())
+    assert ig_fb.delete_media("17929921104203052") == "17929921104203052"
+    assert sent[0][0] == "DELETE"
+    assert sent[0][1] == "https://graph.facebook.com/v26.0/17929921104203052"
+
+    with pytest.raises(Exception, match="Facebook 로그인 방식"):
+        InstagramClient("https://graph.instagram.com/v26.0", "TOKEN", "123").delete_media("17929921104203052")
 
     th = ThreadsClient("https://graph.threads.net/v1.0", "TOKEN", "9", dry_run=False, session=FakeSession())
     sent.clear()
