@@ -116,7 +116,8 @@ def check(post_dir: Path) -> list[str]:
                 pass
     try:
         build_ig_caption(post["caption"], post.get("coupang", {}).get("enabled", False))
-        build_threads_text(post["threads"], post.get("coupang", {}).get("enabled", False))
+        if post.get("threads", {}).get("enabled", True):
+            build_threads_text(post["threads"], post.get("coupang", {}).get("enabled", False))
     except Exception as e:
         problems.append(str(e))
     cp = post.get("coupang", {})
