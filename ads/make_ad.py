@@ -116,7 +116,7 @@ def photo_credit_strip(img, key, y_bottom):
 # ── 정보 카드 (9:16) ───────────────────────────────────────────
 def card(seg: dict, product_line: str) -> Image.Image:
     img = Image.new("RGBA", (RW, RH), (*CREAM, 255))
-    PH = 900  # 위쪽 사진 영역(그림 위주): 화면의 약 절반
+    PH = 860  # 위쪽 사진 영역(그림 위주): 화면의 약 절반
     if seg.get("photo"):
         img.paste(photo_fill(seg["photo"], (RW, PH), seg.get("photo_focus_y", 0.5)), (0, 0))
         img = photo_credit_strip(img, seg["photo"], PH)
@@ -147,12 +147,13 @@ def card(seg: dict, product_line: str) -> Image.Image:
     y += box_h + 20
     if seg.get("note"):
         nl, nf, nlh = fit(d, seg["note"], w, 60, 38, 28, 500)
-        y = draw_lines(d, nl, nf, x0, y, nlh, SUB)
+        y = draw_lines(d, nl, nf, x0, y, nlh, SUB) + 6
     # 출처 (아래 안전 여백 위)
-    sf = F(28, 500)
+    sf = F(26, 500)
     src = wrap(d, product_line, sf, w)[:2]
-    yb = RH - BOTTOM - len(src) * 40
-    draw_lines(d, src, sf, x0, yb, 40, SUB)
+    yb = max(y + 18, RH - BOTTOM - len(src) * 36)  # 내용과 겹치지 않게
+    draw_lines(d, src, sf, x0, yb, 36, SUB)
+    assert yb + len(src) * 36 <= RH - 200, f"{seg['id']}: 글이 아래 안전 여백을 넘음"
     return img.convert("RGB")
 
 
