@@ -1,7 +1,7 @@
 {
   "_설명": "상세 설명형 카드 5장과 45초 릴스 교체본. 사용자 삭제·재게시 승인 완료.",
   "slot": "2026-12-06 19:30",
-  "approved": true,
+  "approved": false,
   "ai_generated": true,
   "slides": [
     {
@@ -61,5 +61,10 @@
   },
   "coupang": {
     "enabled": false
+  },
+  "_publish_blocked": {
+    "reason": "기존 Instagram 캐러셀 17929921104203052 삭제가 Meta API 권한 오류(code 100)로 실패함. 중복 방지를 위해 재게시 차단.",
+    "action": "Facebook 로그인 토큰에 instagram_manage_contents 권한을 추가하고 GitHub Actions 삭제 성공 후 approved=true로 변경.",
+    "run": "https://github.com/gppms4687-cloud/migong-media/actions/runs/47674812182"
   }
 }
