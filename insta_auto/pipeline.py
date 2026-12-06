@@ -89,8 +89,8 @@ def check(post_dir: Path) -> list[str]:
         problems.append(f"캐러셀 장수 {len(slides)} (규칙: {C.CAROUSEL_ITEMS_MIN}~{C.CAROUSEL_ITEMS_MAX}장)")
     for p in slides:
         with Image.open(p) as im:
-            if im.size != C.CAROUSEL_SIZE or im.format != "JPEG":
-                problems.append(f"{p.name}: {im.size} {im.format} (1080x1080 JPEG 필요)")
+            if im.size not in C.FEED_SIZES or im.format != "JPEG":
+                problems.append(f"{p.name}: {im.size} {im.format} (1080x1080 또는 1080x1350 JPEG 필요)")
         if (rep := image_metadata_report(p)):
             problems.append(f"{p.name}: 메타데이터 남음 {rep}")
     alts = [s.get("alt") for s in post["slides"]]
