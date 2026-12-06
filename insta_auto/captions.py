@@ -27,7 +27,7 @@ def check_hashtags(tags: list[str]) -> list[str]:
 
 
 def build_ig_caption(c: dict, coupang: bool = False) -> str:
-    """4줄 캡션: 훅 / 요약 / (빈 줄) 👉저장·공유 / 해시태그. 쿠팡 상품이면 대가성 문구를 덧붙인다."""
+    """훅 / 요약 / (빈 줄) 👉저장·공유 / 해시태그 캡션. 정보 목록은 여러 줄을 허용한다."""
     hook = c["hook"].strip()
     summary = c["summary"].strip()
     cta = c.get("cta", "👉 나중에 꺼내보게 저장하고, 필요한 친구에게 공유해 주세요").strip()
@@ -35,8 +35,6 @@ def build_ig_caption(c: dict, coupang: bool = False) -> str:
         cta = "👉 " + cta
     tags = " ".join(check_hashtags(c["hashtags"]))
     lines = [hook, summary, cta, tags]
-    if any("\n" in x for x in lines[:3]):
-        raise RuleError("훅/요약/CTA는 각각 한 줄이어야 합니다 (캡션 4줄 규칙).")
     caption = "\n".join(lines[:2] + [""] + lines[2:])  # 규칙: 👉 줄 위에 한 줄 띄움
     if coupang:
         caption += "\n\n" + C.COUPANG_DISCLOSURE + "\n🛒 제품 링크는 프로필 링크(인포크)에 모아뒀어요"
