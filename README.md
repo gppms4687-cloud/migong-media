@@ -5,6 +5,8 @@
 
 > 안전장치: 기본값은 **dry-run(아무것도 안 보냄)** 입니다. 실제 게시는 `--live` 옵션과 환경변수 `LIVE_PUBLISH=yes` 가 **둘 다** 있어야만 일어납니다.
 
+> **운영 원칙(2026-12-07): 실제 게시·재게시·삭제는 이 저장소의 GitHub Actions와 Meta 공식 API로만 실행합니다. 인스타그램·스레드 앱/웹 브라우저에서 직접 올리거나 지우지 않습니다. 로컬 `--live` 실행은 코드에서 차단됩니다.**
+
 ---
 
 ## 1. 무엇을 자동으로 하나요?
@@ -43,7 +45,7 @@ cp .env.example .env
 python -m pytest -q
 python -m insta_auto build content/2026-12-03_0930_example
 python -m insta_auto check content/2026-12-03_0930_example
-python -m insta_auto publish content/2026-12-03_0930_example     # dry-run: 보낼 요청만 출력
+python -m insta_auto publish content/2026-12-03_0930_example     # 로컬은 항상 dry-run: 보낼 요청만 출력
 ```
 
 ---
@@ -137,14 +139,8 @@ python -m insta_auto check content/2026-12-05_2030_겨울간식
 3. 로컬에서 `build` → `check` → 검수 → `approved: true` 로 바꾼 뒤 `out/` 폴더까지 커밋·푸시.
 4. KST 07:30/10:30/13:30/16:30/19:30(UTC 22:30/01:30/04:30/07:30/10:30)에 승인된 게시물이 올라가고, `state/published.json` 에 기록이 커밋됩니다.
 
-### 방법 B: 내 컴퓨터 cron (맥/리눅스)
-```cron
-CRON_TZ=Asia/Seoul
-30 9,11 * * *  cd ~/insta-auto && .venv/bin/python -m insta_auto due --live >> logs.txt 2>&1
-0 17 * * *     cd ~/insta-auto && .venv/bin/python -m insta_auto due --live >> logs.txt 2>&1
-30 20 * * *    cd ~/insta-auto && .venv/bin/python -m insta_auto due --live >> logs.txt 2>&1
-```
-(`.env` 에 `LIVE_PUBLISH=yes` 가 있어야 실제 게시됩니다)
+### 로컬 실게시 금지
+로컬 컴퓨터·cron·브라우저에서는 실제 게시를 실행하지 않습니다. 로컬 명령은 빌드·검사·dry-run 전용이며, 실게시에는 반드시 GitHub Actions 워크플로를 사용합니다.
 
 ---
 
@@ -153,8 +149,9 @@ CRON_TZ=Asia/Seoul
 ```bash
 python -m insta_auto build   content/<폴더>          # 메타데이터 제거 + 렌더링 + 캡션
 python -m insta_auto check   content/<폴더>          # 규칙 검사
-python -m insta_auto publish content/<폴더> [--live] # 1건 즉시 게시 (기본 dry-run)
-python -m insta_auto due [--live]                    # 지금 시간대의 승인 게시물 게시
+python -m insta_auto publish content/<폴더>          # 로컬 dry-run 전용
+python -m insta_auto due                              # 로컬 dry-run 전용
+# --live는 GitHub Actions 환경에서만 허용
 python -m insta_auto whoami                          # 토큰 연결 확인 (읽기 전용)
 python -m insta_auto limits                          # 24시간 게시 한도 사용량
 python -m insta_auto refresh-tokens                  # 장기 토큰 갱신
