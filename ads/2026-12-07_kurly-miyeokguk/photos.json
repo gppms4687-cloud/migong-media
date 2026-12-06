@@ -1,0 +1,29 @@
+{
+  "_설명": "실제 사진 목록. 사람 얼굴·이름·간판·차량번호 없음을 육안 확인한 것만. CC0·퍼블릭 도메인·CC BY만 사용(BY-SA 제외: 카드 합성 시 동일조건 부담). fetch_photos.py 가 내려받아 photos/ 에 저장(메타데이터 제거).",
+  "photos": {
+    "fridge": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Food_Safety_-_Cut_Waste_in_Refrigerators_%2820200605-FSIS-LSC-0089%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Food_Safety_-_Cut_Waste_in_Refrigerators_(20200605-FSIS-LSC-0089).jpg",
+      "author": "USDA",
+      "license": "퍼블릭 도메인"
+    },
+    "boil": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Water_boiling_in_a_pot_on_a_stove.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Water_boiling_in_a_pot_on_a_stove.jpg",
+      "author": "Tomwsulcer",
+      "license": "CC0"
+    },
+    "soup_bowl": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Miyeok_Guk.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Miyeok_Guk.jpg",
+      "author": "Jaydub666",
+      "license": "CC BY 4.0"
+    },
+    "soup_table": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Korean_soup-Miyeokguk-01.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Korean_soup-Miyeokguk-01.jpg",
+      "author": "karendotcom127",
+      "license": "CC BY 2.0"
+    }
+  }
+}

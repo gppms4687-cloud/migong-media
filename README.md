@@ -178,3 +178,7 @@ python -m insta_auto dm-deals                        # 협찬·공구 DM 모아�
 - 스레드 개요(250건/24시간, 권한): https://developers.facebook.com/documentation/threads/overview
 - 인스타그램 이용약관: https://help.instagram.com/581066165581870
 - GitHub Actions 예약 실행: https://docs.github.com/actions/using-workflows/events-that-trigger-workflows#schedule
+
+## 광고형 릴스 (2026-12-06 추가)
+
+광고형으로 고른 게시물만 `ads/` 규칙을 따른다: 첫 2초 구매 직전 질문 → 상품 페이지 표기 확대 카드 → 정보 5가지 → 인포크 버튼명 하나로 마무리, 생활 장면은 힉스필드(AI 연출 라벨). 자세한 규칙과 만드는 법은 [ads/README.md](ads/README.md). `ads/` 는 예약 게시 대상이 아니라 기존 예약본·게시 시간에 영향 없음.

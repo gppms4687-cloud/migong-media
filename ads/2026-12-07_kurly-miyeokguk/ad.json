@@ -1,0 +1,212 @@
+{
+  "_설명": "광고형 릴스 1편. 이 파일 하나에 대본·초 단위 장면표·힉스필드 프롬프트·피드·캡션·출처가 다 들어 있다. make_ad.py 가 읽어서 out/ 을 만든다. content/ 예약 게시와는 별개라 기존 예약·게시 시간에 영향 없음.",
+  "format": "ad",
+  "status": "draft",
+  "slot": null,
+  "product": {
+    "inpock_button": "[컬리] 한우 미역국",
+    "inpock_section": "🍚 아기 반찬·간편식",
+    "name": "[베베쿡] 바르게 만든 한우 미역국 (아이용)",
+    "seller": "컬리",
+    "url": "https://www.kurly.com/goods/5042163",
+    "affiliate": false,
+    "sponsored": false,
+    "disclosure": "협찬·제휴 없음"
+  },
+  "facts_checked": "2026-12-06",
+  "sources": [
+    {
+      "name": "컬리 상품 페이지 (판매자 컬리)",
+      "url": "https://www.kurly.com/goods/5042163",
+      "checked": "2026-12-06",
+      "used_for": "보관(개봉 전 실온, 개봉 후 냉장), 포장 타입 상온(종이포장), 데우는 법(끓는 물 봉지째 약 1분 / 700W 전자레인지 전용 용기 약 1분), 소금 간 안내, 알레르기 표시, 200g 1팩 3,800원·100g당 1,900원·옵션 없음, 샛별배송 안내"
+    }
+  ],
+  "image_rights": "상품 사진·라벨: 컬리 이미지는 사용 권리 미확인이라 미사용(공주님 실물 사진이 생기면 교체). 화면 사진은 위키미디어 공용의 CC0·퍼블릭 도메인·CC BY 실사진(photos.json), 사람 없음.",
+  "hook": "냉장고 꽉 찼는데\n아기 미역국, 실온에 둬도 될까요?",
+  "segments": [
+    {
+      "id": "S1",
+      "kind": "scene",
+      "start": 0.0,
+      "end": 3.0,
+      "subtitle": "냉장고 꽉 찼는데\n아기 미역국\n실온에 둬도 될까요?",
+      "narration": "냉장고 꽉 찼는데, 아기 미역국 실온에 둬도 될까요?",
+      "action": "퇴근 직후, 반찬통으로 꽉 찬 냉장고 문을 여는 손",
+      "camera": "어깨 높이 미디엄 클로즈업, 아주 느린 푸시인",
+      "light": "저녁 주방, 따뜻한 3000K 실내등 + 냉장고 안 백색광",
+      "text_space": "위 30%·아래 25%는 단순한 배경(자막 자리)",
+      "prompt": "5-second vertical 9:16 photoreal clip. ONE action only: a woman's hand in a cozy knit sleeve opens a home refrigerator door; the shelves are packed with plain unlabeled glass food containers. Camera: medium close-up at shoulder height, very slow push-in, stable, no cuts. Lighting: bright and warm evening kitchen, soft 3000K ceiling light mixed with the cool white glow from inside the fridge, gentle highlights, no harsh shadows. Korean apartment kitchen, clean light-wood cabinets. Keep the top 30% and bottom 25% of the frame visually simple and uncluttered for later text overlay. No face, no people other than the hand, no text, no logos, no brand labels, no packaging. Natural motion, realistic skin and fabric.",
+      "photo": "fridge"
+    },
+    {
+      "id": "C1",
+      "kind": "card",
+      "start": 3.0,
+      "end": 9.0,
+      "num": "01",
+      "label": "보관",
+      "big": "개봉 전\n실온 보관 OK",
+      "quote": "개봉 전 실온 보관 가능\n포장 타입: 상온(종이포장)",
+      "note": "개봉 후엔 냉장 보관, 가능한 한 빨리 드세요",
+      "narration": "판매 페이지 표기를 보면, 개봉 전에는 실온 보관이 돼요. 상온 종이포장이고, 개봉하면 냉장고로.",
+      "photo": "fridge",
+      "photo_focus_y": 0.75
+    },
+    {
+      "id": "S2",
+      "kind": "scene",
+      "start": 9.0,
+      "end": 13.0,
+      "subtitle": "데우는 법은 두 가지",
+      "narration": "데우는 법은 두 가지예요.",
+      "action": "냄비 물이 막 끓기 시작하는 장면",
+      "camera": "위에서 45도 클로즈업, 고정",
+      "light": "밝은 저녁 주방, 따뜻한 조명, 김이 역광에 보임",
+      "text_space": "위 30%·아래 25% 단순하게",
+      "prompt": "5-second vertical 9:16 photoreal clip. ONE action only: water in a small stainless steel pot on a home induction stove comes to a rolling boil, steam rising. Camera: close-up from a 45-degree high angle, locked off, no movement, no cuts. Lighting: bright, warm evening kitchen light, steam softly backlit, cozy and clean. Keep the top 30% and bottom 25% of the frame visually simple for later text overlay. No people, no food packaging, no text, no logos, no brand marks on the pot or stove.",
+      "photo": "boil"
+    },
+    {
+      "id": "C2",
+      "kind": "card",
+      "start": 13.0,
+      "end": 20.0,
+      "num": "02",
+      "label": "데우기",
+      "big": "봉지째 끓는 물\n약 1분",
+      "quote": "끓는 물: 봉지째 넣고 약 1분\n전자레인지(700W): 전용 용기에 옮겨 약 1분",
+      "note": "전자레인지는 꼭 용기에 옮겨서",
+      "narration": "끓는 물에 봉지째 약 1분. 전자레인지는 700와트 기준, 전용 용기에 옮겨서 약 1분이에요.",
+      "photo": "boil",
+      "photo_focus_y": 0.3
+    },
+    {
+      "id": "C3",
+      "kind": "card",
+      "start": 20.0,
+      "end": 26.0,
+      "num": "03",
+      "label": "간 맞추기",
+      "big": "맑게 끓인 국\n간은 집에서",
+      "quote": "아이 기호에 맞게 소금 간을 더할 수 있음",
+      "note": "싱겁다면 조금씩 더해 보세요",
+      "narration": "맑게 끓인 국이라, 간은 아이 입맛에 맞게 집에서 조금씩 더하면 돼요.",
+      "photo": "soup_table"
+    },
+    {
+      "id": "S3",
+      "kind": "scene",
+      "start": 26.0,
+      "end": 30.5,
+      "subtitle": "아이 식판에 한 그릇",
+      "narration": "아이 식판에 올리기 전에, 하나 더 확인할 게 있어요.",
+      "action": "어른 손이 아이 식판 옆에 작은 국그릇을 내려놓음",
+      "camera": "테이블 높이 클로즈업, 아주 느린 옆 이동",
+      "light": "밝고 따뜻한 식탁 조명, 부드러운 그림자",
+      "text_space": "위 30%·아래 25% 단순하게",
+      "prompt": "5-second vertical 9:16 photoreal clip. ONE action only: an adult's hand gently sets a small ceramic bowl of clear Korean seaweed soup next to a toddler's divided silicone meal tray with rice. Camera: close-up at table height, very slow lateral slide to the right, no cuts. Lighting: bright, warm, soft window-like light on a light wooden dining table, gentle shadows. Keep the top 30% and bottom 25% of the frame visually simple for later text overlay. No faces, no child visible, no text, no logos, no packaging, no brand marks.",
+      "photo": "soup_bowl"
+    },
+    {
+      "id": "C4",
+      "kind": "card",
+      "start": 30.5,
+      "end": 37.0,
+      "num": "04",
+      "label": "알레르기",
+      "big": "쇠고기 함유",
+      "quote": "같은 시설에서 대두·밀·알류·메밀·우유·땅콩 등 17종 원료를 쓰는 제품도 제조",
+      "note": "표기는 판매 페이지 기준이에요",
+      "narration": "알레르기 표시는 쇠고기 함유. 같은 시설에서 대두, 밀, 달걀, 메밀, 우유 같은 원료를 쓰는 제품도 만들어요.",
+      "photo": "soup_bowl",
+      "photo_focus_y": 0.35
+    },
+    {
+      "id": "C5",
+      "kind": "card",
+      "start": 37.0,
+      "end": 44.5,
+      "num": "05",
+      "label": "가격·용량",
+      "big": "200g 1팩\n3,800원",
+      "quote": "100g당 1,900원 · 옵션 없음\n샛별배송: 밤 11시 전 주문 시\n다음 날 아침 도착(수도권·충청 7시 전)",
+      "note": "2026.12.6 확인 · 가격은 바뀔 수 있어요",
+      "narration": "마지막으로 가격. 200그램 한 팩에 3,800원, 100그램당 1,900원이에요. 12월 6일 기준이라 바뀔 수 있어요.",
+      "photo": "soup_table",
+      "photo_focus_y": 0.6
+    },
+    {
+      "id": "C6",
+      "kind": "cta",
+      "start": 44.5,
+      "end": 51.0,
+      "title": "아기 미역국, 사기 전 5가지",
+      "bullets": [
+        "보관 · 개봉 전 실온 OK",
+        "데우기 · 끓는 물 봉지째 1분",
+        "간 · 집에서 소금 조금씩",
+        "알레르기 · 쇠고기 함유",
+        "가격 · 200g 3,800원"
+      ],
+      "action_line": "프로필 인포크에서 [컬리] 한우 미역국",
+      "narration": "프로필 인포크의 컬리 한우 미역국 버튼에서 볼 수 있어요.",
+      "photo": "soup_bowl"
+    }
+  ],
+  "feed": {
+    "title": "냉장고 꽉 찼을 때\n아기 미역국, 실온 OK?",
+    "rows": [
+      [
+        "보관",
+        "개봉 전 실온 OK · 개봉 후 냉장"
+      ],
+      [
+        "데우기",
+        "끓는 물에 봉지째 약 1분"
+      ],
+      [
+        "간",
+        "아이 입맛에 맞게 소금 조금씩"
+      ],
+      [
+        "알레르기",
+        "쇠고기 함유"
+      ],
+      [
+        "가격",
+        "200g 1팩 3,800원 (12.6 기준)"
+      ]
+    ],
+    "footer": "[베베쿡] 한우 미역국(아이용) · 컬리 판매 페이지 2026.12.6 확인 · 협찬·제휴 없음 · 사진은 참고용(실제 상품 아님)",
+    "action_line": "프로필 인포크에서 [컬리] 한우 미역국",
+    "alt": "아기 미역국 사기 전 확인할 다섯 가지 정보 카드. 베베쿡 한우 미역국(아이용)은 개봉 전 실온 보관, 개봉 후 냉장. 끓는 물에 봉지째 약 1분 데우기. 간은 아이 입맛에 맞게 소금 추가. 알레르기 쇠고기 함유. 200g 1팩 3,800원(2026년 12월 6일 컬리 기준). 유아식 아기반찬 워킹맘 저녁.",
+    "photo": "soup_bowl"
+  },
+  "caption": {
+    "hook": "냉장고 꽉 찼는데, 아기 미역국 실온에 둬도 될까요?",
+    "summary": "베베쿡 한우 미역국(아이용)의 보관·데우기·간·알레르기·가격을 컬리 판매 페이지 기준으로 정리했어요. (AI 연출 장면 포함 · 협찬·제휴 없음)",
+    "cta": "👉 프로필 인포크의 [컬리] 한우 미역국 버튼에서 볼 수 있어요.",
+    "hashtags": [
+      "#아기미역국",
+      "#유아식",
+      "#아기반찬",
+      "#워킹맘저녁"
+    ]
+  },
+  "threads": {
+    "text": "아기 미역국 사기 전에 볼 다섯 가지 정리했어요✨\n저장해두셨다가 장보기 전에 꺼내보세요🙌 상품은 프로필 인포크의 [컬리] 한우 미역국 버튼에 있어요.\n\n01 · 보관 — 개봉 전 실온 OK, 개봉 후 냉장\n02 · 데우기 — 끓는 물에 봉지째 약 1분\n03 · 간 — 아이 입맛에 맞게 소금 조금씩\n04 · 알레르기 — 쇠고기 함유\n05 · 가격 — 200g 1팩 3,800원 (12.6 컬리 기준)\n협찬·제휴 없음\n#아기미역국 #유아식 #아기반찬"
+  },
+  "reuse_check": "보유 영상·사진 확인(2026-12-06): 기존 릴스는 정보 카드형, 업로드 폴더는 설정 캡처·지난 나들이 사진뿐이라 이 상품·주방 장면에 맞는 보유 원본 없음 → 위키미디어 공용 실사진 사용.",
+  "higgsfield": {
+    "model": "seedance_2_5 (기본 모델)",
+    "aspect_ratio": "9:16",
+    "duration_each": 5,
+    "credits_each": 35,
+    "cuts": [],
+    "credits_total": 0,
+    "approved": false,
+    "note": "2026-12-06 공주 '생성 보류' 선택 + 실제 사진 우선 규칙 → 장면 컷도 실제 사진으로 구성. 힉스필드 프롬프트(S1~S3 prompt)는 나중에 쓸 때를 위해 보관. scenes/<ID>.mp4 를 넣으면 그 컷만 영상으로 바뀌고 'AI 연출 장면' 라벨이 붙음."
+  },
+  "image_policy": "(12-06 공주 규칙) 모든 컷에 실제 사진, 그림 위주 구성. 사람 얼굴·이름·간판·차량번호 등 개인정보·초상권 요소 없는 사진만. 사진 출처·라이선스는 photos.json, 화면 하단에 표기."
+}
