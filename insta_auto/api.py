@@ -172,6 +172,23 @@ class InstagramClient(_Client):
     def publishing_usage(self) -> dict:
         return self._req("GET", f"{self.uid}/content_publishing_limit", {"fields": "quota_usage,config"})
 
+    def delete_media(self, media_id: str) -> str:
+        """내 계정의 비광고 게시물·릴스·스토리·캐러셀을 공식 API로 삭제한다.
+
+        Meta 공식 삭제 엔드포인트는 Facebook 로그인 방식(graph.facebook.com)과
+        instagram_manage_contents 권한에서만 지원한다.
+        """
+        if "graph.facebook.com" not in self.base:
+            raise ApiError("게시물 삭제는 Facebook 로그인 방식의 공식 API에서만 지원됩니다.")
+        if not str(media_id).isdigit():
+            raise ApiError("삭제할 Instagram 미디어 ID는 숫자여야 합니다.")
+        res = self._req("DELETE", str(media_id))
+        if self.dry_run:
+            return str(media_id)
+        if res.get("success") is not True:
+            raise ApiError(f"삭제 응답을 확인할 수 없습니다: {res}")
+        return str(res.get("deleted_id") or media_id)
+
     def refresh_token(self) -> dict:
         """장기 토큰(60일) 갱신. 인스타그램 로그인 방식 전용."""
         return self._req("GET", "https://graph.instagram.com/refresh_access_token",
