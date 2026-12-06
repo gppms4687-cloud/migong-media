@@ -83,7 +83,7 @@ python -m insta_auto check content/2026-12-05_2030_겨울간식
 2. [Meta for Developers](https://developers.facebook.com/) 로그인 → **앱 만들기** → 사용 사례에서 Instagram API 선택.
 3. 로그인 방식 선택 (둘 중 하나)
    - **인스타그램 로그인 방식(권장, `IG_LOGIN_TYPE=instagram`)**: 2024년 7월 공개. 페이스북 페이지 연결이 필요 없습니다. 권한 `instagram_business_basic`, `instagram_business_content_publish`. 호스트 `graph.instagram.com`.
-   - **페이스북 로그인 방식(`IG_LOGIN_TYPE=facebook`)**: 인스타 계정을 페이스북 페이지에 연결해야 합니다. 권한 `instagram_basic`, `instagram_content_publish`, `pages_read_engagement`. 호스트 `graph.facebook.com`.
+   - **페이스북 로그인 방식(`IG_LOGIN_TYPE=facebook`)**: 인스타 계정을 페이스북 페이지에 연결해야 합니다. 권한 `instagram_basic`, `instagram_content_publish`, `instagram_manage_contents`, `pages_read_engagement`. 게시물 삭제에는 `instagram_manage_contents`가 추가로 필요합니다. 호스트 `graph.facebook.com`.
 4. 앱 대시보드의 Instagram 설정에서 내 계정을 추가하고 **액세스 토큰 생성** → 장기 토큰(60일)과 IG 사용자 ID를 `.env` 에 입력.
    - 대시보드 버튼 대신 코드로 받고 싶으면: `.env` 에 `IG_APP_ID`, `IG_APP_SECRET`, `IG_REDIRECT_URI` 를 넣고
      `python -m insta_auto auth-url` → 브라우저에서 허용 → 이동한 주소의 `code=` 값을 복사 →
@@ -124,6 +124,7 @@ python -m insta_auto check content/2026-12-05_2030_겨울간식
 | 인포크링크 | 공개된 개발자 API 문서를 찾지 못했습니다(2026-12-02 검색 기준) | 코드가 900×900 썸네일(`out/inpock_N.jpg`)과 붙여넣기용 `out/inpock.md` 를 만들어 줌. 등록 클릭만 수동 |
 | 쿠팡 파트너스 링크 | 단축 링크는 파트너스 사이트 *링크 생성 → 딥링크*에서 만듭니다. 오픈 API도 있으나 발급 조건을 공식 문서로 확인하지 못했습니다 | `check` 가 `link.coupang.com/a/...` 형식이 아니면 차단(일반 쿠팡 URL은 수수료 추적 안 됨). 컬리·오아시스는 일반 URL |
 | 협찬·공구 DM | 인스타 로그인 방식 권한 목록에 `instagram_business_manage_messages`(메시지 송수신)가 있습니다. 대화 조회 엔드포인트의 세부 형식은 공식 문서에서 아직 확인하지 못해, 실제 연결 후 1회 검증이 필요합니다 | `python -m insta_auto dm-deals`: 협찬·공구 단어가 든 DM만 모아 보여줌. **자동 답장 없음**(승인 후 직접 회신) |
+| 내 게시물 삭제 | Meta 공식 API의 `DELETE /<IG_MEDIA_ID>`는 Facebook 로그인 방식과 `instagram_manage_contents` 권한에서만 지원. 캐러셀은 개별 장이 아니라 캐러셀 전체 ID를 삭제 | GitHub Actions의 `delete_media_id` 입력으로만 실행. Instagram 로그인 방식이면 우회하지 않고 중단 |
 | 남의 게시물 좋아요/댓글/팔로우 | 인스타그램 이용약관은 허가 없이 자동화된 수단으로 계정 활동·정보 수집을 하는 것을 금지 | **자동화하지 않습니다.** 해시태그 글에 좋아요·공감 댓글은 직접 해 주세요. 내 게시물 댓글 답글 *초안*(`reply`)만 제공 |
 | 예약 시각 정확도 | GitHub 문서상 Actions 예약 실행은 부하가 높을 때 지연될 수 있음 | 예약 시각부터 3시간 안에 실행되면 게시. 분 단위 정확도가 필요하면 내 컴퓨터 cron 사용 |
 
@@ -151,7 +152,8 @@ python -m insta_auto build   content/<폴더>          # 메타데이터 제거 
 python -m insta_auto check   content/<폴더>          # 규칙 검사
 python -m insta_auto publish content/<폴더>          # 로컬 dry-run 전용
 python -m insta_auto due                              # 로컬 dry-run 전용
-# --live는 GitHub Actions 환경에서만 허용
+python -m insta_auto delete-media <미디어ID>           # 로컬 dry-run 전용
+# publish/due/delete-media의 --live는 GitHub Actions 환경에서만 허용
 python -m insta_auto whoami                          # 토큰 연결 확인 (읽기 전용)
 python -m insta_auto limits                          # 24시간 게시 한도 사용량
 python -m insta_auto refresh-tokens                  # 장기 토큰 갱신
