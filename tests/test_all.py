@@ -1,6 +1,7 @@
 """실제 계정에 아무것도 보내지 않는 테스트 (dry-run / 가짜 HTTP)."""
 import json
 import shutil
+from types import SimpleNamespace
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -125,6 +126,27 @@ def test_live_client_sends_expected_requests():
     sent.clear()
     th.publish("c1")
     assert sent[0][1] == "https://graph.threads.net/v1.0/9/threads_publish"
+
+
+def test_live_publish_is_github_actions_only(monkeypatch):
+    from insta_auto.__main__ import _live
+
+    args = SimpleNamespace(live=True)
+    settings = SimpleNamespace(live_publish=True)
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    with pytest.raises(SystemExit, match="GitHub Actions"):
+        _live(args, settings)
+
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    assert _live(args, settings) is True
+
+
+def test_live_publish_still_requires_repository_switch(monkeypatch):
+    from insta_auto.__main__ import _live
+
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    with pytest.raises(SystemExit, match="LIVE_PUBLISH=yes"):
+        _live(SimpleNamespace(live=True), SimpleNamespace(live_publish=False))
 
 
 def test_no_dry_run_without_token():
