@@ -108,8 +108,11 @@ def main(argv=None) -> int:
         if s.threads_token:
             print(f"스레드 토큰 확인: 길이 {len(s.threads_token)}자, 앞 2글자 '{s.threads_token[:2]}' (정상: TH로 시작)")
             th = ThreadsClient(s.threads_base, s.threads_token, s.threads_user_id, dry_run=False)
-            tme = th._req("GET", "me", {"fields": "id,username"})
-            print(f"✅ 스레드 연결 성공: @{tme.get('username')} (ID {tme.get('id')})")
+            try:
+                tme = th._req("GET", "me", {"fields": "id,username"})
+                print(f"✅ 스레드 연결 성공: @{tme.get('username')} (ID {tme.get('id')})")
+            except Exception as e:  # 스레드 실패가 인스타 확인 결과를 가리지 않게
+                print(f"⚠️ 스레드 연결 실패(인스타는 위 결과대로): {e}")
         else:
             print("스레드: 토큰 없음 (아직 연결 안 함)")
     elif args.cmd in ("threads-auth-url", "threads-auth-exchange"):
