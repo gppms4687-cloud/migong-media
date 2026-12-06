@@ -113,98 +113,146 @@ def photo_credit_strip(img, key, y_bottom):
     return img
 
 
-# ── 정보 카드 (9:16) ───────────────────────────────────────────
+# ── 디자인 v2: 사진을 화면 전체에 깔고, 아래쪽 그라데이션 위에 글 ──────────
+PEACH = (255, 196, 160)
+WHITE = (255, 255, 255)
+
+
+def shade(img: Image.Image, start: float, strength: int = 235) -> Image.Image:
+    """아래쪽으로 갈수록 진해지는 따뜻한 검정 그라데이션 (글 가독성)."""
+    w, h = img.size
+    grad = Image.linear_gradient("L").resize((w, h))
+    y0 = int(h * start)
+    mask = Image.new("L", (w, h), 0)
+    part = grad.resize((w, h - y0)).point(lambda v: int(min(255, v * 1.25) * strength / 255))
+    mask.paste(part, (0, y0))
+    dark = Image.new("RGBA", (w, h), (28, 22, 18, 255))
+    return Image.composite(dark, img.convert("RGBA"), mask)
+
+
+def top_shade(img: Image.Image, h: int = 300, strength: int = 150) -> Image.Image:
+    w, H_ = img.size
+    grad = Image.linear_gradient("L").resize((w, h)).transpose(Image.FLIP_TOP_BOTTOM)
+    mask = Image.new("L", (w, H_), 0)
+    mask.paste(grad.point(lambda v: v * strength // 255), (0, 0))
+    return Image.composite(Image.new("RGBA", (w, H_), (28, 22, 18, 255)), img.convert("RGBA"), mask)
+
+
+def tiny_credit(img, key, x_right, y):
+    d = ImageDraw.Draw(img)
+    f = F(22, 500)
+    t = f"사진 {credit_of(key)}"
+    d.text((x_right - tw(d, t, f), y), t, font=f, fill=(255, 255, 255, 200))
+    return img
+
+
+def brand(img, x, y, size=28):
+    d = ImageDraw.Draw(img)
+    d.text((x, y), "미공맘 온더로드", font=F(size, 900), fill=WHITE)
+    return img
+
+
 def card(seg: dict, product_line: str) -> Image.Image:
-    img = Image.new("RGBA", (RW, RH), (*CREAM, 255))
-    PH = 860  # 위쪽 사진 영역(그림 위주): 화면의 약 절반
-    if seg.get("photo"):
-        img.paste(photo_fill(seg["photo"], (RW, PH), seg.get("photo_focus_y", 0.5)), (0, 0))
-        img = photo_credit_strip(img, seg["photo"], PH)
+    img = photo_fill(seg["photo"], (RW, RH), seg.get("photo_focus_y", 0.5)).convert("RGBA")
+    img = top_shade(shade(img, 0.30, 245))
+    img = brand(img, SIDE, TOP - 80)
+    img = tiny_credit(img, seg["photo"], RW - SIDE, TOP - 74)
     d = ImageDraw.Draw(img)
-    x0, x1 = SIDE, RW - SIDE
-    w = x1 - x0
-    # 번호 + 항목 알약 (사진 위, 위쪽 안전 여백 안)
-    lab = f"{seg['num']} · {seg['label']}"
-    lf = F(50, 900)
-    img = rrect(img, (x0, TOP - 40, x0 + tw(d, lab, lf) + 56, TOP + 44), (*CLAY, 240), 40)
-    d = ImageDraw.Draw(img)
-    d.text((x0 + 28, TOP - 36), lab, font=lf, fill=(255, 255, 255))
-    y = PH + 34
-    ls, f, lh = fit(d, seg["big"], w, 230, 104, 60, 900, 1.15)
-    y = draw_lines(d, ls, f, x0, y, lh, INK) + 22
-    # 판매 페이지 표기 '확대' 상자
-    d2 = ImageDraw.Draw(img)
-    ql, qf, qlh = fit(d2, seg["quote"], w - 80, 170, 42, 28, 700, 1.32)
-    box_h = 84 + len(ql) * qlh + 26
-    img = rrect(img, (x0, y, x1, y + box_h), (255, 255, 255, 255), 30, outline=(*INK, 255), width=5)
-    d = ImageDraw.Draw(img)
-    tag = "상품 페이지 표기 확대"
-    tf = F(30, 700)
-    img = rrect(img, (x0 + 28, y + 24, x0 + 28 + tw(d, tag, tf) + 36, y + 72), (*INK, 255), 22)
-    d = ImageDraw.Draw(img)
-    d.text((x0 + 46, y + 28), tag, font=tf, fill=CREAM)
-    draw_lines(d, ql, qf, x0 + 40, y + 84, qlh, INK)
-    y += box_h + 20
-    if seg.get("note"):
-        nl, nf, nlh = fit(d, seg["note"], w, 60, 38, 28, 500)
-        y = draw_lines(d, nl, nf, x0, y, nlh, SUB) + 6
-    # 출처 (아래 안전 여백 위)
-    sf = F(26, 500)
+    x0, w = SIDE, RW - 2 * SIDE
+    # 아래에서 위로 쌓기: 출처 → 메모 → 표기 상자 → 큰 답 → 번호
+    y = RH - BOTTOM
+    sf = F(24, 500)
     src = wrap(d, product_line, sf, w)[:2]
-    yb = max(y + 18, RH - BOTTOM - len(src) * 36)  # 내용과 겹치지 않게
-    draw_lines(d, src, sf, x0, yb, 36, SUB)
-    assert yb + len(src) * 36 <= RH - 200, f"{seg['id']}: 글이 아래 안전 여백을 넘음"
+    y -= len(src) * 32
+    draw_lines(d, src, sf, x0, y, 32, (230, 220, 210))
+    y -= 26
+    if seg.get("note"):
+        nl, nf, nlh = fit(d, seg["note"], w, 50, 36, 26, 500)
+        y -= len(nl) * nlh
+        draw_lines(d, nl, nf, x0, y, nlh, PEACH)
+        y -= 22
+    ql, qf, qlh = fit(d, seg["quote"], w - 64, 170, 40, 28, 700, 1.34)
+    box_h = 70 + len(ql) * qlh + 26
+    y -= box_h
+    img = rrect(img, (x0, y, x0 + w, y + box_h), (255, 250, 242, 236), 28)
+    d = ImageDraw.Draw(img)
+    d.text((x0 + 32, y + 22), "판매 페이지 표기", font=F(26, 900), fill=CLAY)
+    draw_lines(d, ql, qf, x0 + 32, y + 66, qlh, INK)
+    y -= 34
+    bl, bf, blh = fit(d, seg["big"], w, 250, 108, 60, 900, 1.12)
+    y -= len(bl) * blh
+    draw_lines(d, bl, bf, x0, y, blh, WHITE)
+    y -= 24
+    nf2 = F(40, 900)
+    lab = f"{seg['num']}  {seg['label']}"
+    y -= 52
+    d.text((x0, y), seg["num"], font=F(44, 900), fill=PEACH)
+    d.text((x0 + tw(d, seg["num"], F(44, 900)) + 18, y + 4), seg["label"], font=nf2, fill=WHITE)
+    assert y > TOP + 200, f"{seg['id']}: 글이 너무 길어 사진을 가림"
     return img.convert("RGB")
 
 
 def cta(seg: dict, footer: str) -> Image.Image:
-    img = Image.new("RGBA", (RW, RH), (*CREAM, 255))
-    PH = 560
-    if seg.get("photo"):
-        img.paste(photo_fill(seg["photo"], (RW, PH), seg.get("photo_focus_y", 0.5)), (0, 0))
-        img = photo_credit_strip(img, seg["photo"], PH)
+    img = photo_fill(seg["photo"], (RW, RH), seg.get("photo_focus_y", 0.5)).convert("RGBA")
+    img = top_shade(shade(img, 0.18, 248))
+    img = brand(img, SIDE, TOP - 80)
+    img = tiny_credit(img, seg["photo"], RW - SIDE, TOP - 74)
     d = ImageDraw.Draw(img)
-    x0, x1 = SIDE, RW - SIDE
-    w = x1 - x0
-    y = PH + 30
-    ls, f, lh = fit(d, seg["title"], w, 110, 76, 50, 900, 1.2)
-    y = draw_lines(d, ls, f, x0, y, lh, INK) + 36
-    bf = F(46, 700)
-    for i, b in enumerate(seg["bullets"], 1):
-        img = rrect(img, (x0, y, x1, y + 84), (255, 255, 255, 255), 24)
-        d = ImageDraw.Draw(img)
-        d.text((x0 + 30, y + 12), f"{i:02d} ·", font=F(44, 900), fill=CLAY)
-        bl, bff, _ = fit(d, b, w - 170, 62, 44, 30, 700)
-        d.text((x0 + 140, y + 12), bl[0], font=bff, fill=INK)
-        y += 96
-    y += 8
-    img = rrect(img, (x0, y, x1, y + 110), (*INK, 255), 30)
-    d = ImageDraw.Draw(img)
-    al, af, alh = fit(d, seg["action_line"], w - 60, 90, 46, 32, 900)
-    draw_lines(d, al, af, x0, y + (110 - len(al) * alh) // 2 - 4, alh, CREAM, center_w=w)
-    sf = F(28, 500)
+    x0, w = SIDE, RW - 2 * SIDE
+    y = RH - BOTTOM
+    sf = F(24, 500)
     src = wrap(d, footer, sf, w)[:3]
-    draw_lines(d, src, sf, x0, RH - BOTTOM - len(src) * 40, 40, SUB)
+    y -= len(src) * 32
+    draw_lines(d, src, sf, x0, y, 32, (230, 220, 210))
+    y -= 30 + 104
+    img = rrect(img, (x0, y, x0 + w, y + 104), (*WHITE, 255), 52)
+    d = ImageDraw.Draw(img)
+    al, af, alh = fit(d, seg["action_line"], w - 80, 80, 42, 28, 900)
+    draw_lines(d, al, af, x0, y + (104 - alh) // 2 - 2, alh, INK, center_w=w)
+    y -= 36
+    rows = seg["bullets"]
+    rh = 78
+    y -= len(rows) * rh
+    for i, b in enumerate(rows, 1):
+        yy = y + (i - 1) * rh
+        k, _, v = b.partition(" · ")
+        d.text((x0, yy + 14), f"{i:02d}", font=F(40, 900), fill=PEACH)
+        d.text((x0 + 90, yy + 16), k, font=F(38, 900), fill=WHITE)
+        vl, vf, _ = fit(d, v, w - 290, 50, 38, 26, 500)
+        d.text((x0 + 290, yy + 16), vl[0], font=vf, fill=WHITE)
+        if i < len(rows):
+            d.line((x0, yy + rh - 2, x0 + w, yy + rh - 2), fill=(255, 255, 255, 70), width=2)
+    y -= 30
+    tl, tf, tlh = fit(d, seg["title"], w, 200, 84, 56, 900, 1.12)
+    y -= len(tl) * tlh
+    draw_lines(d, tl, tf, x0, y, tlh, WHITE)
     return img.convert("RGB")
 
 
-# ── 장면 컷 위에 얹는 투명 오버레이 (AI 라벨 + 자막 바) ────────────
+# ── 장면 컷 위에 얹는 투명 오버레이 (AI 라벨 + 큰 자막) ────────────
 def scene_overlay(seg: dict, ai: bool = True) -> Image.Image:
     img = Image.new("RGBA", (RW, RH), (0, 0, 0, 0))
+    # 아래쪽 그라데이션
+    grad = Image.linear_gradient("L").resize((RW, RH // 2)).point(lambda v: int(v * 0.85))
+    sh = Image.new("RGBA", (RW, RH // 2), (28, 22, 18, 255))
+    sh.putalpha(grad)
+    img.alpha_composite(sh, (0, RH // 2))
+    tg = Image.linear_gradient("L").resize((RW, 300)).transpose(Image.FLIP_TOP_BOTTOM).point(lambda v: int(v * 0.55))
+    th = Image.new("RGBA", (RW, 300), (28, 22, 18, 255))
+    th.putalpha(tg)
+    img.alpha_composite(th, (0, 0))
+    img = brand(img, SIDE, TOP - 80)
     d = ImageDraw.Draw(img)
     if ai:
         lab = "AI 연출 장면"
-        lf = F(32, 700)
-        img = rrect(img, (SIDE, TOP - 90, SIDE + tw(d, lab, lf) + 44, TOP - 34), (0, 0, 0, 150), 28)
+        lf = F(30, 700)
+        img = rrect(img, (SIDE, TOP - 30, SIDE + tw(d, lab, lf) + 40, TOP + 22), (0, 0, 0, 150), 26)
         d = ImageDraw.Draw(img)
-        d.text((SIDE + 22, TOP - 88), lab, font=lf, fill=(255, 255, 255))
+        d.text((SIDE + 20, TOP - 28), lab, font=lf, fill=WHITE)
     w = RW - 2 * SIDE
-    ls, f, lh = fit(d, seg["subtitle"], w - 60, 260, 66, 44, 900, 1.25)
-    bar_h = len(ls) * lh + 70
-    yb = RH - BOTTOM - 40
-    img = rrect(img, (SIDE, yb - bar_h, RW - SIDE, yb), (*CREAM, 215), 30)
-    d = ImageDraw.Draw(img)
-    draw_lines(d, ls, f, SIDE + 30, yb - bar_h + 30, lh, INK, center_w=w - 60)
+    ls, f, lh = fit(d, seg["subtitle"], w, 400, 96, 56, 900, 1.15)
+    y = RH - BOTTOM - len(ls) * lh
+    draw_lines(d, ls, f, SIDE, y, lh, WHITE)
     return img
 
 
@@ -288,7 +336,7 @@ def build(ep: Path):
             elif s.get("photo"):  # 실제 사진 → AI 라벨 없이 자막만
                 ov_real = tmp / f"{s['id']}_ovr.png"
                 o = scene_overlay(s, ai=False)
-                o = photo_credit_strip(o, s["photo"], TOP - 40)
+                o = tiny_credit(o, s["photo"], RW - SIDE, TOP - 74)
                 o.save(ov_real)
                 still = tmp / f"{s['id']}.png"
                 photo_fill(s["photo"], (RW, RH), s.get("photo_focus_y", 0.5)).save(still)
@@ -327,48 +375,38 @@ def build(ep: Path):
         print(f"⚠️ 힉스필드 컷 없음 → 임시 화면 사용: {', '.join(missing)} (scenes/<ID>.mp4 로 넣고 다시 실행)")
 
 
-# ── 1080x1080 피드 한 장 ──────────────────────────────────────
+# ── 1080x1080 피드 한 장 (v2: 사진 전체 + 아래 정보) ─────────────
 def feed(fd: dict) -> Image.Image:
-    S, M = 1080, 48
-    img = Image.new("RGBA", (S, S), (*CREAM, 255))
-    PH = 0
-    if fd.get("photo"):
-        PH = 440
-        img.paste(photo_fill(fd["photo"], (S, PH), fd.get("photo_focus_y", 0.5)), (0, 0))
-        d = ImageDraw.Draw(img)
-        f0 = F(20, 500)
-        t0 = f"사진: {credit_of(fd['photo'])}"
-        img = rrect(img, (S - M - tw(d, t0, f0) - 24, PH - 40, S - M, PH - 8), (0, 0, 0, 140), 14)
-        ImageDraw.Draw(img).text((S - M - tw(d, t0, f0) - 12, PH - 38), t0, font=f0, fill=(255, 255, 255))
-        # 제목은 사진 위 반투명 크림 띠
-        d = ImageDraw.Draw(img)
-        ls, f, lh = fit(d, fd["title"].replace("\n", " "), S - 2 * M - 48, 70, 56, 40, 900, 1.15)
-        img = rrect(img, (M, M, M + tw(d, ls[0], f) + 48, M + lh + 30), (*CREAM, 235), 26)
-        d = ImageDraw.Draw(img)
-        d.text((M + 24, M + 10), ls[0], font=f, fill=INK)
+    S, M = 1080, 60
+    img = photo_fill(fd["photo"], (S, S), fd.get("photo_focus_y", 0.4)).convert("RGBA")
+    img = top_shade(shade(img, 0.12, 250), 260, 170)
     d = ImageDraw.Draw(img)
     w = S - 2 * M
-    y = PH + 16
-    if not PH:
-        ls, f, lh = fit(d, fd["title"], w, 200, 78, 52, 900, 1.18)
-        y = draw_lines(d, ls, f, M, M, lh, INK) + 22
-    row_h = 92
-    for i, (k, v) in enumerate(fd["rows"], 1):
-        img = rrect(img, (M, y, S - M, y + row_h - 12), (255, 255, 255, 255), 22)
-        d = ImageDraw.Draw(img)
-        d.text((M + 24, y + 10), f"{i:02d}", font=F(46, 900), fill=CLAY)
-        d.text((M + 104, y + 12), k, font=F(40, 900), fill=INK)
-        kv = 104 + 28 + max(tw(d, r[0], F(40, 900)) for r in fd["rows"])
-        vl, vf, _ = fit(d, v, w - kv - 24, 56, 40, 26, 700)
-        d.text((M + kv, y + 14), vl[0], font=vf, fill=INK)
-        y += row_h
-    img = rrect(img, (M, y, S - M, y + 72), (*INK, 255), 24)
+    d.text((M, M - 6), "미공맘 온더로드 · 사기 전 체크", font=F(28, 900), fill=PEACH)
+    tl, tf, tlh = fit(d, fd["title"], w, 190, 80, 56, 900, 1.1)
+    y = draw_lines(d, tl, tf, M, M + 44, tlh, WHITE)
+    # 정보 5줄 (아래에서 위로)
+    yb = S - M - 30
+    fl = wrap(d, fd["footer"], F(20, 500), w)[:2]
+    draw_lines(d, fl, F(20, 500), M, S - 22 - len(fl) * 26, 26, (225, 215, 205))
+    yb = S - 22 - len(fl) * 26 - 22 - 76
+    img = rrect(img, (M, yb, S - M, yb + 76), (*WHITE, 255), 38)
     d = ImageDraw.Draw(img)
-    al, af, alh = fit(d, fd["action_line"], w - 40, 60, 38, 26, 900)
-    draw_lines(d, al, af, M, y + 10, alh, CREAM, center_w=w)
-    sf = F(20, 500)
-    fl = wrap(d, fd["footer"], sf, w)[:2]
-    draw_lines(d, fl, sf, M, S - 14 - len(fl) * 26, 26, SUB)
+    al, af, alh = fit(d, fd["action_line"], w - 60, 60, 36, 24, 900)
+    draw_lines(d, al, af, M, yb + (76 - alh) // 2 - 2, alh, INK, center_w=w)
+    rh = 74
+    y0 = yb - 20 - len(fd["rows"]) * rh
+    kf = F(36, 900)
+    kv = 80 + max(tw(d, r[0], kf) for r in fd["rows"]) + 30
+    for i, (k, v) in enumerate(fd["rows"], 1):
+        yy = y0 + (i - 1) * rh
+        d.text((M, yy + 12), f"{i:02d}", font=F(38, 900), fill=PEACH)
+        d.text((M + 80, yy + 14), k, font=kf, fill=WHITE)
+        vl, vf, _ = fit(d, v, w - kv, 50, 36, 24, 500)
+        d.text((M + kv, yy + 14), vl[0], font=vf, fill=WHITE)
+        if i < len(fd["rows"]):
+            d.line((M, yy + rh - 2, S - M, yy + rh - 2), fill=(255, 255, 255, 70), width=2)
+    img = tiny_credit(img, fd["photo"], S - M, M - 2)
     return img.convert("RGB")
 
 
