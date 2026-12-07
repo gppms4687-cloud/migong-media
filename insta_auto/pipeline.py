@@ -141,8 +141,12 @@ def _save_state(st: dict) -> None:
     STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True) -> dict:
+def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True, *, handoff_authorized: bool = False) -> dict:
     post = load_post(post_dir)
+    if post.get("handoff") and not dry_run and not handoff_authorized:
+        raise RuntimeError("GPT handoff live publication requires the verified handoff command")
+    if post.get("handoff") and not dry_run and post.get("approved") is not True:
+        raise RuntimeError("Unapproved GPT handoff")
     out = post_dir / "out"
     pid = post_dir.name
     st = _state()
@@ -251,7 +255,8 @@ def due_posts(content_dir: Path, now: datetime, grace: timedelta = timedelta(hou
     due = []
     for pj in sorted(content_dir.glob("*/post.json")):
         post = json.loads(pj.read_text(encoding="utf-8"))
-        if not post.get("approved"):
+        if not post.get("approved") or post.get("handoff"):
+            # Managed packages have their own approval, expiry and durable attempt journal.
             continue
         try:
             t = slot_time(post)

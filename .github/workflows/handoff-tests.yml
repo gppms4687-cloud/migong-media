@@ -1,0 +1,39 @@
+name: GPT handoff offline tests
+on:
+  pull_request:
+    paths:
+      - 'insta_auto/handoff.py'
+      - 'insta_auto/pipeline.py'
+      - 'tests/test_handoff.py'
+      - '.github/workflows/publish.yml'
+      - '.github/workflows/handoff-tests.yml'
+  push:
+    branches: ['automation/gpt-handoff-*']
+    paths:
+      - 'insta_auto/handoff.py'
+      - 'insta_auto/pipeline.py'
+      - 'tests/test_handoff.py'
+      - '.github/workflows/publish.yml'
+      - '.github/workflows/handoff-tests.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LIVE_PUBLISH: 'no'
+      IG_ACCESS_TOKEN: ''
+      IG_USER_ID: ''
+      THREADS_ACCESS_TOKEN: ''
+      THREADS_USER_ID: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q tests/test_handoff.py
