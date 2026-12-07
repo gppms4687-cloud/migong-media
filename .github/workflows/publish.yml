@@ -4,6 +4,9 @@
 name: scheduled-publish
 
 on:
+  push:
+    branches: [main]
+    paths: ['content/gpt-*/handoff.json']
   schedule:
     - cron: "30 22 * * *"     # 07:30 KST (전날 UTC)
     - cron: "30 1 * * *"      # 10:30 KST
@@ -13,7 +16,7 @@ on:
   workflow_dispatch:           # 수동 실행 버튼
     inputs:
       post:
-        description: "특정 게시물 폴더만 지금 바로 게시 (예: content/2026-12-04_1930_family-fridge-guide). 비우면 예약 시간 기준"
+        description: "특정 승인 게시물 폴더만 게시. 삭제 ID도 비우면 진단 전용."
         required: false
         default: ""
       delete_media_id:
@@ -30,9 +33,13 @@ concurrency:
 
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.post != '' || inputs.delete_media_id != '')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -49,15 +56,32 @@ jobs:
           LIVE_PUBLISH: ${{ vars.LIVE_PUBLISH || 'no' }}
           POST: ${{ github.event.inputs.post }}
           DELETE_MEDIA_ID: ${{ github.event.inputs.delete_media_id }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
         run: |
-          if [ -n "$DELETE_MEDIA_ID" ] && [ -n "$POST" ]; then
+          git config user.name "insta-auto-bot"
+          git config user.email "insta-auto-bot@users.noreply.github.com"
+          LIVE_ARG=()
+          if [ "$LIVE_PUBLISH" = "yes" ]; then LIVE_ARG=(--live); fi
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            python -m insta_auto.handoff changes "$BEFORE" "$AFTER" "${LIVE_ARG[@]}"
+          elif [ -n "$DELETE_MEDIA_ID" ] && [ -n "$POST" ]; then
             echo "삭제와 게시는 별도 실행해야 합니다." >&2
             exit 1
           elif [ -n "$DELETE_MEDIA_ID" ]; then
             if [ "$LIVE_PUBLISH" = "yes" ]; then python -m insta_auto delete-media "$DELETE_MEDIA_ID" --live; else python -m insta_auto delete-media "$DELETE_MEDIA_ID"; fi
           elif [ -n "$POST" ]; then
-            if [ "$LIVE_PUBLISH" = "yes" ]; then python -m insta_auto publish "$POST" --live; else python -m insta_auto publish "$POST"; fi
-          elif [ "$LIVE_PUBLISH" = "yes" ]; then python -m insta_auto due --live; else python -m insta_auto due; fi
+            if [ -f "$POST/handoff.json" ]; then
+              python -m insta_auto.handoff one "$POST" "${LIVE_ARG[@]}"
+            else
+              python -m insta_auto publish "$POST" "${LIVE_ARG[@]}"
+            fi
+          else
+            status=0
+            python -m insta_auto due "${LIVE_ARG[@]}" || status=1
+            python -m insta_auto.handoff due "${LIVE_ARG[@]}" || status=1
+            exit "$status"
+          fi
       - name: 게시 기록 저장
         if: always()
         run: |
@@ -68,7 +92,7 @@ jobs:
 
   # 수동 실행 시: 토큰이 살아있는지 확인 (읽기 전용)
   token-check:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.post == '' && inputs.delete_media_id == ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
