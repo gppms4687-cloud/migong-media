@@ -1,44 +1,52 @@
-# 하루 5회 예약 게시: KST 07:30 / 10:30 / 13:30 / 16:30 / 19:30 (3시간 간격)
-# GitHub Actions의 cron은 UTC 기준(KST-9시간). 공식 문서상 예약 실행은 지연·누락될 수 있어
-# 각 시간대에는 한 번만 실행한다. 같은 게시 요청의 이중 실행을 원천 차단한다.
+# Default: explicit immediate dispatch of ONE approved post. Only explicit schedules + safe retries on cron.
 name: scheduled-publish
-
 on:
   schedule:
-    - cron: "30 22 * * *"     # 07:30 KST (전날 UTC)
-    - cron: "30 1 * * *"      # 10:30 KST
-    - cron: "30 4 * * *"      # 13:30 KST
-    - cron: "30 7 * * *"      # 16:30 KST
-    - cron: "30 10 * * *"     # 19:30 KST
-  workflow_dispatch:           # 수동 실행 버튼
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
     inputs:
       post:
-        description: "특정 게시물 폴더만 지금 바로 게시 (예: content/2026-12-04_1930_family-fridge-guide). 비우면 예약 시간 기준"
+        description: '승인된 게시물 폴더 1개 (content/...). 비우면 예약/안전 재시도만.'
         required: false
-        default: ""
+        default: ''
       delete_media_id:
-        description: "기존 Instagram 게시물을 공식 API로 삭제할 때 미디어 ID 입력. 삭제와 게시는 한 실행에서 함께 하지 않음"
+        description: '기존 삭제 기능: 명시적 별도 승인 후 미디어 ID만 입력 (게시와 함께 실행 금지)'
         required: false
-        default: ""
-
+        default: ''
 permissions:
-  contents: write              # 게시 기록(state/published.json) 커밋용
-
+  contents: write
 concurrency:
   group: publish
   cancel-in-progress: false
-
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      # Private repository: a narrowly scoped token is required (read + append history).
+      - uses: actions/checkout@v4
+        if: github.event.inputs.delete_media_id == '' || github.event.inputs.delete_media_id == null
+        with:
+          repository: gppms4687-cloud/migong-content-topics
+          ref: main
+          token: ${{ secrets.TOPICS_TOKEN }}
+          path: .topic-source
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg   # 릴스 메타데이터 검사(ffprobe)용
+          python-version: '3.12'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -r requirements.txt
-      - name: 예약 게시 (approved=true 이고 시간이 된 게시물만)
+      - name: Configure checkpoint and immutable asset URLs
+        run: |
+          git config user.name 'insta-auto-bot'
+          git config user.email 'insta-auto-bot@users.noreply.github.com'
+          echo "PUBLIC_BASE_URL=https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Publish approved post or due explicit schedules
         env:
           IG_LOGIN_TYPE: ${{ vars.IG_LOGIN_TYPE || 'instagram' }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -46,31 +54,43 @@ jobs:
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           MEDIA_HOST: repo
-          PUBLIC_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
-          # 저장소 Variables에 LIVE_PUBLISH=yes 를 넣기 전까지는 dry-run만 돈다
+          HISTORY_CSV: ${{ github.workspace }}/.topic-source/history.csv
+          PUBLISH_CHECKPOINT: git-main
           LIVE_PUBLISH: ${{ vars.LIVE_PUBLISH || 'no' }}
-          POST: ${{ github.event.inputs.post }}
-          DELETE_MEDIA_ID: ${{ github.event.inputs.delete_media_id }}
+          POST: ${{ github.event.inputs.post || '' }}
+          DELETE_MEDIA_ID: ${{ github.event.inputs.delete_media_id || '' }}
         run: |
-          if [ -n "$DELETE_MEDIA_ID" ] && [ -n "$POST" ]; then
+          flags=()
+          if [ "$LIVE_PUBLISH" = yes ]; then flags+=(--live); fi
+          if [ -n "$POST" ] && [ -n "$DELETE_MEDIA_ID" ]; then
             echo "삭제와 게시는 별도 실행해야 합니다." >&2
             exit 1
           elif [ -n "$DELETE_MEDIA_ID" ]; then
-            if [ "$LIVE_PUBLISH" = "yes" ]; then python -m insta_auto delete-media "$DELETE_MEDIA_ID" --live; else python -m insta_auto delete-media "$DELETE_MEDIA_ID"; fi
+            python -m insta_auto delete-media "$DELETE_MEDIA_ID" "${flags[@]}"
           elif [ -n "$POST" ]; then
-            if [ "$LIVE_PUBLISH" = "yes" ]; then python -m insta_auto publish "$POST" --live; else python -m insta_auto publish "$POST"; fi
-          elif [ "$LIVE_PUBLISH" = "yes" ]; then python -m insta_auto due --live; else python -m insta_auto due; fi
-      - name: 게시 기록 저장
-        if: always()
+            python -m insta_auto publish "$POST" "${flags[@]}"
+          else
+            python -m insta_auto due "${flags[@]}"
+          fi
+      - name: Sync confirmed topic history (also drains prior pending history)
+        if: always() && vars.LIVE_PUBLISH == 'yes' && github.ref == 'refs/heads/main' && (github.event.inputs.delete_media_id == '' || github.event.inputs.delete_media_id == null)
         run: |
-          git config user.name "insta-auto-bot"
-          git config user.email "insta-auto-bot@users.noreply.github.com"
-          git add state/published.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "게시 기록 업데이트" && git pull --rebase && git push)
+          # Only read the durable state from the remote main, never an unpushed local success.
+          git fetch origin main
+          git show origin/main:state/published.json > "$RUNNER_TEMP/confirmed-publications.json"
+          python -m insta_auto.history_sync "$RUNNER_TEMP/confirmed-publications.json" .topic-source/history.csv
+          git -C .topic-source config user.name 'insta-auto-bot'
+          git -C .topic-source config user.email 'insta-auto-bot@users.noreply.github.com'
+          git -C .topic-source add -- history.csv
+          if ! git -C .topic-source diff --cached --quiet; then
+            git -C .topic-source commit --only -m 'Append confirmed publication history' -- history.csv
+            # No force push or automatic conflict resolution. Next run rechecks updated history.
+            git -C .topic-source push origin HEAD:refs/heads/main
+          fi
 
   # 수동 실행 시: 토큰이 살아있는지 확인 (읽기 전용)
   token-check:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -19,6 +19,8 @@ from datetime import datetime
 from pathlib import Path
 
 from . import config as C
+from .publish_guard import CheckpointError, Hold, pending_report
+from . import pipeline as P
 from .api import InstagramClient, InstagramLogin, ThreadsClient
 from .comments import draft_reply
 from .extras import summarize_deal_dms
@@ -31,6 +33,8 @@ def _live(args, s: C.Settings) -> bool:
 
     if args.live and os.environ.get("GITHUB_ACTIONS") != "true":
         sys.exit("실제 게시는 GitHub Actions에서만 허용됩니다. 저장소의 publish 워크플로를 실행하세요.")
+    if args.live and os.environ.get("GITHUB_REF") != "refs/heads/main":
+        sys.exit("실게시는 main 브랜치에서만 허용됩니다.")
     if args.live and not s.live_publish:
         sys.exit("--live 를 쓰려면 GitHub 저장소 변수 LIVE_PUBLISH=yes 도 필요합니다. (실수 방지)")
     return bool(args.live and s.live_publish)
@@ -74,10 +78,13 @@ def main(argv=None) -> int:
               else "❌ 수정 필요:\n- " + "\n- ".join(probs))
         return 1 if probs else 0
     elif args.cmd == "publish":
-        if probs := check(args.post_dir):
-            sys.exit("규칙 검사 실패로 게시 중단:\n- " + "\n- ".join(probs))
         live = _live(args, s)
-        print(json.dumps(publish_post(args.post_dir, s, dry_run=not live), ensure_ascii=False, indent=2))
+        try:
+            res = publish_post(args.post_dir, s, dry_run=not live)
+        except Hold as e:
+            sys.exit(str(e))
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0 if res["complete"] else 1
     elif args.cmd == "due":
         live = _live(args, s)
         now = datetime.now(C.KST)
@@ -85,16 +92,20 @@ def main(argv=None) -> int:
         print(f"{now:%Y-%m-%d %H:%M} KST, 게시 대상 {len(posts)}건 ({'실게시' if live else 'dry-run'})")
         failed = 0
         for pd in posts:
-            if probs := check(pd):
-                print(f"건너뜀 {pd.name}: {probs}")
-                failed += 1
-                continue
             try:
-                print(pd.name, publish_post(pd, s, dry_run=not live))
+                res = publish_post(pd, s, dry_run=not live, now=now)
+                print(pd.name, res)
+                if not res["complete"]:
+                    failed += 1
+            except CheckpointError:
+                raise  # no further publish after a failed durable checkpoint
             except Exception as e:  # 한 건 실패해도 나머지는 진행
                 logging.exception("게시 실패 %s: %s", pd.name, e)
                 failed += 1
-        return 1 if failed else 0
+        outstanding = pending_report(P.STATE)
+        if outstanding:
+            print("미완료/확인보류 게시 기록:", json.dumps(outstanding, ensure_ascii=False, indent=2))
+        return 1 if failed or (live and outstanding) else 0
     elif args.cmd == "delete-media":
         live = _live(args, s)
         ig = InstagramClient(s.ig_base, s.ig_token, s.ig_user_id, dry_run=not live)
