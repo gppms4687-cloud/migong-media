@@ -32,6 +32,7 @@
   ],
   "reel": {
     "enabled": true,
+    "upload_method": "video_url",
     "as": "reels",
     "share_to_feed": false,
     "seconds_per_slide": 9,

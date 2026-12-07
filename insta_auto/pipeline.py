@@ -205,12 +205,16 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True, *, handoff
 
     if reel.exists() and post.get("reel", {}).get("enabled", True) and reel_as == "reels" and "ig_reel" not in done:
         # 1:1 슬라이드를 릴스 표지로 쓰면 9:16에서 잘리므로, 지정한 9:16 표지가 있을 때만 사용
-        cover = post.get("reel", {}).get("cover_url")
+        reel_cfg = post.get("reel", {})
         rid = done.get("_ig_reel_container")
         if not rid:
-            rid = ig.reel_container_resumable(reel, caption, cover_url=cover, ai_generated=ai,
-                                               # 2026-12-05 사용자 요청: 릴스는 프로필 기본 그리드에 안 보이게(릴스 탭에만)
-                                               share_to_feed=post.get("reel", {}).get("share_to_feed", False))
+            options = {"cover_url": reel_cfg.get("cover_url"), "ai_generated": ai,
+                       "share_to_feed": reel_cfg.get("share_to_feed", False)}
+            if reel_cfg.get("upload_method") == "video_url":
+                url = host.url_for(reel, f"{pid}/reel.mp4")
+                rid = ig.reel_container_from_url(url, caption, **options)
+            else:
+                rid = ig.reel_container_resumable(reel, caption, **options)
             ig.wait_ready(rid, timeout_s=900, every_s=30, first_wait_s=30)
             if not dry_run:
                 done["_ig_reel_container"] = rid

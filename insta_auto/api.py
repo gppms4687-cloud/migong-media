@@ -107,6 +107,14 @@ class InstagramClient(_Client):
             p["is_ai_generated"] = str(ai_generated).lower()
         return self._post_media_ai(p)["id"]
 
+    def reel_container_from_url(self, video_url: str, caption: str, cover_url: str | None = None,
+                                share_to_feed: bool = True, ai_generated: bool | None = None) -> str:
+        params = {"media_type": "REELS", "video_url": video_url, "caption": caption, "cover_url": cover_url,
+                  "share_to_feed": str(share_to_feed).lower()}
+        if ai_generated is not None:
+            params["is_ai_generated"] = str(ai_generated).lower()
+        return self._post_media_ai(params)["id"]
+
     def reel_container_resumable(self, video: Path, caption: str, cover_url: str | None = None,
                                  share_to_feed: bool = True, ai_generated: bool | None = None,
                                  thumb_offset_ms: int | None = None) -> str:
