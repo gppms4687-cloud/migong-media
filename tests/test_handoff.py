@@ -181,3 +181,67 @@ def test_failed_journal_never_reaches_publish(bundle, monkeypatch):
     with pytest.raises(RuntimeError, match="git push failed"):
         H.publish(dest, True, now)
     publisher.assert_not_called()
+
+
+@pytest.mark.parametrize("scenario", ["new", "existing", "ambiguous", "wrong_feed", "prior_request", "container_error"])
+def test_explicit_reel_recovery_only(bundle, monkeypatch, scenario):
+    src, root, now, _ = bundle
+    H.stage(src, root, now)
+    folder = root / "content" / ("gpt-" + src.name)
+    marker, post = H.verify(folder, now)
+    monkeypatch.setattr(C, "ROOT", root)
+    monkeypatch.setattr(pipeline, "STATE", root / "state" / "published.json")
+    journal = root / "state" / "handoff_attempts" / (folder.name + ".json")
+    journal.parent.mkdir(parents=True)
+    H.dump(journal, {"content_id": marker["content_id"], "request_sha256": marker["source_request_sha256"],
+                     "started_at": now.isoformat()})
+    caption = (src / "caption.txt").read_text().strip()
+    row = {"ig_carousel": "111"}
+    feed = {"id": "111", "caption": caption, "media_type": "CAROUSEL_ALBUM", "media_product_type": "FEED",
+            "timestamp": now.isoformat()}
+    reel = {**feed, "id": "222", "media_type": "VIDEO", "media_product_type": "REELS"}
+    entries = [feed]
+    if scenario == "existing":
+        entries.insert(0, reel)
+    elif scenario == "ambiguous":
+        entries += [reel, {**reel, "id": "555"}]
+    elif scenario == "wrong_feed":
+        entries = [{**feed, "id": "333"}]
+    elif scenario == "prior_request":
+        prior = root / "state" / "reel_recovery_attempts" / (folder.name + ".json")
+        prior.parent.mkdir()
+        H.dump(prior, {"reel_container": "2220"})
+    elif scenario == "container_error":
+        row["_ig_reel_container"] = "1234"
+    state = {folder.name: row}
+    ig = Mock(dry_run=False)
+    ig._req.side_effect = [{"data": entries}, {"status_code": "ERROR"}]
+    ig.reel_container_from_url.return_value = "2220"
+    ig.publish.return_value = "222"
+    settings = C.Settings(ig_user_id="1111", media_host="repo", public_base_url="https://media.example")
+    git = Mock()
+    monkeypatch.setattr(H, "git", git)
+
+    if scenario in {"ambiguous", "wrong_feed", "prior_request"}:
+        with pytest.raises(ValueError):
+            H.recover_reel(folder, marker, post, state, ig, settings)
+        ig.reel_container_from_url.assert_not_called()
+        ig.publish.assert_not_called()
+        return
+    def confirmed_publish(*args):
+        assert H.read_json(root / "state/reel_recovery_attempts" / (folder.name + ".json"))["reel_container"] == "2220"
+        assert pipeline._state()[folder.name]["_ig_reel_container"] == "2220"
+        return "222"
+    ig.publish.side_effect = confirmed_publish
+    H.recover_reel(folder, marker, post, state, ig, settings)
+    if scenario == "existing":
+        ig.publish.assert_not_called()
+        ig.reel_container_from_url.assert_not_called()
+    else:
+        ig.reel_container_from_url.assert_called_once()
+        assert ig.reel_container_from_url.call_args.kwargs["share_to_feed"] is False
+        ig.publish.assert_called_once_with("2220", caption, "VIDEO")
+    assert pipeline._state()[folder.name]["ig_reel"] == "222"
+    assert pipeline._state()[folder.name]["ig_carousel"] == "111"
+    ig.image_container.assert_not_called()
+    ig.carousel_container.assert_not_called()

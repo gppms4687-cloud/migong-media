@@ -15,7 +15,7 @@ from PIL import Image
 
 from . import config as C
 from . import threads_policy
-from .api import InstagramClient, ThreadsClient
+from .api import ApiError, InstagramClient, ThreadsClient
 from .captions import build_ig_caption, build_threads_text, check_alt
 from .hosting import MediaHost
 from .metadata import image_metadata_report, strip_image, video_metadata_report
@@ -145,6 +145,39 @@ def _save_state(st: dict) -> None:
     STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def publish_reel(folder, post, caption, ig, host, state, *, before_publish=None):
+    """Publish only the reel. Retain its container even if processing fails."""
+    done = state.setdefault(folder.name, {})
+    if done.get("ig_reel"):
+        return
+    reel = folder / "out" / "reel.mp4"
+    cfg = post["reel"]
+    options = {"cover_url": cfg.get("cover_url"), "ai_generated": post.get("ai_generated"),
+               "share_to_feed": cfg.get("share_to_feed", False)}
+    rid = done.get("_ig_reel_container")
+    phase = "creating container"
+    try:
+        if not rid:
+            if cfg.get("upload_method") == "video_url" or (post.get("handoff") and host.s.media_host == "repo"):
+                rid = ig.reel_container_from_url(host.url_for(reel, f"{folder.name}/reel.mp4"), caption, **options)
+            else:
+                rid = ig.reel_container_resumable(reel, caption, **options)
+            if not ig.dry_run:
+                done["_ig_reel_container"] = rid
+                _save_state(state)
+        phase = "processing video"
+        ig.wait_ready(rid, timeout_s=900, every_s=60, first_wait_s=30)
+        if before_publish:
+            before_publish(rid)
+        phase = "publishing ready container"
+        done["ig_reel"] = ig.publish(rid, caption, "VIDEO")
+        if not ig.dry_run:
+            _save_state(state)
+    except ApiError:
+        log.error("Reel failed while %s (container %s)", phase, rid if str(rid).isdigit() else "unavailable")
+        raise
+
+
 def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True, *, handoff_authorized: bool = False) -> dict:
     post = load_post(post_dir)
     if post.get("handoff") and not dry_run and not handoff_authorized:
@@ -154,7 +187,7 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True, *, handoff
     out = post_dir / "out"
     pid = post_dir.name
     st = _state()
-    done = st.get(pid, {})
+    done = st.setdefault(pid, {})
     coupang = post.get("coupang", {}).get("enabled", False)
     ai = post.get("ai_generated")  # 실사풍 AI 이미지면 true → is_ai_generated 로 전달
     host = MediaHost(s, dry_run)
@@ -204,26 +237,7 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True, *, handoff
             _save_state(st)
 
     if reel.exists() and post.get("reel", {}).get("enabled", True) and reel_as == "reels" and "ig_reel" not in done:
-        # 1:1 슬라이드를 릴스 표지로 쓰면 9:16에서 잘리므로, 지정한 9:16 표지가 있을 때만 사용
-        reel_cfg = post.get("reel", {})
-        rid = done.get("_ig_reel_container")
-        if not rid:
-            options = {"cover_url": reel_cfg.get("cover_url"), "ai_generated": ai,
-                       "share_to_feed": reel_cfg.get("share_to_feed", False)}
-            if reel_cfg.get("upload_method") == "video_url":
-                url = host.url_for(reel, f"{pid}/reel.mp4")
-                rid = ig.reel_container_from_url(url, caption, **options)
-            else:
-                rid = ig.reel_container_resumable(reel, caption, **options)
-            ig.wait_ready(rid, timeout_s=900, every_s=30, first_wait_s=30)
-            if not dry_run:
-                done["_ig_reel_container"] = rid
-                st[pid] = done
-                _save_state(st)
-        done["ig_reel"] = ig.publish(rid, caption, "VIDEO")
-        if not dry_run:
-            st[pid] = done
-            _save_state(st)
+        publish_reel(post_dir, post, caption, ig, host, st)
 
     story = out / "story.jpg"
     if story.exists() and post.get("story", {}).get("enabled") and "ig_story" not in done:

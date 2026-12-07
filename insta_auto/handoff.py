@@ -19,6 +19,7 @@ from pathlib import Path
 from PIL import Image
 from . import config as C, pipeline
 from .api import InstagramClient
+from .hosting import MediaHost
 
 CARDS = [f"slide_{i:02d}.jpg" for i in range(1, 6)]
 PUBLIC = CARDS + ["caption.txt", "reel.mp4"]
@@ -249,12 +250,16 @@ def changed_markers(before, after):
             if re.fullmatch(r"content/gpt-\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]{0,79}/handoff\.json", n)]
 
 
-def journal(folder, marker):
-    path = C.ROOT / "state" / "handoff_attempts" / f"{folder.name}.json"
+def journal(folder, marker, *, reel_container=None):
+    directory = "reel_recovery_attempts" if reel_container else "handoff_attempts"
+    path = C.ROOT / "state" / directory / f"{folder.name}.json"
     require(not path.exists(), "Previous attempt is unresolved; reconcile account and state, no automatic retry")
     path.parent.mkdir(parents=True, exist_ok=True)
-    dump(path, {"content_id": marker["content_id"], "request_sha256": marker["source_request_sha256"],
-                "started_at": datetime.now(C.KST).isoformat()})
+    record = {"content_id": marker["content_id"], "request_sha256": marker["source_request_sha256"],
+              "started_at": datetime.now(C.KST).isoformat()}
+    if reel_container:
+        record["reel_container"] = reel_container
+    dump(path, record)
     rel = path.relative_to(C.ROOT).as_posix()
     git("add", "--", rel)
     git("commit", "-m", f"Record handoff attempt: {folder.name}", "--", rel)
@@ -262,26 +267,80 @@ def journal(folder, marker):
     git("push", "origin", "HEAD:main")
 
 
-def publish(folder, live, now, allow_scheduled=False):
+def recover_reel(folder, marker, post, state, ig, settings):
+    original = read_json(C.ROOT / "state" / "handoff_attempts" / f"{folder.name}.json")
+    require(original["content_id"] == marker["content_id"] and
+            original["request_sha256"] == marker["source_request_sha256"], "Original attempt mismatch")
+    started = parse_time(original["started_at"])
+    caption = (folder / "out" / "caption.txt").read_text(encoding="utf-8").strip()
+    row = state[folder.name]
+    params = {"fields": "id,caption,media_type,media_product_type,timestamp", "limit": 50}
+    feed, reels, cursors = set(), set(), set()
+    while True:
+        page = ig._req("GET", f"{settings.ig_user_id}/media", params)
+        media = page.get("data")
+        require(isinstance(media, list), "Account media unavailable")
+        times = []
+        for item in media:
+            timestamp = parse_time(item["timestamp"])
+            times.append(timestamp)
+            if timestamp < started or (item.get("caption") or "").strip() != caption:
+                continue
+            kind = (item.get("media_type"), item.get("media_product_type"))
+            if kind == ("CAROUSEL_ALBUM", "FEED"):
+                feed.add(item["id"])
+            elif kind == ("VIDEO", "REELS"):
+                reels.add(item["id"])
+        paging = page.get("paging", {})
+        if not paging.get("next") or (times and min(times) < started):
+            break
+        cursor = paging.get("cursors", {}).get("after")
+        require(cursor and cursor not in cursors, "Incomplete account media listing")
+        cursors.add(cursor)
+        params = {**params, "after": cursor}
+    require(feed == {row["ig_carousel"]} and len(reels) <= 1, "Carousel or reel could not be reconciled")
+    if reels:
+        row["ig_reel"] = reels.pop()
+        pipeline._save_state(state)
+    else:
+        attempt = C.ROOT / "state" / "reel_recovery_attempts" / f"{folder.name}.json"
+        require(not attempt.exists(), "Previous reel publish request needs read-only reconciliation")
+        if row.get("_ig_reel_container"):
+            status = ig._req("GET", row["_ig_reel_container"], {"fields": "status_code"}).get("status_code")
+            require(status in {"IN_PROGRESS", "FINISHED", "ERROR", "EXPIRED"}, "Unresolved reel container")
+            if status in {"ERROR", "EXPIRED"}:
+                del row["_ig_reel_container"]
+                pipeline._save_state(state)
+        pipeline.publish_reel(folder, post, caption, ig, MediaHost(settings, False), state,
+                              before_publish=lambda rid: journal(folder, marker, reel_container=rid))
+    print(f"{folder.name}: carousel={row['ig_carousel']} reel={row['ig_reel']}")
+
+
+def publish(folder, live, now, allow_scheduled=False, *, allow_reel_recovery=False):
     marker, post = verify(folder, now, check_expiry=False)
-    done = pipeline._state().get(folder.name, {})
+    state = pipeline._state()
+    done = state.get(folder.name, {})
     if done.get("ig_carousel") and done.get("ig_reel"):
         print(f"{folder.name}: already complete")
         return
     check_window(marker["mode"], parse_time(marker["approved_at"]), pipeline.slot_time(post), now)
     if marker["mode"] == "scheduled":
         require(allow_scheduled and pipeline.slot_time(post) <= now, "Scheduled post not due")
-    require(not any(done.values()), "Partial or ambiguous prior publication; reconcile manually")
+    recover = allow_reel_recovery and bool(done.get("ig_carousel")) and not done.get("ig_reel")
+    require(not any(done.values()) or recover, "Partial or ambiguous prior publication; reconcile manually")
     if not live:
         print(f"{folder.name}: validated; no API call, no journal")
         return
     require(os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("GITHUB_REF") == "refs/heads/main"
             and os.environ.get("LIVE_PUBLISH") == "yes", "Live handoff requires main GitHub Actions and LIVE_PUBLISH=yes")
-    require(not (C.ROOT / "state" / "handoff_attempts" / f"{folder.name}.json").exists(),
-            "Previous attempt requires reconciliation")
     s = C.Settings()
     require(s.ig_token and s.ig_user_id, "Instagram Secrets missing")
     ig = InstagramClient(s.ig_base, s.ig_token, s.ig_user_id, dry_run=False)
+    if recover:
+        recover_reel(folder, marker, post, state, ig, s)
+        return
+    require(not (C.ROOT / "state" / "handoff_attempts" / f"{folder.name}.json").exists(),
+            "Previous attempt requires reconciliation")
     recent = ig._req("GET", f"{s.ig_user_id}/media", {"fields": "id,caption,media_type,media_product_type", "limit": 25})
     caption = normalized((folder / "out" / "caption.txt").read_text(encoding="utf-8"))
     require(isinstance(recent.get("data"), list), "Recent media response is unavailable")
@@ -331,7 +390,11 @@ def main():
                 t = pipeline.slot_time(pipeline.load_post(folder))
                 if not t <= now < t + timedelta(hours=3):
                     continue
-            publish(folder, args.live, now, allow_scheduled=args.cmd == "due")
+            # Only an explicitly dispatched folder or a manual rerun of a single
+            # originating push may reconcile. Scheduled runs never retry partial work.
+            explicit = (args.cmd == "one" or (args.cmd == "changes" and len(folders) == 1
+                        and int(os.environ.get("GITHUB_RUN_ATTEMPT", "1")) > 1))
+            publish(folder, args.live, now, allow_scheduled=args.cmd == "due", allow_reel_recovery=explicit)
         except Exception as e:
             # Don't print request URLs, credentials, or private file content.
             print(f"{folder.name}: held ({type(e).__name__})")

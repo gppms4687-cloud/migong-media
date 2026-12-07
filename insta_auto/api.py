@@ -93,6 +93,9 @@ class _Client:
             raise ApiError(f"{method} {path} 응답을 확인할 수 없습니다.")
         if r.status_code >= 400 or "error" in data:
             err = data.get("error", {})
+            code, subcode = err.get("code"), err.get("error_subcode")
+            log.error("Meta %s HTTP %d, code %s, subcode %s", method, r.status_code,
+                      code if type(code) is int else "unknown", subcode if type(subcode) is int else "unknown")
             hint = ""
             if err.get("code") in (4, 17, 32, 613) or "request limit" in str(err.get("message", "")):
                 hint = (" → API 호출 한도 초과입니다. 한도는 최근 1시간 기준으로 계산되므로 1시간쯤 뒤 같은 명령을 "
@@ -182,7 +185,8 @@ class InstagramClient(_Client):
             code = st.get("status_code")
             if code == "FINISHED":
                 return
-            if code in ("ERROR", "EXPIRED"):
+            if code in ("ERROR", "EXPIRED", "PUBLISHED"):
+                log.error("Instagram container status: %s", code)
                 raise ApiError(f"컨테이너 처리 실패: {st}")
             if time.time() - t0 > timeout_s:
                 raise ApiError(f"컨테이너 처리 대기 시간 초과: {st}")
@@ -197,12 +201,14 @@ class InstagramClient(_Client):
             if "code 4" not in str(e) or not caption:
                 raise
             time.sleep(30)
-            recent = self._req("GET", f"{self.uid}/media", {"fields": "id,caption,timestamp,media_type", "limit": 5})
+            recent = self._req("GET", f"{self.uid}/media", {"fields": "id,caption,timestamp,media_type,media_product_type", "limit": 5})
             # 첫 줄만 비교하면 같은 훅을 재사용한 다른 게시물을 오인할 수 있으므로
             # 전체 캡션이 정확히 같은 최근 게시물만 복구 대상으로 인정한다.
             expected = "\n".join(line.rstrip() for line in caption.strip().splitlines())
             for m in recent.get("data", []):
                 if media_type and m.get("media_type") != media_type:
+                    continue
+                if media_type == "VIDEO" and m.get("media_product_type") != "REELS":
                     continue
                 actual = "\n".join(line.rstrip() for line in (m.get("caption") or "").strip().splitlines())
                 if actual == expected:
