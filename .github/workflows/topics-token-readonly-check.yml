@@ -1,0 +1,36 @@
+name: TOPICS_TOKEN read-only verification
+on:
+  push:
+    branches: ['verify/topics-token-20261208']
+    paths: ['.github/workflows/topics-token-readonly-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/verify/topics-token-20261208'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Read private topic history only
+        uses: actions/checkout@v4
+        with:
+          repository: gppms4687-cloud/migong-content-topics
+          ref: main
+          token: ${{ secrets.TOPICS_TOKEN }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            history.csv
+          sparse-checkout-cone-mode: false
+      - name: Verify history structure without disclosing contents
+        run: |
+          python3 - <<'PY'
+          import csv
+          from pathlib import Path
+          with Path('history.csv').open(encoding='utf-8-sig', newline='') as f:
+              reader = csv.DictReader(f)
+              assert reader.fieldnames == ['생성일', '분류', '제목'], 'Invalid history header'
+              assert any(reader), 'Empty history'
+          print('TOPICS_TOKEN: private repository read verified. No writes or Meta API calls.')
+          PY
