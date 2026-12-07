@@ -73,7 +73,7 @@ def test_build_check_and_dry_run_publish(post_dir):
     assert (out / "reel.mp4").exists()
     assert [p for p in pipeline.check(post_dir) if "캐러셀 장수" not in p] == []  # 예시는 3장
     res = pipeline.publish_post(post_dir, C.Settings(), dry_run=True)
-    assert {"ig_carousel", "ig_reel", "threads"} <= res.keys()
+    assert {"ig_carousel", "ig_reel"} <= res.keys() and "threads" not in res
     assert not pipeline.STATE.exists()  # dry-run은 기록도 남기지 않음
 
 
@@ -94,7 +94,9 @@ def test_bad_slot_rejected():
         pipeline.slot_time({"slot": "2026-12-03 10:00"})
 
 
-def test_live_client_sends_expected_requests():
+def test_live_client_sends_expected_requests(monkeypatch):
+    from insta_auto import threads_policy
+    monkeypatch.setattr(threads_policy, "PAUSED", False)  # protocol test uses FakeSession
     sent = []
 
     class FakeResp:
