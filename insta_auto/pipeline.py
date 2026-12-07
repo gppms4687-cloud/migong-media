@@ -102,6 +102,10 @@ def check(post_dir: Path) -> list[str]:
         except Exception as e:
             problems.append(f"{i}번 슬라이드 ALT: {e}")
     reel = out / "reel.mp4"
+    if post.get("feed_format") == "reel_only":
+        cfg = post.get("reel", {})
+        if not cfg.get("enabled", True) or cfg.get("as", "reels") != "reels" or cfg.get("share_to_feed", False):
+            problems.append("릴스 단독 게시에는 릴스 활성화와 피드 공유 해제가 필요합니다.")
     if post.get("reel", {}).get("enabled", True):
         if not reel.exists():
             problems.append("reel.mp4 없음 (build 먼저 실행)")
@@ -157,14 +161,17 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True, *, handoff
     ig = InstagramClient(s.ig_base, s.ig_token, s.ig_user_id, dry_run)
     th = ThreadsClient(s.threads_base, s.threads_token, s.threads_user_id, dry_run)
     slides = sorted(out.glob("slide_*.jpg"))
-    urls = [host.url_for(p, f"{pid}/{p.name}") for p in slides]
+    reel_only = post.get("feed_format") == "reel_only"
+    urls = []
+    if not reel_only or threads_policy.enabled(post):
+        urls = [host.url_for(p, f"{pid}/{p.name}") for p in slides]
     alts = [s_.get("alt") for s_ in post["slides"]]
     caption = (out / "caption.txt").read_text(encoding="utf-8")
 
     single = post.get("feed_format") == "single_image"
     feed_key = "ig_image" if single else "ig_carousel"
     container_key = "_ig_image_container" if single else "_ig_carousel_container"
-    if feed_key not in done:
+    if not reel_only and feed_key not in done:
         cid = done.get(container_key)
         if not cid:
             if single:
@@ -253,6 +260,7 @@ def due_posts(content_dir: Path, now: datetime, grace: timedelta = timedelta(hou
     GitHub Actions 예약 실행은 몇 분~수십 분 늦을 수 있어 grace를 둔다."""
     st = _state()
     due = []
+    format_keys = {"single_image": "ig_image", "reel_only": "ig_reel"}
     for pj in sorted(content_dir.glob("*/post.json")):
         post = json.loads(pj.read_text(encoding="utf-8"))
         if not post.get("approved") or post.get("handoff"):
@@ -264,8 +272,7 @@ def due_posts(content_dir: Path, now: datetime, grace: timedelta = timedelta(hou
             log.warning("건너뜀 %s: %s", pj.parent.name, e)
             continue
         done = st.get(pj.parent.name, {})
-        feed_key = "ig_image" if post.get("feed_format") == "single_image" else "ig_carousel"
-        required = {feed_key}
+        required = {format_keys.get(post.get("feed_format"), "ig_carousel")}
         if threads_policy.enabled(post):
             required.add("threads")
         if t <= now < t + grace and not required <= done.keys():
