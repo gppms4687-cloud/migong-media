@@ -1,5 +1,5 @@
 {
-  "_설명": "기존 캐러셀은 운영자가 직접 삭제함. 수정한 카드 다섯 장을 45초 릴스 한 건으로 게시.",
+  "_설명": "기존 캐러셀은 운영자가 직접 삭제함. 교체 카드 5장은 기본 그리드에 캐러셀 1건으로 게시. 같은 내용의 릴스 1건은 기본 피드 공유를 끔.",
   "slot": "2026-12-07 16:30",
   "approved": true,
   "ai_generated": true,
@@ -63,5 +63,5 @@
   "coupang": {
     "enabled": false
   },
-  "feed_format": "reel_only"
+  "feed_format": "carousel"
 }
