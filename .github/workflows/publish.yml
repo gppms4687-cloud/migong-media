@@ -20,9 +20,15 @@ on:
         required: false
         default: ""
       delete_media_id:
-        description: "기존 Instagram 게시물을 공식 API로 삭제할 때 미디어 ID 입력. 삭제와 게시는 한 실행에서 함께 하지 않음"
+        description: "Instagram 게시 ID. ID만 입력하면 원장과 Meta를 조회합니다."
         required: false
         default: ""
+      delete_target:
+        description: "삭제할 때만 입력. 조회 결과의 콘텐츠폴더명/게시유형"
+        required: false
+      delete_permalink:
+        description: "삭제할 때만 입력. 운영자가 열어 확인한 Instagram 원문 링크"
+        required: false
 
 permissions:
   contents: write              # 게시 기록(state/published.json) 커밋용
@@ -33,7 +39,7 @@ concurrency:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.post != '' || inputs.delete_media_id != '')
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.post != '' || inputs.delete_media_id != '' || inputs.delete_target != '' || inputs.delete_permalink != '')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -56,6 +62,8 @@ jobs:
           LIVE_PUBLISH: ${{ vars.LIVE_PUBLISH || 'no' }}
           POST: ${{ github.event.inputs.post }}
           DELETE_MEDIA_ID: ${{ github.event.inputs.delete_media_id }}
+          DELETE_TARGET: ${{ inputs.delete_target }}
+          DELETE_PERMALINK: ${{ inputs.delete_permalink }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
         run: |
@@ -65,11 +73,18 @@ jobs:
           if [ "$LIVE_PUBLISH" = "yes" ]; then LIVE_ARG=(--live); fi
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then
             python -m insta_auto.handoff changes "$BEFORE" "$AFTER" "${LIVE_ARG[@]}"
-          elif [ -n "$DELETE_MEDIA_ID" ] && [ -n "$POST" ]; then
-            echo "삭제와 게시는 별도 실행해야 합니다." >&2
-            exit 1
-          elif [ -n "$DELETE_MEDIA_ID" ]; then
-            if [ "$LIVE_PUBLISH" = "yes" ]; then python -m insta_auto delete-media "$DELETE_MEDIA_ID" --live; else python -m insta_auto delete-media "$DELETE_MEDIA_ID"; fi
+          elif [[ -n "$DELETE_MEDIA_ID$DELETE_TARGET$DELETE_PERMALINK" ]]; then
+            if [[ -n "$POST" || -z "$DELETE_MEDIA_ID" ]]; then
+              echo "삭제 대상 확인에는 게시 ID가 필요하며 post는 비워 두세요." >&2
+              exit 1
+            elif [[ -z "$DELETE_TARGET" && -z "$DELETE_PERMALINK" ]]; then
+              python -m insta_auto delete-media "$DELETE_MEDIA_ID" --check
+            elif [[ -n "$DELETE_TARGET" && -n "$DELETE_PERMALINK" ]]; then
+              python -m insta_auto delete-media "$DELETE_MEDIA_ID" --target="$DELETE_TARGET" --permalink="$DELETE_PERMALINK" --live
+            else
+              echo "실제 삭제에는 대상 폴더/유형과 원문 링크가 모두 필요합니다." >&2
+              exit 1
+            fi
           elif [ -n "$POST" ]; then
             if [ -f "$POST/handoff.json" ]; then
               python -m insta_auto.handoff one "$POST" "${LIVE_ARG[@]}"
@@ -92,7 +107,7 @@ jobs:
 
   # 수동 실행 시: 토큰이 살아있는지 확인 (읽기 전용)
   token-check:
-    if: github.event_name == 'workflow_dispatch' && inputs.post == '' && inputs.delete_media_id == ''
+    if: github.event_name == 'workflow_dispatch' && inputs.post == '' && inputs.delete_media_id == '' && inputs.delete_target == '' && inputs.delete_permalink == ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

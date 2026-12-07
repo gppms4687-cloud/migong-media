@@ -8,6 +8,7 @@ dry_run=True(기본)면 어떤 요청도 보내지 않고 보낼 내용만 기�
 from __future__ import annotations
 
 import logging
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -21,6 +22,27 @@ log = logging.getLogger("insta_auto")
 
 class ApiError(RuntimeError):
     pass
+
+
+# Only final publication receipts are eligible. Container IDs and Threads IDs
+# may be present in the same record.
+_PUBLISHED_TYPES = {
+    "ig_image": ("IMAGE", "FEED"),
+    "ig_carousel": ("CAROUSEL_ALBUM", "FEED"),
+    "ig_reel": ("VIDEO", "REELS"),
+    "ig_story": ("IMAGE", "STORY"),
+    "ig_story_video": ("VIDEO", "STORY"),
+}
+
+
+def _permalink(value: str) -> str:
+    # Compare the post itself. Mobile share links may add tracking parameters.
+    match = re.fullmatch(
+        r"https://(?:www\.)?instagram\.com/((?:p|reel|reels|tv)/[\w-]+|stories/[\w.]+/[0-9]+)/?(?:[?#][^\s]*)?",
+        value or "", re.ASCII)
+    if not match:
+        raise ApiError("대상의 Instagram 원문 링크를 확인할 수 없습니다.")
+    return f"https://www.instagram.com/{match[1]}/"
 
 
 class _Client:
@@ -45,7 +67,9 @@ class _Client:
             return {"id": f"dryrun_{self._fake}", "uri": "dryrun://upload"}
         if not self.token:
             raise ApiError("액세스 토큰이 없습니다 (.env 또는 GitHub Secrets 확인)")
-        params["access_token"] = self.token
+        header_auth = "Authorization" in kw.get("headers", {})
+        if not header_auth:
+            params["access_token"] = self.token
         url = path if path.startswith("http") else f"{self.base}/{path.lstrip('/')}"
         # 조회(GET)는 일시적인 서버 오류 때 재시도해도 안전하지만,
         # 게시/컨테이너 생성(POST)은 서버에서 처리된 뒤 오류 응답만 돌아올 수 있다.
@@ -57,7 +81,16 @@ class _Client:
                 break
             if attempt + 1 < attempts:
                 time.sleep(5 * (attempt + 1))
+        if header_auth and not 200 <= r.status_code < 300:
+            try:
+                err = r.json().get("error", {})
+                code = int(err["code"])
+            except (AttributeError, KeyError, TypeError, ValueError):
+                code = None
+            raise ApiError(f"{method} {path} 실패 (HTTP {r.status_code}, Meta code {code})")
         data = r.json() if r.content else {}
+        if header_auth and (not isinstance(data, dict) or "error" in data):
+            raise ApiError(f"{method} {path} 응답을 확인할 수 없습니다.")
         if r.status_code >= 400 or "error" in data:
             err = data.get("error", {})
             hint = ""
@@ -182,22 +215,50 @@ class InstagramClient(_Client):
     def publishing_usage(self) -> dict:
         return self._req("GET", f"{self.uid}/content_publishing_limit", {"fields": "quota_usage,config"})
 
-    def delete_media(self, media_id: str) -> str:
-        """내 계정의 비광고 게시물·릴스·스토리·캐러셀을 공식 API로 삭제한다.
-
-        Meta 공식 삭제 엔드포인트는 Facebook 로그인 방식(graph.facebook.com)과
-        instagram_manage_contents 권한에서만 지원한다.
-        """
-        if "graph.facebook.com" not in self.base:
+    def inspect_delete_target(self, media_id: str, ledger: dict, *, target: str | None = None) -> dict:
+        """Resolve one published receipt, then verify it against the account (GET only)."""
+        if not re.fullmatch(r"https://graph\.facebook\.com/v[0-9]+\.[0-9]+", self.base):
             raise ApiError("게시물 삭제는 Facebook 로그인 방식의 공식 API에서만 지원됩니다.")
-        if not str(media_id).isdigit():
+        if not isinstance(media_id, str) or not re.fullmatch(r"[0-9]+", media_id):
             raise ApiError("삭제할 Instagram 미디어 ID는 숫자여야 합니다.")
-        res = self._req("DELETE", str(media_id))
+        matches = [(folder, key) for folder, row in ledger.items()
+                   for key in _PUBLISHED_TYPES if row.get(key) == media_id]
+        if len(matches) != 1:
+            raise ApiError("게시 원장에서 이 ID에 해당하는 게시물을 하나로 확인할 수 없습니다.")
+        folder, key = matches[0]
+        source = f"{folder}/{key}"
+        if target is not None and target != source:
+            raise ApiError("선택한 콘텐츠 폴더 또는 게시 유형이 원장과 다릅니다.")
+        result = {"target": source, "media_id": media_id}
         if self.dry_run:
-            return str(media_id)
-        if res.get("success") is not True:
-            raise ApiError(f"삭제 응답을 확인할 수 없습니다: {res}")
-        return str(res.get("deleted_id") or media_id)
+            return {**result, "verification": "ledger_only"}
+        if not re.fullmatch(r"[0-9]+", self.uid):
+            raise ApiError("소유자를 확인할 Instagram 계정 ID가 필요합니다.")
+        media = self._req("GET", media_id, {"fields": "id,owner,media_type,media_product_type,permalink"},
+                          headers={"Authorization": f"Bearer {self.token}"}, allow_redirects=False)
+        owner = media.get("owner")
+        if (media.get("id") != media_id or not isinstance(owner, dict)
+                or str(owner.get("id")) != self.uid):
+            raise ApiError("Meta 조회 결과에서 게시물 ID와 소유 계정을 확인할 수 없습니다.")
+        if (media.get("media_type"), media.get("media_product_type")) != _PUBLISHED_TYPES[key]:
+            raise ApiError("Meta 게시물 유형이 원장과 다릅니다.")
+        return {**result, "permalink": _permalink(media.get("permalink")), "verification": "verified"}
+
+    def delete_media(self, media_id: str, ledger: dict, *, target: str, permalink: str) -> str:
+        """Recheck the target and its independently supplied link immediately before DELETE."""
+        if not target:
+            raise ApiError("삭제할 콘텐츠 폴더와 게시 유형을 지정하세요.")
+        expected_link = _permalink(permalink)
+        verified = self.inspect_delete_target(media_id, ledger, target=target)
+        if self.dry_run:
+            return media_id
+        if verified["permalink"] != expected_link:
+            raise ApiError("입력한 원문 링크가 Meta의 게시물과 다릅니다.")
+        res = self._req("DELETE", media_id, headers={"Authorization": f"Bearer {self.token}"},
+                        allow_redirects=False)
+        if res.get("success") is not True or res.get("deleted_id") != media_id:
+            raise ApiError("삭제 결과가 불확실합니다. 재시도 전에 해당 게시물을 조회하세요.")
+        return media_id
 
     def refresh_token(self) -> dict:
         """장기 토큰(60일) 갱신. 인스타그램 로그인 방식 전용."""

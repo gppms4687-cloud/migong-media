@@ -4,7 +4,7 @@ python -m insta_auto build   content/<폴더>     # 렌더링 + 캡션 생성
 python -m insta_auto check   content/<폴더>     # 규칙 검사
 python -m insta_auto publish content/<폴더> [--live]   # 로컬은 dry-run, 실게시는 GitHub Actions 전용
 python -m insta_auto due [--live]               # 로컬은 dry-run, 실게시는 GitHub Actions 전용
-python -m insta_auto delete-media <ID> [--live]   # 삭제도 GitHub Actions 전용
+python -m insta_auto delete-media <ID> --check    # 원장과 Meta의 게시물 조회
 python -m insta_auto limits                     # 24시간 게시 한도 사용량 조회
 python -m insta_auto refresh-tokens             # 장기 토큰 갱신 (출력만, 저장은 직접)
 python -m insta_auto reply "댓글 내용"           # 답글 초안 (게시 안 함)
@@ -22,7 +22,7 @@ from . import config as C
 from .api import InstagramClient, InstagramLogin, ThreadsClient
 from .comments import draft_reply
 from .extras import summarize_deal_dms
-from .pipeline import build, check, due_posts, publish_post
+from .pipeline import _state, build, check, due_posts, publish_post
 
 
 def _live(args, s: C.Settings) -> bool:
@@ -50,7 +50,11 @@ def main(argv=None) -> int:
     d.add_argument("--content", type=Path, default=C.ROOT / "content")
     dm = sub.add_parser("delete-media")
     dm.add_argument("media_id")
-    dm.add_argument("--live", action="store_true")
+    mode = dm.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="원장과 Meta의 실제 대상을 읽기 전용으로 확인")
+    mode.add_argument("--live", action="store_true")
+    dm.add_argument("--target", help="원장에 기록된 콘텐츠폴더명/게시유형")
+    dm.add_argument("--permalink", help="운영자가 확인한 Instagram 원문 링크")
     sub.add_parser("limits")
     sub.add_parser("whoami")
     sub.add_parser("recent")
@@ -97,9 +101,17 @@ def main(argv=None) -> int:
         return 1 if failed else 0
     elif args.cmd == "delete-media":
         live = _live(args, s)
-        ig = InstagramClient(s.ig_base, s.ig_token, s.ig_user_id, dry_run=not live)
-        deleted_id = ig.delete_media(args.media_id)
-        print(json.dumps({"deleted_id": deleted_id, "dry_run": not live}, ensure_ascii=False))
+        ig = InstagramClient(s.ig_base, s.ig_token, s.ig_user_id, dry_run=not (live or args.check))
+        if live:
+            if not args.target or not args.permalink:
+                ap.error("실제 삭제에는 --target과 --permalink가 모두 필요합니다.")
+            deleted_id = ig.delete_media(args.media_id, _state(), target=args.target, permalink=args.permalink)
+            result = {"deleted_id": deleted_id}
+        else:
+            if args.permalink:
+                ap.error("조회할 때는 --permalink를 입력하지 않습니다.")
+            result = ig.inspect_delete_target(args.media_id, _state(), target=args.target)
+        print(json.dumps(result, ensure_ascii=False))
     elif args.cmd == "limits":
         ig = InstagramClient(s.ig_base, s.ig_token, s.ig_user_id, dry_run=False)
         th = ThreadsClient(s.threads_base, s.threads_token, s.threads_user_id, dry_run=False)
