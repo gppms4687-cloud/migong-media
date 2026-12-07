@@ -1,0 +1,183 @@
+"""Offline tests: synthetic fixtures, no platform or paid API calls."""
+import json
+from datetime import datetime, timedelta
+from pathlib import Path
+from unittest.mock import Mock
+import subprocess
+
+import pytest
+from PIL import Image
+from insta_auto import handoff as H, pipeline, config as C
+
+
+@pytest.fixture
+def bundle(tmp_path):
+    src = tmp_path / "private" / "2026-12-07-test-bundle"
+    root = tmp_path / "media"
+    src.mkdir(parents=True)
+    root.mkdir()
+    now = datetime(2026, 12, 7, 12, 0, tzinfo=C.KST)
+    for i, n in enumerate(H.CARDS):
+        Image.new("RGB", (1080, 1080), (i * 30, 80, 120)).save(src / n, "JPEG")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+                    "color=c=black:s=1080x1920:r=10", "-t", "0.2", "-c:v", "libx264",
+                    "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-map_metadata", "-1",
+                    str(src / "reel.mp4")], check=True)
+    (src / "caption.txt").write_text("검수용 제목\n검수용 설명\n\n👉 저장하고 공유해 주세요\n#테스트 #육아 #검수", encoding="utf-8")
+    (src / "CREDITS.md").write_text("Synthetic offline fixture", encoding="utf-8")
+    (src / "threads.txt").write_text("Private draft only", encoding="utf-8")
+    request = {
+        "schema": 1, "content_id": src.name, "mode": "immediate", "slot": None,
+        "approved_at": now.isoformat(), **{flag: True for flag in H.FLAGS},
+        "topics": [{"title": f"독립 검수 주제 {i}", "alt": f"검수용 이미지 {i}"} for i in range(5)],
+        "sha256": {name: H.digest(src / name) for name in H.PUBLIC + H.PRIVATE}
+    }
+    H.dump(src / H.REQUEST, request)
+    return src, root, now, request
+
+
+def test_transfer_exact_bytes_and_no_private_draft(bundle):
+    src, root, now, req = bundle
+    assert H.stage(src, root, now)
+    dest = root / "content" / ("gpt-" + src.name)
+    marker, post = H.verify(dest, now)
+    assert post["approved"] is True
+    assert post["threads"] == {"enabled": False}
+    assert post["reel"]["share_to_feed"] is False
+    assert set(p.name for p in (dest / "out").iterdir()) == set(H.PUBLIC)
+    assert not (dest / "threads.txt").exists()
+    assert not (dest / "CREDITS.md").exists()
+    assert all(H.digest(dest / "out" / n) == req["sha256"][n] for n in H.PUBLIC)
+    assert H.stage(src, root, now) is False
+    assert not (root / "state").exists()
+
+
+@pytest.mark.parametrize("flag", H.FLAGS)
+def test_no_unapproved_or_unreviewed_transfer(bundle, flag):
+    src, root, now, req = bundle
+    req[flag] = False
+    H.dump(src / H.REQUEST, req)
+    with pytest.raises(ValueError, match="approval"):
+        H.stage(src, root, now)
+    assert not (root / "content").exists()
+
+
+def test_tampered_approved_asset_rejected(bundle):
+    src, root, now, _ = bundle
+    (src / "caption.txt").write_text("modified", encoding="utf-8")
+    with pytest.raises(ValueError, match="Approved bytes changed"):
+        H.stage(src, root, now)
+
+
+def test_duplicate_under_different_folder_rejected(bundle):
+    import shutil
+    src, root, now, req = bundle
+    assert H.stage(src, root, now)
+    other = src.parent / "2026-12-07-different-slug"
+    shutil.copytree(src, other)
+    req["content_id"] = other.name
+    H.dump(other / H.REQUEST, req)
+    with pytest.raises(ValueError, match="Existing caption|Existing card"):
+        H.stage(other, root, now)
+
+
+def test_staged_bytes_are_immutable(bundle):
+    src, root, now, _ = bundle
+    H.stage(src, root, now)
+    dest = root / "content" / ("gpt-" + src.name)
+    (dest / "out" / "caption.txt").write_text("changed", encoding="utf-8")
+    with pytest.raises(ValueError, match="Public bundle changed"):
+        H.verify(dest, now)
+
+
+def test_scheduled_early_or_expired_request_cannot_publish(bundle, monkeypatch):
+    src, root, now, req = bundle
+    req.update(mode="scheduled", slot="2026-12-07 13:30")
+    H.dump(src / H.REQUEST, req)
+    H.stage(src, root, now)
+    dest = root / "content" / ("gpt-" + src.name)
+    monkeypatch.setattr(pipeline, "STATE", root / "state" / "published.json")
+    monkeypatch.setattr(H, "InstagramClient", Mock(side_effect=AssertionError("unexpected network")))
+    with pytest.raises(ValueError, match="Scheduled post not due"):
+        H.publish(dest, True, now, allow_scheduled=True)
+    with pytest.raises(ValueError, match="expired"):
+        H.publish(dest, True, now + timedelta(hours=5), allow_scheduled=True)
+
+
+def test_dry_run_and_legacy_paths_do_not_post(bundle, monkeypatch):
+    src, root, now, _ = bundle
+    H.stage(src, root, now)
+    dest = root / "content" / ("gpt-" + src.name)
+    monkeypatch.setattr(pipeline, "STATE", root / "state" / "published.json")
+    monkeypatch.setattr(H, "InstagramClient", Mock(side_effect=AssertionError("unexpected network")))
+    H.publish(dest, False, now)
+    assert pipeline.due_posts(root / "content", now.replace(hour=8)) == []
+    with pytest.raises(RuntimeError, match="verified handoff"):
+        pipeline.publish_post(dest, C.Settings(), dry_run=False)
+
+
+def test_live_publisher_rejects_local_or_partial_state(bundle, monkeypatch):
+    src, root, now, _ = bundle
+    H.stage(src, root, now)
+    dest = root / "content" / ("gpt-" + src.name)
+    state = root / "state" / "published.json"
+    monkeypatch.setattr(pipeline, "STATE", state)
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    with pytest.raises(ValueError, match="main GitHub Actions"):
+        H.publish(dest, True, now)
+    state.parent.mkdir()
+    H.dump(state, {dest.name: {"ig_carousel": "123"}})
+    with pytest.raises(ValueError, match="Partial"):
+        H.publish(dest, True, now)
+
+
+def test_recent_duplicate_and_journal_order(bundle, monkeypatch):
+    src, root, now, _ = bundle
+    H.stage(src, root, now)
+    dest = root / "content" / ("gpt-" + src.name)
+    monkeypatch.setattr(C, "ROOT", root)
+    monkeypatch.setattr(pipeline, "STATE", root / "state" / "published.json")
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("GITHUB_REF", "refs/heads/main")
+    monkeypatch.setenv("LIVE_PUBLISH", "yes")
+    monkeypatch.setenv("IG_ACCESS_TOKEN", "synthetic-token-not-real")
+    monkeypatch.setenv("IG_USER_ID", "123")
+    client = Mock()
+    client._req.return_value = {"data": [{"caption": (dest / "out" / "caption.txt").read_text(encoding="utf-8")}]}
+    monkeypatch.setattr(H, "InstagramClient", Mock(return_value=client))
+    journal, publisher = Mock(), Mock()
+    monkeypatch.setattr(H, "journal", journal)
+    monkeypatch.setattr(pipeline, "publish_post", publisher)
+    with pytest.raises(ValueError, match="Matching recent"):
+        H.publish(dest, True, now)
+    journal.assert_not_called()
+    publisher.assert_not_called()
+    client._req.return_value = {"data": []}
+    order = []
+    journal.side_effect = lambda *args: order.append("journal")
+    publisher.side_effect = lambda *a, **kw: order.append("publish") or {"ig_carousel": "123", "ig_reel": "456"}
+    H.publish(dest, True, now)
+    assert order == ["journal", "publish"]
+    assert publisher.call_args.kwargs == {"dry_run": False, "handoff_authorized": True}
+
+
+def test_failed_journal_never_reaches_publish(bundle, monkeypatch):
+    src, root, now, _ = bundle
+    H.stage(src, root, now)
+    dest = root / "content" / ("gpt-" + src.name)
+    monkeypatch.setattr(C, "ROOT", root)
+    monkeypatch.setattr(pipeline, "STATE", root / "state" / "published.json")
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("GITHUB_REF", "refs/heads/main")
+    monkeypatch.setenv("LIVE_PUBLISH", "yes")
+    monkeypatch.setenv("IG_ACCESS_TOKEN", "synthetic-token-not-real")
+    monkeypatch.setenv("IG_USER_ID", "123")
+    client = Mock()
+    client._req.return_value = {"data": []}
+    monkeypatch.setattr(H, "InstagramClient", Mock(return_value=client))
+    monkeypatch.setattr(H, "journal", Mock(side_effect=RuntimeError("git push failed")))
+    publisher = Mock()
+    monkeypatch.setattr(pipeline, "publish_post", publisher)
+    with pytest.raises(RuntimeError, match="git push failed"):
+        H.publish(dest, True, now)
+    publisher.assert_not_called()
