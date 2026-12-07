@@ -18,6 +18,8 @@ from zoneinfo import ZoneInfo
 
 from PIL import Image
 
+from . import threads_policy
+
 KST = ZoneInfo('Asia/Seoul')
 THREADS_START = datetime(2026, 12, 7, tzinfo=KST)
 SLIDES = tuple(f'slide_{i:02d}.jpg' for i in range(1, 6))
@@ -79,7 +81,7 @@ def required(post, effective):
         keys.append('ig_story_video' if post.get('reel', {}).get('as') == 'story' else 'ig_reel')
     if post.get('story', {}).get('enabled', False):
         keys.append('ig_story')
-    if effective.astimezone(KST) >= THREADS_START and post.get('threads', {}).get('enabled', True):
+    if effective.astimezone(KST) >= THREADS_START and threads_policy.enabled(post):
         keys.append('threads')
     return keys
 
@@ -133,7 +135,7 @@ def bundle_id(post):
     return 'bundle:' + hash_bytes(canonical(sorted(s['topic_id'] for s in structure(post))))
 
 
-def payload(post, post_dir, plan):
+def payload(post, post_dir, plan, saved_hashes=None):
     out = post_dir / 'out'
     found = sorted(p.name for p in out.glob('slide_*.jpg'))
     if found != list(SLIDES):
@@ -144,6 +146,9 @@ def payload(post, post_dir, plan):
     if 'ig_story' in plan: names.append('story.jpg')
     hashes = {}
     for name in names:
+        if name == 'threads.txt' and threads_policy.PAUSED and saved_hashes is not None:
+            hashes[name] = saved_hashes[name]
+            continue
         path = out / name
         if not path.is_file() or not path.stat().st_size:
             raise Hold('파일 없음/빈 파일: ' + name)
@@ -324,8 +329,12 @@ def validate_new(post, state, rows, hashes):
     check_history(post, rows)
 
 
+def active_plan(entry):
+    return [k for k in entry['_plan'] if k != 'threads' or not threads_policy.PAUSED]
+
+
 def pending(entry):
-    return [k for k in entry['_plan'] if not entry.get(k)]
+    return [k for k in active_plan(entry) if not entry.get(k)]
 
 
 def retryable(entry):
@@ -334,7 +343,9 @@ def retryable(entry):
 
 
 def result(entry, key, errors=None, dry_run=False):
-    return {'bundle_id': key, 'required': entry['_plan'], 'published': {k: entry[k] for k in entry['_plan'] if entry.get(k)},
+    return {'bundle_id': key, 'required': active_plan(entry),
+            'paused': [k for k in entry['_plan'] if k not in active_plan(entry) and not entry.get(k)],
+            'published': {k: entry[k] for k in entry['_plan'] if entry.get(k)},
             'pending': pending(entry), 'complete': not pending(entry), 'dry_run': dry_run,
             'ambiguous': sorted(entry.get('_attempts', {})), 'holds': entry.get('_holds', {}),
             'blocked': entry.get('_blocked'), 'errors': errors or {}}
@@ -363,7 +374,7 @@ def publish(post_dir, state_path, history_path, adapter, *, now, dry_run=True, c
     if not existing and scheduled and now >= scheduled + timedelta(hours=3):
         raise Hold('신규 예약 유예 3시간 경과: 재검수 필요')
     plan = existing['_plan'] if existing else required(post, scheduled or now)
-    fp, hashes = payload(post, post_dir, plan)
+    fp, hashes = payload(post, post_dir, plan, existing['_hashes'] if existing else None)
     if existing:
         if existing['_payload'] != fp: raise Hold('동일 주제 묶음의 승인본 변경: 원본 복구/검수 필요')
         entry = existing
@@ -446,7 +457,7 @@ def due_posts(content_dir, state_path, now, grace=timedelta(hours=3)):
         if key in state:
             if retryable(state[key]) and (scheduled is None or now >= scheduled):
                 try:
-                    fp, _ = payload(p, pj.parent, state[key]['_plan'])
+                    fp, _ = payload(p, pj.parent, state[key]['_plan'], state[key]['_hashes'])
                 except (Hold, OSError) as e:
                     log.warning('원본 승인본 파일 오류 %s: %s', pj.parent.name, e)
                     continue

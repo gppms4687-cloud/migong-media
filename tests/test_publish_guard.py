@@ -11,6 +11,14 @@ import pytest
 from PIL import Image
 
 from insta_auto import publish_guard as G
+from insta_auto import threads_policy
+
+
+@pytest.fixture(autouse=True)
+def publishing_policy_before_pause(monkeypatch):
+    """Exercise normal channel behavior using only offline adapters and fake HTTP."""
+    monkeypatch.setattr(threads_policy, 'PAUSED', False)
+
 from insta_auto.history_sync import append_confirmed
 
 BEFORE = datetime(2026,12,6,23,59,tzinfo=G.KST)
@@ -320,3 +328,18 @@ def test_invalid_manifest_does_not_hide_due_sibling(env):
     (bad / 'post.json').write_text('{', encoding='utf-8')
     p, _ = make(env[0], mode='scheduled', slot='2026-12-07 00:00')
     assert G.due_posts(env[0], env[1], AFTER) == [p]
+
+
+def test_pause_blocks_frozen_send_and_allows_remaining_instagram(env, monkeypatch):
+    p, _ = make(env[0])
+    r = run(p, env, Fake(ready_fail=['ig_reel', 'threads']))
+    assert r['pending'] == ['ig_reel', 'threads']
+    monkeypatch.setattr(threads_policy, 'PAUSED', True)
+    (p/'out'/'threads.txt').unlink()
+    assert G.due_posts(env[0], env[1], AFTER) == [p]
+    f = Fake()
+    r = run(p, env, f)
+    assert r['paused'] == ['threads'] and r['complete']
+    assert f.checked == f.sent == ['ig_reel']
+    assert G.due_posts(env[0], env[1], AFTER) == []
+    assert G.pending_report(env[1]) == {}

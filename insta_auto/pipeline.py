@@ -157,7 +157,7 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True, *, now=Non
         raise G.Hold("approved=true 필요")
     now = now or datetime.now(C.KST)
     entry = _state().get(G.bundle_id(post))
-    plan = entry["_plan"] if entry else G.required(post, slot_time(post) or now)
+    plan = G.active_plan(entry) if entry else G.required(post, slot_time(post) or now)
     if problems := check(post_dir, require_threads="threads" in plan):
         raise G.Hold("규칙 검사 실패: " + "; ".join(problems))
     history = Path(os.environ.get("HISTORY_CSV", str(C.ROOT / ".topic-source" / "history.csv")))

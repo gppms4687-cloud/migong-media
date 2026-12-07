@@ -14,6 +14,8 @@ from pathlib import Path
 
 import requests
 
+from . import threads_policy
+
 log = logging.getLogger("insta_auto")
 
 
@@ -198,6 +200,11 @@ class InstagramClient(_Client):
 
 
 class ThreadsClient(_Client):
+    def _req(self, method, path, params=None, **kw):
+        if threads_policy.PAUSED and method.upper() == "POST":
+            raise ApiError("계정 운영 지시로 스레드 게시가 일시 중지되었습니다.")
+        return super()._req(method, path, params, **kw)
+
     def __init__(self, base: str, token: str | None, threads_user_id: str | None, dry_run: bool = True, session=None):
         super().__init__(base, token, dry_run, session)
         self.uid = threads_user_id or "THREADS_USER_ID"

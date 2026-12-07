@@ -54,7 +54,9 @@ def test_threads_format():
     assert topic == "유아간식"
 
 
-def test_live_client_sends_expected_requests():
+def test_live_client_sends_expected_requests(monkeypatch):
+    from insta_auto import threads_policy
+    monkeypatch.setattr(threads_policy, "PAUSED", False)  # protocol test uses FakeSession
     sent = []
 
     class FakeResp:

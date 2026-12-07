@@ -9,6 +9,14 @@ from insta_auto import pipeline, config as C
 from insta_auto.api import InstagramClient, ThreadsClient, ApiError
 from insta_auto.captions import build_ig_caption, build_threads_text
 from insta_auto import publish_guard as G
+from insta_auto import threads_policy
+
+
+@pytest.fixture(autouse=True)
+def publishing_policy_before_pause(monkeypatch):
+    """Exercise normal channel behavior using only offline adapters and fake HTTP."""
+    monkeypatch.setattr(threads_policy, 'PAUSED', False)
+
 
 
 @pytest.fixture
