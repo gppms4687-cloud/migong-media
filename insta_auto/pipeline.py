@@ -2,22 +2,22 @@
 
 build   : 원본 메타데이터 제거 → 캐러셀/릴스 렌더링 → 캡션·스레드 본문 생성 → out/ 에 저장
 check   : 규칙 검사 (크기, 장수, 캡션 4줄, 해시태그 3~5, ALT, 출처, 메타데이터 잔존 여부, 업로드 시간)
-publish : approved=true 이고 예약 시간이 된 게시물만 인스타(캐러셀+릴스)·스레드에 게시
+publish : 승인된 5주제 캐러셀 즉시 게시 / 명시 예약만 실행 / 채널별 완료 관리
 """
 from __future__ import annotations
 
 import json
 import logging
+import os
 from datetime import datetime, timedelta
 from pathlib import Path
 
 from PIL import Image
 
 from . import config as C
-from . import threads_policy
-from .api import InstagramClient, ThreadsClient
+from . import publish_guard as G
+from .publisher_v2 import Adapter
 from .captions import build_ig_caption, build_threads_text, check_alt
-from .hosting import MediaHost
 from .metadata import image_metadata_report, strip_image, video_metadata_report
 from .extras import check_coupang, render_inpock_thumb, render_story, write_inpock_sheet
 from .render import render_carousel, render_reel, reel_subtitles
@@ -30,11 +30,8 @@ def load_post(post_dir: Path) -> dict:
     return json.loads((post_dir / "post.json").read_text(encoding="utf-8"))
 
 
-def slot_time(post: dict) -> datetime:
-    dt = datetime.strptime(post["slot"], "%Y-%m-%d %H:%M").replace(tzinfo=C.KST)
-    if dt.strftime("%H:%M") not in C.UPLOAD_SLOTS_KST:
-        raise ValueError(f"업로드 시간은 {C.UPLOAD_SLOTS_KST} 중 하나여야 합니다: {post['slot']}")
-    return dt
+def slot_time(post: dict) -> datetime | None:
+    return G.slot_time(post)
 
 
 # ── build ────────────────────────────────────────────────
@@ -44,7 +41,7 @@ def build(post_dir: Path) -> Path:
     clean = out / "clean_src"
     # 1) 원본 사진의 EXIF/XMP/ICC/GPS 제거본을 만들어 그것만 사용
     for s in post["slides"]:
-        if s.get("image"):
+        if s.get("image") and s.get("type") != "prebuilt":
             src = post_dir / s["image"]
             dst = clean / (Path(s["image"]).stem + ".jpg")
             strip_image(src, dst)
@@ -53,7 +50,7 @@ def build(post_dir: Path) -> Path:
     slides = render_carousel(post, post_dir, out)
     # 3) 릴스 (같은 주제, 번호 자막)
     reel_cfg = post.get("reel", {})
-    if reel_cfg.get("enabled", True):
+    if reel_cfg.get("enabled", True) and not reel_cfg.get("prebuilt"):
         render_reel(slides, reel_subtitles(post), out / "reel.mp4", reel_cfg.get("seconds_per_slide", 3.0))
     # 3-1) 스토리 9:16 (선택)
     if post.get("story", {}).get("enabled"):
@@ -66,7 +63,8 @@ def build(post_dir: Path) -> Path:
                   for i, it in enumerate(items) if it.get("image")]
         write_inpock_sheet(post, out, thumbs)
     (out / "caption.txt").write_text(build_ig_caption(post["caption"], coupang), encoding="utf-8")
-    if threads_policy.enabled(post):
+    effective = slot_time(post) if post.get("policy_version") == 2 else None
+    if "threads" in G.required(post, effective or datetime.now(C.KST)):
         text, topic = build_threads_text(post["threads"], coupang)
         (out / "threads.txt").write_text(text + f"\n\n[topic_tag: {topic}]", encoding="utf-8")
     log.info("빌드 완료: %s", out)
@@ -74,27 +72,30 @@ def build(post_dir: Path) -> Path:
 
 
 # ── check ────────────────────────────────────────────────
-def check(post_dir: Path) -> list[str]:
+def check(post_dir: Path, *, require_threads=None) -> list[str]:
     """문제 목록 반환 (빈 리스트면 통과). 육안 검수는 사람이 out/ 폴더를 열어 직접 한다."""
     post = load_post(post_dir)
     out = post_dir / "out"
     problems: list[str] = []
     try:
-        slot_time(post)
+        G.structure(post)
+        if require_threads is None:
+            require_threads = "threads" in G.required(post, slot_time(post) or datetime.now(C.KST))
     except Exception as e:
         problems.append(str(e))
     slides = sorted(out.glob("slide_*.jpg"))
-    if post.get("feed_format") == "single_image":
-        if len(slides) != 1 or len(post["slides"]) != 1:
-            problems.append("단일 이미지 게시물은 피드 사진과 ALT가 각각 한 개여야 합니다.")
-    elif not C.CAROUSEL_ITEMS_MIN <= len(slides) <= C.CAROUSEL_ITEMS_MAX:
-        problems.append(f"캐러셀 장수 {len(slides)} (규칙: {C.CAROUSEL_ITEMS_MIN}~{C.CAROUSEL_ITEMS_MAX}장)")
+    if [p.name for p in slides] != list(G.SLIDES):
+        problems.append("slide_01.jpg~slide_05.jpg 정확히 5장 필요")
+    sizes = set()
     for p in slides:
         with Image.open(p) as im:
+            sizes.add(im.size)
             if im.size not in C.FEED_SIZES or im.format != "JPEG":
                 problems.append(f"{p.name}: {im.size} {im.format} (1080x1080 또는 1080x1350 JPEG 필요)")
         if (rep := image_metadata_report(p)):
             problems.append(f"{p.name}: 메타데이터 남음 {rep}")
+    if len(sizes) > 1:
+        problems.append("캐러셀 5장의 이미지 비율은 동일해야 합니다.")
     alts = [s.get("alt") for s in post["slides"]]
     for i, a in enumerate(alts, 1):
         try:
@@ -118,7 +119,7 @@ def check(post_dir: Path) -> list[str]:
                 pass
     try:
         build_ig_caption(post["caption"], post.get("coupang", {}).get("enabled", False))
-        if threads_policy.enabled(post):
+        if require_threads:
             build_threads_text(post["threads"], post.get("coupang", {}).get("enabled", False))
     except Exception as e:
         problems.append(str(e))
@@ -131,138 +132,39 @@ def check(post_dir: Path) -> list[str]:
     return problems
 
 
-# ── publish ──────────────────────────────────────────────
+# ── publish (policy v2) ───────────────────────────────────
 def _state() -> dict:
-    return json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+    return G.read_state(STATE)
 
 
 def _save_state(st: dict) -> None:
-    STATE.parent.mkdir(parents=True, exist_ok=True)
-    STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
+    G.atomic_state(STATE, st)
 
 
-def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True) -> dict:
+def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True, *, now=None) -> dict:
+    post_dir = post_dir.resolve()
+    if not dry_run:
+        if not s.live_publish:
+            raise G.Hold("LIVE_PUBLISH=yes 필요")
+        if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("PUBLISH_CHECKPOINT") != "git-main":
+            raise G.Hold("실제 게시는 전용 Actions workflow에서만 허용")
+        if post_dir.parent != (C.ROOT / "content").resolve():
+            raise G.Hold("content/ 직속 게시물 폴더만 허용")
+    if post_dir.name in _state():
+        raise G.Hold("기존 게시 폴더는 자동 재게시하지 않습니다")
     post = load_post(post_dir)
-    out = post_dir / "out"
-    pid = post_dir.name
-    st = _state()
-    done = st.get(pid, {})
-    coupang = post.get("coupang", {}).get("enabled", False)
-    ai = post.get("ai_generated")  # 실사풍 AI 이미지면 true → is_ai_generated 로 전달
-    host = MediaHost(s, dry_run)
-    ig = InstagramClient(s.ig_base, s.ig_token, s.ig_user_id, dry_run)
-    th = ThreadsClient(s.threads_base, s.threads_token, s.threads_user_id, dry_run)
-    slides = sorted(out.glob("slide_*.jpg"))
-    urls = [host.url_for(p, f"{pid}/{p.name}") for p in slides]
-    alts = [s_.get("alt") for s_ in post["slides"]]
-    caption = (out / "caption.txt").read_text(encoding="utf-8")
-
-    single = post.get("feed_format") == "single_image"
-    feed_key = "ig_image" if single else "ig_carousel"
-    container_key = "_ig_image_container" if single else "_ig_carousel_container"
-    if feed_key not in done:
-        cid = done.get(container_key)
-        if not cid:
-            if single:
-                cid = ig.image_container(urls[0], alt_text=alts[0], caption=caption, ai_generated=ai)
-            else:
-                kids = [ig.image_container(u, alt_text=a, carousel_item=True) for u, a in zip(urls, alts)]
-                for k in kids:
-                    ig.wait_ready(k, every_s=15, first_wait_s=10)
-                cid = ig.carousel_container(kids, caption, ai)
-            ig.wait_ready(cid, every_s=15, first_wait_s=10)
-            if not dry_run:
-                done[container_key] = cid
-                st[pid] = done
-                _save_state(st)
-        done[feed_key] = ig.publish(cid, caption, "IMAGE" if single else "CAROUSEL_ALBUM")
-        if not dry_run:
-            st[pid] = done
-            _save_state(st)
-
-    reel = out / "reel.mp4"
-    # 2026-12-05 오전 변경: 영상은 다시 릴스가 기본(reel.as="reels"). 스토리는 reel.as="story"일 때만.
-    reel_as = post.get("reel", {}).get("as", "reels")
-    if reel.exists() and post.get("reel", {}).get("enabled", True) and reel_as == "story" \
-            and "ig_story_video" not in done:
-        vid = ig.story_video_container(host.url_for(reel, f"{pid}/reel.mp4"))
-        ig.wait_ready(vid, timeout_s=900, every_s=30, first_wait_s=30)
-        done["ig_story_video"] = ig.publish(vid)
-        if not dry_run:
-            st[pid] = done
-            _save_state(st)
-
-    if reel.exists() and post.get("reel", {}).get("enabled", True) and reel_as == "reels" and "ig_reel" not in done:
-        # 1:1 슬라이드를 릴스 표지로 쓰면 9:16에서 잘리므로, 지정한 9:16 표지가 있을 때만 사용
-        cover = post.get("reel", {}).get("cover_url")
-        rid = done.get("_ig_reel_container")
-        if not rid:
-            rid = ig.reel_container_resumable(reel, caption, cover_url=cover, ai_generated=ai,
-                                               # 2026-12-05 사용자 요청: 릴스는 프로필 기본 그리드에 안 보이게(릴스 탭에만)
-                                               share_to_feed=post.get("reel", {}).get("share_to_feed", False))
-            ig.wait_ready(rid, timeout_s=900, every_s=30, first_wait_s=30)
-            if not dry_run:
-                done["_ig_reel_container"] = rid
-                st[pid] = done
-                _save_state(st)
-        done["ig_reel"] = ig.publish(rid, caption, "VIDEO")
-        if not dry_run:
-            st[pid] = done
-            _save_state(st)
-
-    story = out / "story.jpg"
-    if story.exists() and post.get("story", {}).get("enabled") and "ig_story" not in done:
-        sid = ig.story_container(host.url_for(story, f"{pid}/story.jpg"))
-        ig.wait_ready(sid)
-        done["ig_story"] = ig.publish(sid)
-        if not dry_run:
-            st[pid] = done
-            _save_state(st)
-
-    if "threads" not in done and threads_policy.enabled(post) and not s.threads_token and not dry_run:
-        log.warning("스레드 토큰(THREADS_ACCESS_TOKEN)이 없어 스레드 게시는 건너뜁니다.")
-    elif "threads" not in done and threads_policy.enabled(post):
-      try:
-          text, topic = build_threads_text(post["threads"], coupang)
-          imgs = urls[: C.THREADS_CAROUSEL_MAX]
-          if len(imgs) >= 2:
-              kids = [th.image_container(u, carousel_item=True) for u in imgs]
-              for k in kids:
-                  th.wait_ready(k)
-              cid = th.carousel_container(kids, text, topic)
-          else:
-              cid = th.image_container(imgs[0], text=text, topic_tag=topic)
-          th.wait_ready(cid)
-          done["threads"] = th.publish(cid)
-          if not dry_run:
-              st[pid] = done
-              _save_state(st)
-      except Exception as e:  # 스레드 실패가 인스타 게시를 막지 않게
-        log.warning("스레드 게시 실패(인스타는 정상): %s", e)
-
-    done["_calls"] = len(ig.calls) + len(th.calls)
-    return done
+    if post.get("approved") is not True:
+        raise G.Hold("approved=true 필요")
+    now = now or datetime.now(C.KST)
+    entry = _state().get(G.bundle_id(post))
+    plan = G.active_plan(entry) if entry else G.required(post, slot_time(post) or now)
+    if problems := check(post_dir, require_threads="threads" in plan):
+        raise G.Hold("규칙 검사 실패: " + "; ".join(problems))
+    history = Path(os.environ.get("HISTORY_CSV", str(C.ROOT / ".topic-source" / "history.csv")))
+    return G.publish(post_dir, STATE, history, Adapter(post_dir, s, dry_run),
+                     now=now, dry_run=dry_run,
+                     checkpoint=None if dry_run else G.git_checkpoint)
 
 
 def due_posts(content_dir: Path, now: datetime, grace: timedelta = timedelta(hours=3)) -> list[Path]:
-    """approved=true, 예약시간 ≤ 현재 < 예약시간+grace, 아직 게시 안 된 것.
-    GitHub Actions 예약 실행은 몇 분~수십 분 늦을 수 있어 grace를 둔다."""
-    st = _state()
-    due = []
-    for pj in sorted(content_dir.glob("*/post.json")):
-        post = json.loads(pj.read_text(encoding="utf-8"))
-        if not post.get("approved"):
-            continue
-        try:
-            t = slot_time(post)
-        except ValueError as e:  # 지금 규칙에 없는 시간대 게시물은 건너뛰고 기록만
-            log.warning("건너뜀 %s: %s", pj.parent.name, e)
-            continue
-        done = st.get(pj.parent.name, {})
-        feed_key = "ig_image" if post.get("feed_format") == "single_image" else "ig_carousel"
-        required = {feed_key}
-        if threads_policy.enabled(post):
-            required.add("threads")
-        if t <= now < t + grace and not required <= done.keys():
-            due.append(pj.parent)
-    return due
+    return G.due_posts(content_dir, STATE, now, grace)

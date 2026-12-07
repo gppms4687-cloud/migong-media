@@ -18,9 +18,9 @@
 | 릴스 렌더링 | `insta_auto/render.py` | 같은 슬라이드로 1080×1920(9:16) MP4. `01 ·` 번호 굵은 자막 + 반투명 크림 바, H.264/AAC 30fps |
 | 캡션 | `insta_auto/captions.py` | 4줄(훅 / 요약 / 👉저장·공유 / 해시태그 3~5개). 쿠팡 상품이면 대가성 문구 자동 추가 |
 | 스레드 본문 | `insta_auto/captions.py` | `~ 정리했어요✨` / `저장해두셨다가 ~ 꺼내보세요🙌` (+상품이면 인포크 안내) / 해시태그 |
-| 규칙 검사 | `insta_auto/pipeline.py` `check` | 크기·포맷·장수·ALT·출처·캡션 규칙·메타데이터 잔존·업로드 시간(07:30/10:30/13:30/16:30/19:30)·위치태그 없음 |
+| 규칙 검사 | `insta_auto/pipeline.py` `check` | 크기·포맷·장수·ALT·출처·캡션 규칙·메타데이터 잔존·명시 예약 시각·위치태그 없음 |
 | 게시 | `insta_auto/api.py` | 인스타 캐러셀 → 인스타 릴스 → 스레드 캐러셀 순서. 중간 실패 시 이미 올라간 것은 다시 올리지 않음 |
-| 예약 | `.github/workflows/publish.yml` | 하루 4회 GitHub Actions가 `due` 명령 실행 |
+| 예약 | `.github/workflows/publish.yml` | 15분 간격으로 지정 예약과 중단된 채널을 확인 |
 | 댓글 | `insta_auto/comments.py` | **내 게시물** 댓글에 대한 답글 *초안*만 출력 (자동 게시 안 함) |
 
 ---
@@ -43,25 +43,22 @@ cp .env.example .env
 설치 확인 (실제 계정에 아무것도 안 보냄):
 ```bash
 python -m pytest -q
-python -m insta_auto build content/2026-12-03_0930_example
-python -m insta_auto check content/2026-12-03_0930_example
-python -m insta_auto publish content/2026-12-03_0930_example     # 로컬은 항상 dry-run: 보낼 요청만 출력
 ```
 
 ---
 
 ## 3. 게시물 하나 만들기
 
-1. `content/2026-12-03_0930_example` 폴더를 복사해 `content/<날짜>_<시간>_<주제>` 로 이름을 바꿉니다.
-2. `src/` 에 사진을 넣습니다. 표지 이미지는 외부 AI 도구로 만든 *파스텔 3D 클레이* 이미지를 `src/cover.png` 로 넣습니다(이 코드는 이미지를 생성하지 않습니다).
-3. `post.json` 을 채웁니다.
+1. `examples/post-policy-fields.json`을 `content/<폴더>/post.json`으로 복사합니다.
+2. 서로 다른 주제 5개의 완성 카드를 `out/slide_01.jpg`부터 `slide_05.jpg`까지 순서대로 둡니다.
+3. 각 카드에 고정 `topic_id`, 주제명 `topic_title`, 분류 `topic_category`와 ALT를 입력합니다. 같은 주제를 부르는 다른 이름은 `topic_aliases`에 넣습니다.
 
 | 필드 | 설명 |
 |---|---|
-| `slot` | `"2026-12-03 07:30"` 형식, KST. 07:30/10:30/13:30/16:30/19:30 외에는 거부 |
+| `publish_mode`, `slot` | 기본은 `immediate`이며 시간 입력 없이 승인된 한 묶음을 워크플로에서 지정합니다. 날짜·시간 요청이 있을 때만 `scheduled`와 KST 시각(예: `2026-12-07 09:17`)을 함께 저장합니다. |
 | `approved` | 육안 검수 후 `true`. `false` 면 예약 시간이 돼도 게시 안 함 |
 | `ai_generated` | 실사풍 AI 이미지가 들어가면 `true` → API의 AI 표시 파라미터로 전달 (아래 5장 참고) |
-| `slides[]` | `type`: `cover` / `photo` / `card`. 표지 외에는 `credit`(출처) 필수, 모든 장에 `alt`(키워드 포함) 필수 |
+| `slides[]` | `prebuilt`는 검수한 JPEG를 그대로 사용합니다. 렌더링하는 `photo` / `card`에는 `credit`이 필요합니다. 모든 장에 `alt`를 입력합니다. |
 | `reel` | `enabled`, `seconds_per_slide`, `subtitles`(없으면 소제목을 `01 ·` 번호로 자동 사용) |
 | `caption` | `hook`, `summary`, `hashtags`(3~5개), `cta`(선택) |
 | `threads` | `title`, `when`, `hashtags`, `body`(선택) |
@@ -116,7 +113,7 @@ python -m insta_auto check content/2026-12-05_2030_겨울간식
 | 9:16 세로 | 인스타 **피드 이미지**는 API상 4:5~1.91:1만 허용 → 9:16은 **릴스**(권장 비율 9:16)나 **스토리**(`media_type=STORIES`)로 올려야 합니다. API로 올리면 웹 업로드 화면의 '1:1 자르기' 단계 자체가 없어 1080×1920 파일 비율 그대로 올라갑니다. | 릴스 자동, 스토리는 `post.json` 에 `"story": {"enabled": true}` |
 | 이미지 형식 | 인스타 API 이미지 게시는 **JPEG만**, 8MB 이하, sRGB, 비율 4:5~1.91:1 | 코드가 JPEG·sRGB로 강제 변환 |
 | 캐러셀 장수 | 인스타 미디어 레퍼런스는 최대 20장, 게시 가이드 페이지는 10장으로 적혀 있어 문서끼리 다름(10장 이하가 안전), 스레드 2~20장. 릴스는 캐러셀에 넣을 수 없음 | 검사 단계에서 차단 |
-| 게시 한도 | 스레드 24시간 250건. 인스타는 컨테이너 생성 24시간 400개 제한이 있고, 게시 한도는 `content_publishing_limit` 로 조회 | 하루 4회(캐러셀+릴스=8건)라 여유 있음. `limits` 명령으로 확인 |
+| 게시 한도 | 스레드 24시간 250건. 인스타는 컨테이너 생성 24시간 400개 제한이 있고, 게시 한도는 `content_publishing_limit` 로 조회 | `limits` 명령으로 확인 |
 | 스레드 해시태그 | 공식 문서상 게시물당 **토픽 태그는 1개만** 인정(첫 번째 유효 태그). 본문 속 #태그는 하위호환용 | 첫 해시태그를 `topic_tag` 로 보내고 나머지는 본문에 글자로 남김 |
 | 스레드 글자수 | 500자, 이모지는 UTF-8 바이트로 계산 | 검사 단계에서 보수적으로 계산 |
 | 위치 태그 | API에 `location_id` 가 있지만 규칙상 사용 안 함 | 코드에서 보내지 않음, `location` 필드 있으면 검사 실패 |
@@ -126,19 +123,18 @@ python -m insta_auto check content/2026-12-05_2030_겨울간식
 | 협찬·공구 DM | 인스타 로그인 방식 권한 목록에 `instagram_business_manage_messages`(메시지 송수신)가 있습니다. 대화 조회 엔드포인트의 세부 형식은 공식 문서에서 아직 확인하지 못해, 실제 연결 후 1회 검증이 필요합니다 | `python -m insta_auto dm-deals`: 협찬·공구 단어가 든 DM만 모아 보여줌. **자동 답장 없음**(승인 후 직접 회신) |
 | 내 게시물 삭제 | Meta 공식 API의 `DELETE /<IG_MEDIA_ID>`는 Facebook 로그인 방식과 `instagram_manage_contents` 권한에서만 지원. 캐러셀은 개별 장이 아니라 캐러셀 전체 ID를 삭제 | GitHub Actions의 `delete_media_id` 입력으로만 실행. Instagram 로그인 방식이면 우회하지 않고 중단 |
 | 남의 게시물 좋아요/댓글/팔로우 | 인스타그램 이용약관은 허가 없이 자동화된 수단으로 계정 활동·정보 수집을 하는 것을 금지 | **자동화하지 않습니다.** 해시태그 글에 좋아요·공감 댓글은 직접 해 주세요. 내 게시물 댓글 답글 *초안*(`reply`)만 제공 |
-| 예약 시각 정확도 | GitHub 문서상 Actions 예약 실행은 부하가 높을 때 지연될 수 있음 | 예약 시각부터 3시간 안에 실행되면 게시. 분 단위 정확도가 필요하면 내 컴퓨터 cron 사용 |
+| 예약 시각 정확도 | GitHub 문서상 Actions 예약 실행은 부하가 높을 때 지연될 수 있음 | 최초 실행 유예는 3시간. 실행이 시작된 묶음은 누락 채널만 재시도 |
 
 ---
 
 ## 6. 자동 예약 실행
 
 ### 방법 A: GitHub Actions (컴퓨터를 꺼둬도 됨)
-1. 이 폴더를 **비공개(private)** GitHub 저장소로 올립니다. (`.gitignore` 가 `.env` 와 원본 사진 `src/` 를 제외합니다)
-2. 저장소 → Settings → Secrets and variables → Actions
-   - **Secrets**: `IG_USER_ID`, `IG_ACCESS_TOKEN`, `THREADS_USER_ID`, `THREADS_ACCESS_TOKEN`, `S3_BUCKET`, `S3_ENDPOINT_URL`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`
-   - **Variables**: `IG_LOGIN_TYPE`(instagram/facebook). 준비가 끝나면 `LIVE_PUBLISH=yes` 추가 (없으면 dry-run만 실행)
-3. 로컬에서 `build` → `check` → 검수 → `approved: true` 로 바꾼 뒤 `out/` 폴더까지 커밋·푸시.
-4. KST 07:30/10:30/13:30/16:30/19:30(UTC 22:30/01:30/04:30/07:30/10:30)에 승인된 게시물이 올라가고, `state/published.json` 에 기록이 커밋됩니다.
+1. 스레드 게시 중지 기간에는 워크플로에 인스타그램 인증 정보만 전달합니다. 비공개 주제 저장소의 `history.csv`를 읽고 기록하는 데는 해당 저장소의 Contents 읽기·쓰기 권한이 있는 `TOPICS_TOKEN`을 사용합니다. `LIVE_PUBLISH=yes`일 때만 실제 전송합니다.
+2. 즉시 공개를 요청받으면 `main`의 `scheduled-publish`에서 승인된 폴더 하나를 지정합니다. 예약 실행은 명시된 예약과 이미 시작한 묶음의 재시도만 처리합니다.
+3. 2026-12-07 운영자 지시로 스레드 게시를 중지했습니다. 명시적인 재개 지시 전까지 새 승인, 예약 시각 도래, 기존 미완료 채널 모두 스레드 전송 대상에서 제외됩니다.
+4. `history.csv`는 주제 이력입니다. 일치하면 확인을 위해 보류합니다. 이번 승인본의 제작 행이라면 원본의 `생성일`, `분류`, `제목`을 그대로 담은 객체를 `post.json`의 `history_rows` 배열에 넣을 수 있습니다. 기존 게시 ID, 주제, 이미지 및 계정 최근 게시물 검사는 계속 적용됩니다. 로컬 모의 실행에서 사용할 CSV 경로는 `HISTORY_CSV`로 지정합니다.
+5. 채널별 완료 근거는 `state/published.json`의 게시 ID입니다. 공개 요청 전에 시도를 기록하고, 응답이 불확실하면 해당 채널은 재전송을 보류합니다. `python -m insta_auto.reconcile_state --help`에서 확인 결과에 따른 기록 정정안 생성 방법을 볼 수 있습니다. 과거 카드 원본과 RGB 픽셀의 SHA-256 및 근거 커밋은 `insta_auto/legacy_publications.json`에 있습니다.
 
 ### 로컬 실게시 금지
 로컬 컴퓨터·cron·브라우저에서는 실제 게시를 실행하지 않습니다. 로컬 명령은 빌드·검사·dry-run 전용이며, 실게시에는 반드시 GitHub Actions 워크플로를 사용합니다.

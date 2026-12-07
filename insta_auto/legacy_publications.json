@@ -1,0 +1,314 @@
+{
+  "2026-12-04_1630_seoul-winter-festival": {
+    "record_commit": "36578209151fa51b7b6a266a6dfc0b0b46ac0f94",
+    "feed_id": "17969735828984367",
+    "image_sha256": [
+      "149e768ff0bcba0a24769abc0fb6f58e2929d7c1c121324e3415e817ea66c0af",
+      "6b61383ff937a243b9bc7e423bb6e26dedabc336f484eaccb763b6e8aa159727",
+      "0855a8a4ca4778fe1429ec29efe456bfb261241bbb23e787cb8a5200b1d6d520",
+      "ff22f714eb3e5d06280cec34d7afac80b9982c8b2b6e4ba3b8dd834b9069bb09",
+      "439bd222a245a5b34198635491a953e40da2fc02f6cf1d3304697f580a7cc298"
+    ],
+    "titles": [
+      "서울윈터페스티벌",
+      "서울윈터페스티벌 52일 일정표, 아기랑 갈 날짜 고르기",
+      "광화문 마켓",
+      "서울빛초롱축제",
+      "뚝섬 크리스마스마켓",
+      "서울라이트",
+      "아이 낮잠이 끝났는데, 서울 겨울축제는 지금 어디로 가면 좋을까요? ❄️"
+    ],
+    "rgb_sha256": [
+      "d9c320f9e8c0a4b719ace7b08437f78ea0acea3079148dc13fcda20920244329",
+      "4f8ea5aa21b3d0e2ecffbde88aaa2cc3eff4483b1a95ed7f74643ab392c0f024",
+      "6f29ec503faab2ec7912c0841f42eb712986c6b29dc88b4c104680d043baf98b",
+      "956ce9ef811192b57ec8a396785cd6a3f5c429255f41c8498ceb9f4cc662db19",
+      "c6ff86a2719f9b96acee593ee2e94251aeafa2c96d1e79d08aa60ad5f4ffe8c1"
+    ]
+  },
+  "2026-12-04_1930_family-fridge-guide": {
+    "record_commit": "76fff638a88bc96822bc1941d31451f59a29efe6",
+    "feed_id": "17917311126508701",
+    "image_sha256": [
+      "d3ff65bb748311ca39c977c058bf9687f6acfb9d8c590d926e0b59d0b08f1f1b",
+      "1f41a17f8ad3a614b240a1261c370ae759eb83c0e4cbe98cec2ca8b1fa154595",
+      "320d8c9cb118fe646ca8145b2cb6ccc682b61f415891fa6fc2dd1057fc4f2ea2",
+      "df2f303c64152b429dbe1123c98405781d364f632cf1a854ed5b4e3e20ac994b",
+      "3124a1052f7ae22fed5294ff4577ad78d0d8cff9c6baddb66932d6eb3612ca71"
+    ],
+    "titles": [
+      "겨울 냉장고 정리, 아이 반찬 칸 따로 만드는 법",
+      "냉장고 정리",
+      "아이 반찬 보관",
+      "생고기 보관",
+      "달걀 보관",
+      "남은 국 보관",
+      "오늘 만든 아이 반찬, 냉장고 어느 칸에 두세요?"
+    ],
+    "rgb_sha256": [
+      "8898a5a870c4bd4926429944d57229c3de931edddf45d3d479abcb220ac62f30",
+      "a540a0c250d7a93cea0c74f500a4b8ae6a4d761609d3fe637ab87c5bae190e91",
+      "c135b6b373ab55dd1b044b1c6d5b874c7661717c0fb86eab0c927e90bdd95388",
+      "ff63c2e561b8fdded687cd5652a7c166984d2a997fb4c884409adc300c1fbde5",
+      "56a04853810380d8eb116a35e0bda9811c1b841767302b70cadb41530ffaac71"
+    ]
+  },
+  "2026-12-05_0730_humidifier": {
+    "record_commit": "fccdd3a8dfe00c4f0fbe831b2b645d8d5c70eef2",
+    "feed_id": "18061945967597063",
+    "image_sha256": [
+      "4bdbbd83d3337abd6833cd5bbed75203c47d634492e82f831c72c17d88d48afe",
+      "a81c1681e2d7c2eecd2459f9742dc3794fd85c46b1fc35a74fdd80b37325353c",
+      "f17ac3aa32218b9afe12a3e267872d5ef56d8b830006f85f01f36d9ed7503c23",
+      "3e8aa69f038472e8b3ce20a25417fcb12241ea3e0553dbb420e5b8f7ca4e70ae",
+      "ddb57f746a9dc5db81c7b13dc821b73213cfef7e2c20fa4e1d1a9a9c8c31ef1b"
+    ],
+    "titles": [
+      "아기방 가습기",
+      "아기방 가습기 관리 5가지",
+      "가습기 물 교체",
+      "가습기 세척",
+      "가습기 습도",
+      "창문에 물방울이 맺혀도 가습기를 계속 켜두시나요?"
+    ],
+    "rgb_sha256": [
+      "c48bb42d57a31cb3b1de8cdd80eb4f97187c18e3ea8064ec439708b914fae37d",
+      "e75c9bdf4a5aa845308706d91eaef3d428a644bd4ee5aeeb2dea13686c4d062c",
+      "35fb2adbdb11832f624d663d8ce775e16878d0f8ff8690ece93b1d775e014967",
+      "e3cdcb75c9938e59ee7d53737924ba6cf465d556a6af60637a5dfffbbf44c183",
+      "c0f4ca842f09f8305766f095900c6c803eb3c5443d1fda64bd3e0c587943ca6f"
+    ]
+  },
+  "2026-12-05_1030_childrens-museum": {
+    "record_commit": "a46bc6e2462e9865fa53198ad002c0bf22ccc5ca",
+    "feed_id": "17867061156697101",
+    "image_sha256": [
+      "a3b50037856134c0a249ace3706e50f463abdbf51b84994d189e72a9b21b5237",
+      "4e585ad2516a2d20e141b701c1fb1779e9fff6f2f2162398c037c7fadb5dd65b",
+      "251e4a0f298d2a14d3b12186db14499b1d74b495b172d56cccc62e7bfb195098",
+      "ecff664eab696e319daa1845d06c1d3ba09939f6114a5b7177d24505cdba291d",
+      "54520e5ee7431369d2f91001756928836a984c5804d3f63adeacbd3f34506c01"
+    ],
+    "titles": [
+      "국립중앙박물관 어린이박물관",
+      "국립중앙박물관 어린이박물관 겨울 이용법 (무료·예약·36개월 이하 공간)",
+      "데굴데굴놀이터",
+      "무료 관람인데 아기 몫도 예약해야 할까요?"
+    ],
+    "rgb_sha256": [
+      "3555bc6f1d1b8d4f04ae6a48612edb0dbc33febebfa1a97d159b21f1abe25dc3",
+      "b743a3eafb949522d7e2776d21b88326c00363a57faa9f12e0bc9d5cdded3176",
+      "0326f889c58d5336827ed5d3aec481a172758e7a1a8d18d924b900d23c92ccba",
+      "f06d524a247a2e27525a34ab5f10a6e4b65d631d2ee33c6ba3e18fcfb8318122",
+      "a2714a01254919715271e909c936a29b7bf93f790167395abdeeef1d6c505595"
+    ]
+  },
+  "2026-12-05_1330_botanic-park": {
+    "record_commit": "ad75db6a5e1798cc54dffc8e1b06e3c557db0316",
+    "feed_id": "18159557056521371",
+    "image_sha256": [
+      "981fd7eb34f9d019f9eb305a1b1d1d26ec8c3c0a933e81204b3bea0112e95447",
+      "04477a5a0024739a82a5f6b679dab80447d7438233063394ee917050b847cb49",
+      "056c63923ae91cf4a9f226bdce969b6eccdef857bef6b5546834d75208e860ca",
+      "7e8d73045ce8c678c6604cd650b40c9d2c7c2022b78c9ffa9d65af73082df17b",
+      "7ead4ae170653f8cd46412601f2044d9f1926ba593d2582b105dca5effec15e8"
+    ],
+    "titles": [
+      "서울식물원",
+      "겨울에도 온실은 따뜻해요, 서울식물원 아기랑 동선",
+      "오후 4시에 출발하면 온실을 볼 수 있을까요?"
+    ],
+    "rgb_sha256": [
+      "c87c2427410f60f9e0e51a5d852d344b5bb8a7e07c8df8ab55af62e33271e666",
+      "77bdd3a35280f7a71d6ea2e386935f20f188abe1c8336da59d58ae4295ea447f",
+      "b973247ede5705e682ac936dfefa2b302023c0efdbc2bbcc03e46f26523cf27b",
+      "83317f0a7c369ba560f95b04215c1c0d20389b2addf73b4e0b2d2b3030dde62f",
+      "7605e32c5d39ece1220a294e52341a8287201bb3eb749e1336df245335f8e236"
+    ]
+  },
+  "2026-12-05_1630_electric-mat": {
+    "record_commit": "c5001ec50ae519d99fe1dc4fb67854979a42beb9",
+    "feed_id": "17916366243488027",
+    "image_sha256": [
+      "2f741602d932ed109245cb513ac160f7cbc4c13b6e2ef773cf4ae0b7aa786914"
+    ],
+    "titles": [
+      "전기장판",
+      "온수매트",
+      "아기 있는 집 전기장판·온수매트 안전 수칙",
+      "매트리스 소재부터 확인하셨나요?"
+    ],
+    "rgb_sha256": [
+      "dd5e19108788c45e34df90cd8004c2f3262242b914f4aeb1edbb9a2d2a14b2dd"
+    ]
+  },
+  "2026-12-05_1930_heated-vest": {
+    "record_commit": "1288cc2d80eae2a7dc3591566ba55b40ed19184c",
+    "feed_id": "17942302758402342",
+    "image_sha256": [
+      "276d577561786d65774aa050fe44d8de8182088078d83af352bfc0eaf452f771"
+    ],
+    "titles": [
+      "발열조끼",
+      "온열 의류",
+      "발열조끼·온열 의류, 입히기 전 6가지 수칙",
+      "발열조끼 위에 패딩을 여러 겹 입어도 될까요?"
+    ],
+    "rgb_sha256": [
+      "4ce93aecca1b54326f2721b7e7e3d37d79c994db805cbc68bfe04407ec335d51"
+    ]
+  },
+  "2026-12-06_1030_child-flu-vaccine": {
+    "record_commit": "012dfa4dcb318f83d808492e8734e0cdf00273fb",
+    "feed_id": "17967668502229886",
+    "image_sha256": [
+      "a20d0e73e7030baea3286f1ee26f3e3d390ac37a2b8f0b7ce54390c0b92e87ed"
+    ],
+    "titles": [
+      "아이 독감 무료 접종",
+      "아이 독감 무료 접종, 14세까지·4월 30일까지 정리",
+      "어린이 독감 예방접종",
+      "올겨울, 한 번 맞으면 될까요?"
+    ],
+    "rgb_sha256": [
+      "c726d55775f121acb004c0198e93c9fa8f0d37dad27a0003e8bb7161bffbdace"
+    ]
+  },
+  "2026-12-06_1330_winter-layers": {
+    "record_commit": "d9d1edd8f557c14c8a868c3c9280e85004f0a603",
+    "feed_id": "17883193629632529",
+    "image_sha256": [
+      "84c0ddfbb5a024a7bf60c075ca8afb74272c6407f3c255a3c00f9039a454e6b1"
+    ],
+    "titles": [
+      "두꺼운 옷 한 벌보다 얇게 여러 겹, 아이 겨울 옷 입히기",
+      "아이 겨울 옷 입히기",
+      "겨울 옷 겹쳐 입기",
+      "눈놀이 가방에 여벌 장갑이 있나요?"
+    ],
+    "rgb_sha256": [
+      "51dd07c3c8e1b4d3a5c03f50759cab5c65a16eaf9712d36ee4b56e7fdf968a5b"
+    ]
+  },
+  "2026-12-06_1630_winter-car-seat": {
+    "record_commit": "265449cea7b6a8fbbbf78bd512a1e859d8f47139",
+    "feed_id": "18481187404140332",
+    "image_sha256": [
+      "f6d362386a173e20bc55fd96ba118739aff0a677e18bbe6e56d11ad0b3020e06"
+    ],
+    "titles": [
+      "카시트에 패딩 입힌 채 벨트 채우면 안 되는 이유",
+      "카시트 패딩",
+      "겨울 카시트",
+      "차 안에서도 패딩을 입혀야 할까요?"
+    ],
+    "rgb_sha256": [
+      "1bc79699c921ff7a6d12d043680d1447846bb95cc10803b536b50e5138dab8f0"
+    ]
+  },
+  "2026-12-06_1645_xmas-deals": {
+    "record_commit": "66217e3591b603809807894871d5d5e1d9f404c4",
+    "feed_id": "18179671273457068",
+    "image_sha256": [
+      "29adbc240def7b9c4b4dbf2ff67fcab0440b75f4eb8faf63b792d41c41bb4eaf"
+    ],
+    "titles": [
+      "크리스마스 선물·케이크 할인 5",
+      "크리스마스 선물 할인",
+      "크리스마스 케이크 할인",
+      "아이 크리스마스 선물이랑 케이크, 할인 끝나기 전에 한 장으로 보세요. 🎄"
+    ],
+    "rgb_sha256": [
+      "6ad1f5bdb96a6f01a16004d66588300eb80ad05922056325e0f09437c9d39c8c"
+    ]
+  },
+  "2026-12-06_1930_christmas-deals-carousel": {
+    "record_commit": "e46c73553cdcf8375395a16131b19c69544f3754",
+    "feed_id": "18112640663623350",
+    "image_sha256": [
+      "2497720207ac179ba0fc5010c2f306161742b79fd942bfdd523b541bdc3c63b7",
+      "efd4dc75d0bc75fe488250372d87530197bebdae36fc0f3e93fadeb6d5c50e4b",
+      "85c863f81cf7185617438d795fee3c526d1f4d01f766d06fc55ad0451ae1199d",
+      "c17df222fd783c7c9d964786b29048d9b68110ad563bed259aff46d41775f793",
+      "c963aac72ed5e72c89f7329f296f57358d6e40b4f4e2dc9cf98aa4c715b8770a"
+    ],
+    "titles": [
+      "크리스마스 선물·케이크 할인 5",
+      "토이저러스 레고",
+      "영유아 완구",
+      "헬로카봇",
+      "파스쿠찌 케이크 예약",
+      "투썸 케이크 예약",
+      "파리바게뜨 케이크 예약",
+      "뚜레쥬르 케이크 예약",
+      "배스킨라빈스 케이크 예약",
+      "롯데마트 케이크 예약",
+      "GS25 케이크 예약",
+      "크리스마스 선물과 케이크, 어디서 예약할지 한 번에 정리했어요. 🎄"
+    ],
+    "rgb_sha256": [
+      "0af199b8aaaacbcab3cbaac22c9154b8a6738641bd0e7781dd3209f3673f5972",
+      "ef7f7a78c87424ff0d172743c962c47a961b80a5f7f1068c8d9a1e24a3993f5d",
+      "ada39307031c4afe4da680692edb8e4c1f179f9f0b82a29895ab8b24702f3967",
+      "c422659554130c8e1d3506ab4fd316920d53567934d08dee5200b075b0dc1e24",
+      "da729966e25bb4814fd9c25d8944ba724a4b9866a5763c4110145ed6b3a09397"
+    ]
+  },
+  "2026-12-06_1930_cooked-rice": {
+    "record_commit": "8bc5a4318388933e18c2b5d5b72af7c649187b94",
+    "feed_id": "17985236847130593",
+    "image_sha256": [
+      "e0c61ab2de3f7d25fc461eb40c23afac93633874f0fc9395fe971c5454e8efd1"
+    ],
+    "titles": [
+      "아이 밥 냉동 보관 4원칙 (냉장 24시간, 냉동 1주일)",
+      "아이 밥 냉동 보관",
+      "밥 냉장 보관",
+      "내일 먹을 밥과 얼릴 밥을 나눠 볼까요?"
+    ],
+    "rgb_sha256": [
+      "3ac8dc13937f11444890446556563bf00ad58a1ebd8c89fd3314a0aa3fc5e63c"
+    ]
+  },
+  "2026-12-06_2300_winter-mom-info-5": {
+    "record_commit": "b25d2acb49a62674a3a5a70d4319071a8303d138",
+    "feed_id": "18095170244214185",
+    "image_sha256": [
+      "13318709c11b5b3d600a76c3965c8ea33bedd2669095e2b698813761db42e67f",
+      "6fe81c56afb61a6f18a7835b54fc6fc8576ef0e3fcf2394b86a89951ddc34d19",
+      "5449069bbf12fac74e7661d4b22ec39ae8a00ce31c942a3a133dc42c8a822299",
+      "94075581f2575a954fb8d56a1c418238ca0b02456d885b1d3b6c9b59a032e25f",
+      "4340f7fa27652234075c2aa9f18bce72edf7261024040f25cc39c137202b54d9"
+    ],
+    "titles": [
+      "이번 주 엄마들이 저장해 둘 겨울 정보 5가지를 한 번에 모았어요. ❄️",
+      "12월 제철 재료 10분 아침",
+      "추운 날 가기 좋은 서울 무료 실내",
+      "아이와 보는 서울 겨울행사",
+      "아이 핫팩 안전수칙",
+      "준비물 하나로 집콕놀이"
+    ],
+    "rgb_sha256": [
+      "40a95630fcfec17707444b289d84b5f095bca669dfdb37848578d737b37ec1ff",
+      "6dd7ac605b895b568172659194885371196690a82f42e81bbb94ddd6816ae329",
+      "14bbc349bfc65779a215aad0422fba3958e72164ce164367902b984c6ce2d23c",
+      "a5987f11159cf03ba0791b863302a89dd299c906f2dd901c8d9939027c9bf2e3",
+      "1d732ec989cf907bc51db44b7673f9de444ffb1e2e3f246801982e3c3362872e"
+    ]
+  },
+  "2026-12-07_0730_block-play": {
+    "record_commit": "5c8aee281a722a2c5890d8c5fe808d8806a9c005",
+    "feed_id": "18162332953474233",
+    "image_sha256": [
+      "0d43b45859b89d9b824d1e598d846a53ff6baebdea3fbcbe3333865cf65e8b33"
+    ],
+    "titles": [
+      "블록 한 통으로 무슨 말을 건넬까요?",
+      "블록 놀이",
+      "블록으로 아이와 주고받을 말"
+    ],
+    "rgb_sha256": [
+      "a0c070727473f2632166bb1bc06760486ac5e561be8857b48649e4b3c2e7f0ff"
+    ]
+  }
+}

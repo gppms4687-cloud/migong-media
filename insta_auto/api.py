@@ -148,28 +148,30 @@ class InstagramClient(_Client):
             time.sleep(every_s)
 
     def publish(self, creation_id: str, caption: str | None = None, media_type: str | None = None) -> str:
+        # A rate-limit response can follow a successful publish. Reconcile with
+        # read-only evidence; the guard keeps the attempt pending if it is ambiguous.
         try:
             return self._req("POST", f"{self.uid}/media_publish", {"creation_id": creation_id})["id"]
-        except ApiError as e:
-            # 실제 관찰(2026-12-04 두 번): 신규 앱은 media_publish가 403 code 4(호출 한도)를 돌려줘도
-            # 게시는 이미 된 경우가 있다 → 중복 게시를 막기 위해 최근 게시물에서 같은 캡션을 찾아 본다.
-            if "code 4" not in str(e) or not caption:
+        except ApiError as exc:
+            if not caption or not media_type or "code 4)" not in str(exc):
                 raise
-            time.sleep(30)
+            status = self._req("GET", creation_id, {"fields": "status_code"})
+            if status.get("status_code") != "PUBLISHED":
+                raise
             recent = self._req("GET", f"{self.uid}/media", {"fields": "id,caption,timestamp,media_type", "limit": 5})
-            # 첫 줄만 비교하면 같은 훅을 재사용한 다른 게시물을 오인할 수 있으므로
-            # 전체 캡션이 정확히 같은 최근 게시물만 복구 대상으로 인정한다.
-            expected = "\n".join(line.rstrip() for line in caption.strip().splitlines())
-            for m in recent.get("data", []):
-                if media_type and m.get("media_type") != media_type:
+            now = datetime.now(timezone.utc)
+            matches = []
+            for media in recent.get("data", []):
+                if media.get("media_type") != media_type or not media.get("id"):
                     continue
-                actual = "\n".join(line.rstrip() for line in (m.get("caption") or "").strip().splitlines())
-                if actual == expected:
-                    ts = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
-                    if datetime.now(timezone.utc) - ts < timedelta(minutes=15):
-                        log.warning("⚠️ 게시 응답은 한도 오류였지만 실제로 게시됨을 확인했습니다 (id %s)", m["id"])
-                        return m["id"]
-            raise
+                if (media.get("caption") or "").strip() != caption.strip():
+                    continue
+                stamp = datetime.fromisoformat(media["timestamp"].replace("Z", "+00:00"))
+                if timedelta(0) <= now - stamp < timedelta(minutes=15):
+                    matches.append(media["id"])
+            if len(matches) != 1:
+                raise
+            return matches[0]
 
     def publishing_usage(self) -> dict:
         return self._req("GET", f"{self.uid}/content_publishing_limit", {"fields": "quota_usage,config"})
@@ -229,7 +231,7 @@ class ThreadsClient(_Client):
         t0 = time.time()
         while True:
             st = self._req("GET", container_id, {"fields": "status,error_message"})
-            if st.get("status") in ("FINISHED", None):
+            if st.get("status") == "FINISHED":
                 return
             if st.get("status") in ("ERROR", "EXPIRED"):
                 raise ApiError(f"스레드 컨테이너 실패: {st}")

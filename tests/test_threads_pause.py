@@ -1,11 +1,9 @@
 """Checks the real pause setting with local state and no network."""
-import json
-from datetime import datetime
 from unittest.mock import Mock
 
 import pytest
 
-from insta_auto import config as C, pipeline, threads_policy
+from insta_auto import threads_policy
 from insta_auto.api import ApiError, ThreadsClient
 
 
@@ -20,24 +18,22 @@ def test_paused_client_never_creates_or_publishes_even_with_credentials():
     session.request.assert_not_called()
 
 
-def test_only_missing_threads_is_neither_due_nor_sent_on_manual_retry(tmp_path, monkeypatch):
-    folder = tmp_path / 'approved'
-    out = folder / 'out'
-    out.mkdir(parents=True)
-    post = {'approved': True, 'slot': '2026-12-07 10:30', 'feed_format': 'single_image',
-            'threads': {'enabled': True}, 'slides': [{'alt': 'card'}], 'reel': {'enabled': False}}
-    (folder / 'post.json').write_text(json.dumps(post))
-    (out / 'caption.txt').write_text('approved')
-    state = tmp_path / 'published.json'
-    monkeypatch.setattr(pipeline, 'STATE', state)
-    now = datetime(2026, 12, 7, 10, 30, tzinfo=C.KST)
-    assert pipeline.due_posts(tmp_path, now) == [folder]
-    state.write_text(json.dumps({folder.name: {'ig_image': '123'}}))
-    before = state.read_bytes()
-    assert pipeline.due_posts(tmp_path, now) == []
-    def forbidden(*args, **kwargs):
-        pytest.fail('Paused Threads reached the API')
-    monkeypatch.setattr(ThreadsClient, '_req', forbidden)
-    result = pipeline.publish_post(folder, C.Settings(threads_token='fake'), dry_run=False)
-    assert result['ig_image'] == '123' and 'threads' not in result and result['_calls'] == 0
-    assert state.read_bytes() == before
+def test_new_bundles_exclude_threads_with_or_without_opt_in():
+    from insta_auto import publish_guard as guard
+    for fields in ({}, {'enabled': True}, {'enabled': False}):
+        post = {'threads': fields, 'reel': {'enabled': False}}
+        assert guard.required(post, guard.THREADS_START) == ['ig_carousel']
+
+
+def test_frozen_threads_retry_is_suspended_and_receipts_preserved(tmp_path):
+    from insta_auto import publish_guard as guard
+    record = {'_plan': ['ig_carousel', 'threads'], 'ig_carousel': '123',
+              '_attempts': {'threads': {'container': '456'}}}
+    state = tmp_path / 'state.json'
+    guard.atomic_state(state, {'bundle:old': record})
+    assert guard.pending_report(state) == {}
+    assert guard.retryable(record) == []
+    result = guard.result(record, 'bundle:old')
+    assert result['paused'] == ['threads']
+    assert result['published'] == {'ig_carousel': '123'} and result['ambiguous'] == ['threads']
+    assert guard.read_state(state)['bundle:old'] == record

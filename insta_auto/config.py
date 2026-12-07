@@ -20,14 +20,14 @@ ROOT = Path(__file__).resolve().parent.parent
 KST = ZoneInfo("Asia/Seoul")
 
 # ── 운영 규칙 (프로젝트 메모리 기준) ─────────────────────────────
-UPLOAD_SLOTS_KST = ["07:30", "10:30", "13:30", "16:30", "19:30"]  # 2026-12-04 변경: 07:30부터 3시간 간격 하루 5회
+UPLOAD_SLOTS_KST = []  # 호환용: 고정 시간대 없음; 명시 예약만 사용
 CAROUSEL_SIZE = (1080, 1350)  # 4:5 매거진형 피드
-FEED_SIZES = {(1080, 1080), (1080, 1350)}  # 게시 허용: 정사각형·4:5 둘 다
+FEED_SIZES = {(1080, 1080), (1080, 1350)}
 REEL_SIZE = (1080, 1920)  # 9:16
 MIN_MARGIN_PX = 5  # 규칙상 최소 여백 (2026-12-04 변경: 20→5). 실제 렌더링은 SAFE_MARGIN_PX 사용
 SAFE_MARGIN_PX = 64
 HASHTAG_MIN, HASHTAG_MAX = 3, 5
-CAROUSEL_ITEMS_MIN, CAROUSEL_ITEMS_MAX = 5, 6  # 규칙: 한 캐러셀에 5~6장
+CAROUSEL_ITEMS_MIN, CAROUSEL_ITEMS_MAX = 5, 5  # 규칙: 5주제·5장
 
 COUPANG_DISCLOSURE = "*이 게시물은 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다."  # 사용자 지정 문구
 

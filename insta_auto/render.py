@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import re
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -183,6 +184,16 @@ def render_slide(slide: dict, post_dir: Path, idx: int) -> Image.Image:
 def render_carousel(post: dict, post_dir: Path, out_dir: Path) -> list[Path]:
     paths = []
     for i, s in enumerate(post["slides"], 1):
+        if s["type"] == "prebuilt":
+            dest = out_dir / f"slide_{i:02d}.jpg"
+            source = post_dir / s["image"]
+            if not source.is_file():
+                raise FileNotFoundError(source)
+            if source.resolve() != dest.resolve():
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, dest)
+            paths.append(dest)
+            continue
         if s["type"] != "cover" and not s.get("credit"):
             raise ValueError(f"{i}번 슬라이드에 출처(credit)가 없습니다. 규칙상 표지 이후 슬라이드는 출처 표기 필수.")
         img = render_slide(s, post_dir, i)

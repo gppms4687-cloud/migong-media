@@ -1,0 +1,19 @@
+{
+  "policy_version": 2,
+  "bundle_title": "예시: 오늘의 육아 정보 다섯 가지",
+  "approved": false,
+  "publish_mode": "immediate",
+  "feed_format": "carousel",
+  "slides": [
+    {"type":"prebuilt","image":"out/slide_01.jpg","alt":"검수된 카드 1 ALT", "topic_id":"example-topic-1","topic_title":"검수된 주제 1","topic_category":"유아식","topic_aliases":[]},
+    {"type":"prebuilt","image":"out/slide_02.jpg","alt":"검수된 카드 2 ALT", "topic_id":"example-topic-2","topic_title":"검수된 주제 2","topic_category":"여행·나들이","topic_aliases":[]},
+    {"type":"prebuilt","image":"out/slide_03.jpg","alt":"검수된 카드 3 ALT", "topic_id":"example-topic-3","topic_title":"검수된 주제 3","topic_category":"육아용품","topic_aliases":[]},
+    {"type":"prebuilt","image":"out/slide_04.jpg","alt":"검수된 카드 4 ALT", "topic_id":"example-topic-4","topic_title":"검수된 주제 4","topic_category":"생활용품·살림","topic_aliases":[]},
+    {"type":"prebuilt","image":"out/slide_05.jpg","alt":"검수된 카드 5 ALT", "topic_id":"example-topic-5","topic_title":"검수된 주제 5","topic_category":"시즌 장보기·행사","topic_aliases":[]}
+  ],
+  "reel":{"enabled":true,"prebuilt":true,"as":"reels","share_to_feed":false},
+  "threads":{"enabled":true,"text":"검수된 스레드 본문으로 대체"},
+  "caption":{"hook":"검수된 훅","summary":"검수된 요약","hashtags":["육아정보","유아식","나들이"]},
+  "story":{"enabled":false},
+  "coupang":{"enabled":false}
+}

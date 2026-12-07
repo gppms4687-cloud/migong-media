@@ -15,17 +15,6 @@ from insta_auto.captions import RuleError, build_ig_caption, build_threads_text
 from insta_auto.comments import draft_reply
 from insta_auto.metadata import image_metadata_report, strip_image
 
-EXAMPLE = C.ROOT / "content" / "2026-12-03_0730_example"
-
-
-@pytest.fixture
-def post_dir(tmp_path, monkeypatch):
-    d = tmp_path / "content" / "2026-12-03_0730_t"
-    shutil.copytree(EXAMPLE, d, ignore=shutil.ignore_patterns("out"))
-    monkeypatch.setattr(pipeline, "STATE", tmp_path / "state.json")
-    return d
-
-
 def test_strip_removes_exif_gps_icc(tmp_path):
     src = tmp_path / "in.jpg"
     exif = Image.Exif()
@@ -63,35 +52,6 @@ def test_threads_format():
     assert lines[0] == "겨울 간식 정리했어요✨"
     assert lines[1] == "저장해두셨다가 장보기 전에 꺼내보세요🙌"
     assert topic == "유아간식"
-
-
-def test_build_check_and_dry_run_publish(post_dir):
-    out = pipeline.build(post_dir)
-    slides = sorted(out.glob("slide_*.jpg"))
-    assert len(slides) == 3
-    assert all(Image.open(p).size == (1080, 1080) for p in slides)
-    assert (out / "reel.mp4").exists()
-    assert [p for p in pipeline.check(post_dir) if "캐러셀 장수" not in p] == []  # 예시는 3장
-    res = pipeline.publish_post(post_dir, C.Settings(), dry_run=True)
-    assert {"ig_carousel", "ig_reel"} <= res.keys() and "threads" not in res
-    assert not pipeline.STATE.exists()  # dry-run은 기록도 남기지 않음
-
-
-def test_due_requires_approval(post_dir):
-    now = datetime(2026, 12, 3, 7, 40, tzinfo=C.KST)
-    assert pipeline.due_posts(post_dir.parent, now) == []
-    pj = post_dir / "post.json"
-    data = json.loads(pj.read_text(encoding="utf-8"))
-    data["approved"] = True
-    pj.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-    assert pipeline.due_posts(post_dir.parent, now) == [post_dir]
-    assert pipeline.due_posts(post_dir.parent, now - timedelta(hours=1)) == []  # 예약시간 전
-    assert pipeline.due_posts(post_dir.parent, now + timedelta(hours=4)) == []  # 유예시간 지남
-
-
-def test_bad_slot_rejected():
-    with pytest.raises(ValueError):
-        pipeline.slot_time({"slot": "2026-12-03 10:00"})
 
 
 def test_live_client_sends_expected_requests(monkeypatch):
@@ -151,6 +111,7 @@ def test_live_publish_is_github_actions_only(monkeypatch):
         _live(args, settings)
 
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("GITHUB_REF", "refs/heads/main")
     assert _live(args, settings) is True
 
 
@@ -158,6 +119,7 @@ def test_live_publish_still_requires_repository_switch(monkeypatch):
     from insta_auto.__main__ import _live
 
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("GITHUB_REF", "refs/heads/main")
     with pytest.raises(SystemExit, match="LIVE_PUBLISH=yes"):
         _live(SimpleNamespace(live=True), SimpleNamespace(live_publish=False))
 
@@ -207,16 +169,6 @@ def test_auth_url():
 
     u = InstagramLogin("123", "sec", "https://localhost/cb").authorize_url()
     assert u.startswith("https://www.instagram.com/oauth/authorize?") and "instagram_business_content_publish" in u
-
-
-def test_story_dry_run(post_dir):
-    pj = post_dir / "post.json"
-    data = json.loads(pj.read_text(encoding="utf-8"))
-    data["story"] = {"enabled": True}
-    pj.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-    pipeline.build(post_dir)
-    assert (post_dir / "out" / "story.jpg").exists()
-    assert "ig_story" in pipeline.publish_post(post_dir, C.Settings(), dry_run=True)
 
 
 def test_threads_raw_text():
