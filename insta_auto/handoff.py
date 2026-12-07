@@ -1,0 +1,345 @@
+"""Approved GPT package -> immutable public staging -> Instagram only.
+
+No generation, no Threads calls. Drafts stay in the private topics repository.
+Every live attempt is journaled on main before the first media POST.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import tempfile
+import os
+from datetime import datetime, timedelta
+from pathlib import Path
+
+from PIL import Image
+from . import config as C, pipeline
+from .api import InstagramClient
+
+CARDS = [f"slide_{i:02d}.jpg" for i in range(1, 6)]
+PUBLIC = CARDS + ["caption.txt", "reel.mp4"]
+PRIVATE = ["CREDITS.md", "threads.txt"]
+REQUEST = "publish-request.json"
+MARKER = "handoff.json"
+FLAGS = ("approved", "public_assets_approved", "facts_verified", "visual_reviewed", "history_checked")
+ID_RE = re.compile(r"\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]{0,79}")
+DISCLOSURE = "이 게시물은 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다."
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def dump(path, obj):
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def digest(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def normalized(s):
+    return " ".join(str(s).casefold().split())
+
+
+def regular(path):
+    require(path.is_file() and not path.is_symlink() and path.stat().st_size > 0,
+            f"Missing, empty or linked file: {path.name}")
+
+
+def parse_time(value):
+    t = datetime.fromisoformat(value)
+    require(t.tzinfo is not None, "Approval needs an explicit timezone")
+    return t.astimezone(C.KST)
+
+
+def check_window(mode, approved_at, slot, now):
+    require(approved_at <= now + timedelta(minutes=5), "Approval is in the future")
+    if mode == "immediate":
+        require(now - approved_at <= timedelta(hours=24), "Immediate approval expired; ask owner again")
+    elif mode == "scheduled":
+        require(slot >= approved_at.replace(second=0, microsecond=0), "Scheduled slot precedes approval")
+        require(now < slot + timedelta(hours=3), "Scheduled approval expired; ask owner again")
+    else:
+        raise ValueError("Unknown approval mode")
+
+
+def caption_fields(raw, affiliate, ai):
+    require(len(raw) <= 2200 and not re.search(r"https?://|www\.", raw, re.I),
+            "Caption length or external URL")
+    lines = [s.strip() for s in raw.splitlines() if s.strip()]
+    if affiliate:
+        require(lines and lines[0].lstrip("*") == DISCLOSURE, "Affiliate disclosure must be first")
+        lines.pop(0)
+    else:
+        require(DISCLOSURE not in raw, "Affiliate disclosure and request disagree")
+    if ai:
+        require(lines and lines[0] == "AI 가상인물 포함 게시물", "AI disclosure must be first after affiliate disclosure")
+        lines.pop(0)
+    require(len(lines) >= 4, "Caption needs hook, summary, CTA and hashtags")
+    tags = lines[-1].split()
+    require(3 <= len(tags) <= 5 and len(set(tags)) == len(tags) and
+            all(re.fullmatch(r"#[\w]+", x) for x in tags), "Invalid hashtags")
+    require(lines[-2].startswith("👉"), "Caption CTA missing")
+    return {"hook": lines[0], "summary": "\n".join(lines[1:-2]), "cta": lines[-2], "hashtags": tags}
+
+
+def validate_source(src, now):
+    require(src.is_dir() and not src.is_symlink(), "Bundle directory required")
+    regular(src / REQUEST)
+    q = read_json(src / REQUEST)
+    cid = q.get("content_id", "")
+    require(q.get("schema") == 1 and isinstance(cid, str) and ID_RE.fullmatch(cid)
+            and src.name == cid, "Invalid or mismatched content_id")
+    datetime.strptime(cid[:10], "%Y-%m-%d")
+    require(all(q.get(flag) is True for flag in FLAGS), "Explicit owner approval and review flags required")
+    expected = set(PUBLIC + PRIVATE)
+    require(isinstance(q.get("sha256"), dict) and set(q["sha256"]) == expected,
+            "All five cards, reel, caption, credits and Threads draft must be hashed")
+    for name in expected:
+        path = src / name
+        regular(path)
+        require(digest(path) == q["sha256"][name], f"Approved bytes changed: {name}")
+    topics = q.get("topics")
+    require(isinstance(topics, list) and len(topics) == 5 and
+            all(isinstance(t, dict) and isinstance(t.get("title"), str) and t["title"].strip()
+                and isinstance(t.get("alt"), str) and 0 < len(t["alt"].strip()) <= 1000 for t in topics),
+            "Five independent topics and five ALT texts required")
+    require(len({normalized(t["title"]) for t in topics}) == 5, "Repeated topic")
+    require(len({q["sha256"][n] for n in CARDS}) == 5, "Repeated image")
+    a = parse_time(q["approved_at"])
+    mode = q.get("mode")
+    slot_text = q.get("slot")
+    if mode == "immediate":
+        require(slot_text is None, "Immediate request must not carry a scheduled slot")
+        # Legacy post.json validator requires a valid slot, but handoff immediate is never selected by due.
+        slot_text = a.strftime("%Y-%m-%d") + " 07:30"
+    slot = pipeline.slot_time({"slot": slot_text})
+    check_window(mode, a, slot, now)
+    links = q.get("affiliate_links", [])
+    require(isinstance(links, list) and all(isinstance(x, str) and
+            re.fullmatch(r"https://link\.coupang\.com/a/[A-Za-z0-9]+/?", x) for x in links),
+            "Affiliate links must be approved Coupang partner short links")
+    ai = q.get("ai_generated", False)
+    require(isinstance(ai, bool) and (not ai or q.get("ai_character_only") is True),
+            "Only the disclosed existing AI avatar is allowed")
+    raw = (src / "caption.txt").read_text(encoding="utf-8").strip()
+    cap = caption_fields(raw, bool(links), ai)
+    p = {
+        "slot": slot_text, "approved": True, "ai_generated": ai, "feed_format": "carousel",
+        "slides": [{"type": "prebuilt", "image": f"out/{n}", "alt": t["alt"]} for n, t in zip(CARDS, topics)],
+        "reel": {"enabled": True, "prebuilt": True, "as": "reels", "share_to_feed": False},
+        "caption": cap, "threads": {"enabled": False},
+        "coupang": {"enabled": bool(links), "items": [{"link": x} for x in links]},
+        "handoff": {"schema": 1, "content_id": cid, "mode": mode}
+    }
+    return q, p
+
+
+def check_media(folder):
+    out = folder / "out"
+    sizes = set()
+    for n in CARDS:
+        with Image.open(out / n) as im:
+            require(im.format == "JPEG" and im.size in {(1080, 1080), (1080, 1350)}, f"Bad card format: {n}")
+            sizes.add(im.size)
+            im.verify()
+    require(len(sizes) == 1, "Mixed card aspect ratios")
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                            "-show_entries", "stream=codec_name,width,height",
+                            "-of", "json", str(out / "reel.mp4")],
+                           check=True, capture_output=True, text=True)
+    streams = json.loads(probe.stdout).get("streams", [])
+    require(len(streams) == 1 and streams[0].get("codec_name") == "h264" and
+            (streams[0].get("width"), streams[0].get("height")) == (1080, 1920), "Reel must be H.264, 1080x1920")
+    problems = pipeline.check(folder)
+    require(not problems, "Package check failed: " + "; ".join(problems))
+
+
+def stage(src, root=C.ROOT, now=None):
+    now = now or datetime.now(C.KST)
+    q, post = validate_source(src, now)
+    dest = root / "content" / ("gpt-" + q["content_id"])
+    # Existing approved packages are immutable. Never delete or replace media/state.
+    if dest.exists():
+        marker = read_json(dest / MARKER)
+        require(marker.get("source_request_sha256") == digest(src / REQUEST), "Existing content_id conflicts")
+        verify(dest, now, check_expiry=False)
+        return False
+    state_file = root / "state" / "published.json"
+    state = read_json(state_file) if state_file.exists() else {}
+    require(dest.name not in state, "Existing publication state; hold")
+    existing_titles = set()
+    new_images = {q["sha256"][n] for n in CARDS}
+    new_caption = normalized((src / "caption.txt").read_text(encoding="utf-8"))
+    for other in (root / "content").glob("*"):
+        if not other.is_dir():
+            continue
+        if (other / MARKER).is_file():
+            existing_titles.update(normalized(x) for x in read_json(other / MARKER).get("topics", []))
+        cap = other / "out" / "caption.txt"
+        if cap.is_file():
+            require(normalized(cap.read_text(encoding="utf-8")) != new_caption, "Existing caption; hold")
+        for img in (other / "out").glob("slide_*.jpg"):
+            require(digest(img) not in new_images, "Existing card bytes; hold")
+    require(not existing_titles.intersection(normalized(t["title"]) for t in q["topics"]), "Existing topic title; hold")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        temp = Path(tmp) / dest.name
+        (temp / "out").mkdir(parents=True)
+        for name in PUBLIC:
+            shutil.copyfile(src / name, temp / "out" / name)
+        dump(temp / "post.json", post)
+        check_media(temp)
+        files = {f"out/{n}": digest(temp / "out" / n) for n in PUBLIC}
+        files["post.json"] = digest(temp / "post.json")
+        dump(temp / MARKER, {
+            "schema": 1, "content_id": q["content_id"], "mode": q["mode"],
+            "approved_at": q["approved_at"], "slot": post["slot"],
+            "source_request_sha256": digest(src / REQUEST),
+            "topics": [t["title"] for t in q["topics"]], "sha256": files
+        })
+        temp.rename(dest)
+    return True
+
+
+def verify(folder, now, check_expiry=True):
+    regular(folder / MARKER)
+    m = read_json(folder / MARKER)
+    cid = m.get("content_id", "")
+    require(m.get("schema") == 1 and ID_RE.fullmatch(cid) and folder.name == "gpt-" + cid,
+            "Invalid handoff marker")
+    expected = {"post.json", *(f"out/{n}" for n in PUBLIC)}
+    require(set(m["sha256"]) == expected, "Bad public file manifest")
+    for n, value in m["sha256"].items():
+        regular(folder / n)
+        require(digest(folder / n) == value, f"Public bundle changed: {n}")
+    p = pipeline.load_post(folder)
+    require(p.get("approved") is True and p.get("handoff") == {"schema": 1, "content_id": cid, "mode": m["mode"]}
+            and p.get("threads") == {"enabled": False} and p.get("feed_format") == "carousel"
+            and p.get("reel") == {"enabled": True, "prebuilt": True, "as": "reels", "share_to_feed": False}
+            and not p.get("story", {}).get("enabled") and p["slot"] == m["slot"], "Unsafe or inconsistent publication settings")
+    require(set(x.name for x in (folder / "out").iterdir()) == set(PUBLIC), "Unexpected public media")
+    if check_expiry:
+        check_window(m["mode"], parse_time(m["approved_at"]), pipeline.slot_time(p), now)
+    check_media(folder)
+    return m, p
+
+
+def git(*args):
+    return subprocess.run(["git", *args], cwd=C.ROOT, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def changed_markers(before, after):
+    # Only additions, not modified approvals; no history-wide scan on a zero SHA.
+    require(re.fullmatch(r"[0-9a-f]{40}", before) and before != "0" * 40 and
+            re.fullmatch(r"[0-9a-f]{40}", after), "Invalid or initial push range; review manually")
+    names = git("diff", "--diff-filter=A", "--name-only", before, after).splitlines()
+    return [C.ROOT / n.rsplit("/", 1)[0] for n in names
+            if re.fullmatch(r"content/gpt-\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]{0,79}/handoff\.json", n)]
+
+
+def journal(folder, marker):
+    path = C.ROOT / "state" / "handoff_attempts" / f"{folder.name}.json"
+    require(not path.exists(), "Previous attempt is unresolved; reconcile account and state, no automatic retry")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    dump(path, {"content_id": marker["content_id"], "request_sha256": marker["source_request_sha256"],
+                "started_at": datetime.now(C.KST).isoformat()})
+    rel = path.relative_to(C.ROOT).as_posix()
+    git("add", "--", rel)
+    git("commit", "-m", f"Record handoff attempt: {folder.name}", "--", rel)
+    # Fail closed if concurrent source staging changed main. No API POST before durable journal.
+    git("push", "origin", "HEAD:main")
+
+
+def publish(folder, live, now, allow_scheduled=False):
+    marker, post = verify(folder, now, check_expiry=False)
+    done = pipeline._state().get(folder.name, {})
+    if done.get("ig_carousel") and done.get("ig_reel"):
+        print(f"{folder.name}: already complete")
+        return
+    check_window(marker["mode"], parse_time(marker["approved_at"]), pipeline.slot_time(post), now)
+    if marker["mode"] == "scheduled":
+        require(allow_scheduled and pipeline.slot_time(post) <= now, "Scheduled post not due")
+    require(not any(done.values()), "Partial or ambiguous prior publication; reconcile manually")
+    if not live:
+        print(f"{folder.name}: validated; no API call, no journal")
+        return
+    require(os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("GITHUB_REF") == "refs/heads/main"
+            and os.environ.get("LIVE_PUBLISH") == "yes", "Live handoff requires main GitHub Actions and LIVE_PUBLISH=yes")
+    require(not (C.ROOT / "state" / "handoff_attempts" / f"{folder.name}.json").exists(),
+            "Previous attempt requires reconciliation")
+    s = C.Settings()
+    require(s.ig_token and s.ig_user_id, "Instagram Secrets missing")
+    ig = InstagramClient(s.ig_base, s.ig_token, s.ig_user_id, dry_run=False)
+    recent = ig._req("GET", f"{s.ig_user_id}/media", {"fields": "id,caption,media_type,media_product_type", "limit": 25})
+    caption = normalized((folder / "out" / "caption.txt").read_text(encoding="utf-8"))
+    require(isinstance(recent.get("data"), list), "Recent media response is unavailable")
+    require(not any(normalized(x.get("caption") or "") == caption for x in recent["data"]),
+            "Matching recent Instagram caption; reconcile before posting")
+    journal(folder, marker)
+    res = pipeline.publish_post(folder, s, dry_run=False, handoff_authorized=True)
+    require(res.get("ig_carousel") and res.get("ig_reel"), "Missing Instagram publication IDs")
+    print(f"{folder.name}: carousel={res['ig_carousel']} reel={res['ig_reel']}")
+
+
+def main():
+    p = argparse.ArgumentParser()
+    sub = p.add_subparsers(dest="cmd", required=True)
+    st = sub.add_parser("stage")
+    st.add_argument("source", type=Path)
+    for name in ("changes", "due", "one"):
+        a = sub.add_parser(name)
+        a.add_argument("--live", action="store_true")
+        if name == "changes":
+            a.add_argument("before")
+            a.add_argument("after")
+        if name == "one":
+            a.add_argument("folder", type=Path)
+    args = p.parse_args()
+    if args.cmd == "stage":
+        print("staged" if stage(args.source.resolve()) else "already staged; no change")
+        return 0
+    now = datetime.now(C.KST)
+    if args.cmd == "changes":
+        folders = changed_markers(args.before, args.after)
+    elif args.cmd == "one":
+        folder = args.folder.resolve()
+        require(folder.parent == C.ROOT / "content" and (folder / MARKER).is_file(), "Invalid handoff directory")
+        folders = [folder]
+    else:
+        folders = sorted(x.parent for x in (C.ROOT / "content").glob("gpt-*/handoff.json"))
+    failed = 0
+    for folder in folders:
+        try:
+            marker = read_json(folder / MARKER)
+            if args.cmd == "changes" and marker["mode"] != "immediate":
+                continue
+            if args.cmd == "due":
+                if marker["mode"] != "scheduled":
+                    continue
+                t = pipeline.slot_time(pipeline.load_post(folder))
+                if not t <= now < t + timedelta(hours=3):
+                    continue
+            publish(folder, args.live, now, allow_scheduled=args.cmd == "due")
+        except Exception as e:
+            # Don't print request URLs, credentials, or private file content.
+            print(f"{folder.name}: held ({type(e).__name__})")
+            if isinstance(e, ValueError):
+                print(str(e))
+            failed += 1
+    return int(bool(failed))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
