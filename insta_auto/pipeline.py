@@ -14,6 +14,7 @@ from pathlib import Path
 from PIL import Image
 
 from . import config as C
+from . import threads_policy
 from .api import InstagramClient, ThreadsClient
 from .captions import build_ig_caption, build_threads_text, check_alt
 from .hosting import MediaHost
@@ -65,8 +66,9 @@ def build(post_dir: Path) -> Path:
                   for i, it in enumerate(items) if it.get("image")]
         write_inpock_sheet(post, out, thumbs)
     (out / "caption.txt").write_text(build_ig_caption(post["caption"], coupang), encoding="utf-8")
-    text, topic = build_threads_text(post["threads"], coupang)
-    (out / "threads.txt").write_text(text + f"\n\n[topic_tag: {topic}]", encoding="utf-8")
+    if threads_policy.enabled(post):
+        text, topic = build_threads_text(post["threads"], coupang)
+        (out / "threads.txt").write_text(text + f"\n\n[topic_tag: {topic}]", encoding="utf-8")
     log.info("빌드 완료: %s", out)
     return out
 
@@ -116,7 +118,8 @@ def check(post_dir: Path) -> list[str]:
                 pass
     try:
         build_ig_caption(post["caption"], post.get("coupang", {}).get("enabled", False))
-        build_threads_text(post["threads"], post.get("coupang", {}).get("enabled", False))
+        if threads_policy.enabled(post):
+            build_threads_text(post["threads"], post.get("coupang", {}).get("enabled", False))
     except Exception as e:
         problems.append(str(e))
     cp = post.get("coupang", {})
@@ -216,9 +219,9 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True) -> dict:
             st[pid] = done
             _save_state(st)
 
-    if "threads" not in done and post.get("threads", {}).get("enabled", True) and not s.threads_token and not dry_run:
+    if "threads" not in done and threads_policy.enabled(post) and not s.threads_token and not dry_run:
         log.warning("스레드 토큰(THREADS_ACCESS_TOKEN)이 없어 스레드 게시는 건너뜁니다.")
-    elif "threads" not in done and post.get("threads", {}).get("enabled", True):
+    elif "threads" not in done and threads_policy.enabled(post):
       try:
           text, topic = build_threads_text(post["threads"], coupang)
           imgs = urls[: C.THREADS_CAROUSEL_MAX]
@@ -257,6 +260,7 @@ def due_posts(content_dir: Path, now: datetime, grace: timedelta = timedelta(hou
             continue
         done = st.get(pj.parent.name, {})
         feed_key = "ig_image" if post.get("feed_format") == "single_image" else "ig_carousel"
-        if t <= now < t + grace and not {feed_key, "threads"} <= done.keys():
+        required = {feed_key, "threads"} if threads_policy.enabled(post) else {feed_key}
+        if t <= now < t + grace and not required <= done.keys():
             due.append(pj.parent)
     return due
