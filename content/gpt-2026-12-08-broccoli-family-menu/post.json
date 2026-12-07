@@ -1,0 +1,63 @@
+{
+  "slot": "2026-12-08 07:30",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "밥 한 그릇과 브로콜리 재료 사진. 등원 전 유아식으로 익힌 브로콜리를 다져 밥과 물에 끓인 뒤 농도를 맞추는 순서."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "참깨 낟알과 브로콜리 사진. 저녁 유아 반찬으로 꽃송이를 부드럽게 익혀 자른 뒤 곱게 간 볶은 참깨에 무치는 방법."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "둥근 빵과 브로콜리 재료 사진. 모닝빵에 토마토소스, 익힌 브로콜리, 치즈를 올려 오븐에 굽는 주말 간식 레시피."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "잎에 둘러싸인 브로콜리 꽃봉오리 실사. 장볼 때 송이의 단단함과 형태, 색, 줄기의 자른 면을 확인하는 방법."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "도마 위 브로콜리를 손질하는 사진. 줄기와 꽃송이를 나눠 익히고 포크로 부드러움을 확인해 아이의 씹는 정도에 맞춰 써는 방법."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "브로콜리 한 송이 사 오면, 꽃송이 몇 개가 꼭 남지 않나요? 🥦",
+    "summary": "등원 전엔 브로콜리죽, 저녁엔 참깨무침, 주말엔 모닝빵 피자. 세 가지 유아식과 싱싱한 송이 고르는 법, 줄기까지 부드럽게 익히는 법을 담았어요.",
+    "cta": "👉 장보기 전에 저장해 두고, 아이 밥상을 함께 준비하는 분에게 보내 주세요.",
+    "hashtags": [
+      "#브로콜리요리",
+      "#유아식",
+      "#아이반찬",
+      "#등원전아침",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-08-broccoli-family-menu",
+    "mode": "immediate"
+  }
+}

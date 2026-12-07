@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-08-broccoli-family-menu",
+  "mode": "immediate",
+  "approved_at": "2026-12-08T01:28:18.744097+09:00",
+  "slot": "2026-12-08 07:30",
+  "source_request_sha256": "1777ec6c4a67ab15cf2f3cab6945b6d7b22ae11b308c94f7efe7961a3d1d8e70",
+  "topics": [
+    "브로콜리죽",
+    "브로콜리 참깨무침",
+    "브로콜리 피자빵",
+    "브로콜리 고르는 법",
+    "브로콜리 줄기와 송이 손질법"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "59057f4b3e6e9d1aa0f9159ef1133e37adf90ea4297dec551233eae5b2c7c3b3",
+    "out/slide_02.jpg": "cb494c09697622c39e525c1ef4ee9bc0f0b44f3339cee0a60ae619456d5fb305",
+    "out/slide_03.jpg": "b88cc9183246580c3be02917fee697aeadc2723dfe64eedb9bca4dd1e69f8450",
+    "out/slide_04.jpg": "7b2e45e35bb059d29de81562a6c15670c47926a1d9c9c4b428e9ade3eb7650d7",
+    "out/slide_05.jpg": "504278fc33358d7d01ab4d952a135516501378bce4c8605225466ffa5731cbdd",
+    "out/caption.txt": "01a4e14bf3e9fa7c068cfdefa584c02caea2403d1b9b0040e20d49a55532f1de",
+    "out/reel.mp4": "2793dc96316085a75658767175bace997e686eeb095596bf5e230f545444ec90",
+    "post.json": "9d4e6564c886b6367952e7f4e98c15b0fc77beea71b137a1109e3fc4cfdebbc2"
+  }
+}
