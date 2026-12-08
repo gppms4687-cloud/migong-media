@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-08-fruit-storage-drawer",
+  "mode": "immediate",
+  "approved_at": "2026-12-08T19:07:45.790618+09:00",
+  "slot": "2026-12-08 07:30",
+  "source_request_sha256": "eff5a92cd78a4d2d48d83ab77e5cf5e8287e707f22803cc63af7470552003426",
+  "topics": [
+    "사과는 채소칸으로",
+    "딸기는 씻기 전에 냉장",
+    "아보카도는 촉감으로",
+    "키위는 두 무더기로",
+    "오렌지는 자르면 냉장"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "79d48a238df71a33890cc96fae2fd385b7d31649688a7684e8b06b741cc8e1aa",
+    "out/slide_02.jpg": "589d1a1f1f2faf4b89801da5eb46f718231000697b1aede0a406cb6b50798705",
+    "out/slide_03.jpg": "5d668faff35ebba2e40496be7ee3ba9edeb75cc1060d3bdb2c685190b3fc08b6",
+    "out/slide_04.jpg": "1d5e10e594766bbe7a748547f6f917836735848001de42e53ad25dcfcd6d8f6e",
+    "out/slide_05.jpg": "838332ba8bd1c367f93e0f449f907323484d6ec796146fe1b37bfe76a0f69ca3",
+    "out/caption.txt": "cd232da9c8aca8b303145bd3c8f1c75e720608d70a1a579839c60c5864546074",
+    "out/reel.mp4": "1b64ba2b70c2bab58824b1b91c39ec287d4c708577ac6928d9dc8b7e3cb6cc44",
+    "post.json": "db1e81a0539827d8afb5d21b705304bc00eb3d7a0392a1b8ff072e8ceb0c65c3"
+  }
+}
