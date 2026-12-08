@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-08-space-photo-play",
+  "mode": "scheduled",
+  "approved_at": "2026-12-08T19:07:45.883993+09:00",
+  "slot": "2026-12-08 19:30",
+  "source_request_sha256": "bdd6359e8903fc1a3c8920703d131d9a443736b4d8a864e2a723cd36b4097c26",
+  "topics": [
+    "지구에서 바다 찾기",
+    "달에서 무늬 찾기",
+    "화성 색깔 모으기",
+    "목성 줄무늬 따라가기",
+    "토성 고리 그리기"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "f1a536b543b8517573f91c70f07b728859e982ceef3236e94258b30732aebd38",
+    "out/slide_02.jpg": "8b58c4138cbda946b98cb4c1dcdd167abce38908d5ef6e06b27de108ae681b73",
+    "out/slide_03.jpg": "7bbd2c6e677916fd7c419953977dac07763c7d3720d3bb04b24a6e9bffc8632d",
+    "out/slide_04.jpg": "37bff8b8778c3a8d7d46b682efdb454eac8e9e272e7af421d4dafe6a706324b7",
+    "out/slide_05.jpg": "d825fbdbbac6a6f85956bdc6ed3e7ed9ca0f84effb474fe6662775ce22f7bb39",
+    "out/caption.txt": "0a31b8003a10ff8a4e89801dcc7cbdbac4056a492df39f7c5f5ce301e80a0f01",
+    "out/reel.mp4": "b27022d5cfccccaf53dfb37cf0cdef10e15131f8421c6a57e4ff663d3ba0b35e",
+    "post.json": "e135fec65d74798e96ee113f51c95fbf34e6900ac4c00e77d712d4b13e53136b"
+  }
+}
