@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-09-family-daily-five",
+  "mode": "scheduled",
+  "approved_at": "2026-12-09T06:52:29+09:00",
+  "slot": "2026-12-09 07:30",
+  "source_request_sha256": "f91d681edb91a3ac565772957f675980a88bdecd8c07e5049d8330d83444e656",
+  "topics": [
+    "오이·파프리카 새콤무침",
+    "서울광장 스케이트장 12월 18일 개장",
+    "과천과학관 유아체험관 예약법",
+    "전자레인지 용기 표시부터 확인",
+    "사과 단단한 생조각은 그대로 주지 않기"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "9dff7cbaf051bcd2d528b3ba7995e46d22f8ee72ec148403687208b33009502f",
+    "out/slide_02.jpg": "60ed71682e33100a3214dbe4068a8c59bb895d74d3f2883a1bbf6885d2023596",
+    "out/slide_03.jpg": "48388e80176a7356e4500b5c95c5c61695a4e43a15f1b4354641b3e30de1fd85",
+    "out/slide_04.jpg": "c4c95c3b0f67e895339152e1e3996b0fca6e33a4c2f77cfd5a3e069220983ec4",
+    "out/slide_05.jpg": "950bcb0b77fb52597c29705a3c6a2800ef55ce14a816c9eaeba8911dc99990b8",
+    "out/caption.txt": "e62b0bbfe8f1e8bb2f8c9f2554534d641a00711b52e8e8888c0cf2250c8715f3",
+    "out/reel.mp4": "20956f1e645f0b52df1fce0ac4075763150a2fe13d465b671716f8501d13495d",
+    "post.json": "50b353fc31be281f77db82622e4debac9cea868a44092377a71523b291f97a9e"
+  }
+}

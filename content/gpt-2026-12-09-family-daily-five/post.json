@@ -1,0 +1,63 @@
+{
+  "slot": "2026-12-09 07:30",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "빨간 파프리카 실사진과 함께 오이 10g, 빨강·노랑 파프리카 각 5g을 손질해 식초 2g, 설탕 2g, 물로 바로 무치는 저염 가족 반찬을 설명한 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "겨울 야외활동 실사진과 서울광장 스케이트장 운영기간 2026년 12월 18일부터 2027년 2월 9일, 요금 1천 원, 요일별 운영시간을 정리한 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "박물관에서 전시를 보는 아이의 뒷모습 실사진과 국립과천과학관 유아체험관 대상, 온라인 예약, 이용료와 형제자매 입장 제한을 정리한 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "냉장고 속 식품 보관용기 실사진과 플라스틱 용기의 전자레인지용 표시, 식품용 도안, 재질과 내열온도를 확인하는 순서를 정리한 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "빨간 사과 실사진과 어린아이에게 단단한 생사과 조각을 피하고 발달에 맞게 익히거나 작게 준비하며 앉아서 먹도록 지켜보는 질식 예방 카드."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "오늘 아이랑 뭐 먹고 어디 갈지, 한 번에 정리했어요. 🧣",
+    "summary": "새콤무침·서울광장 스케이트장·과천과학관·전자레인지 용기·사과 질식 예방까지 담았어요.",
+    "cta": "👉 저장하고 함께 아이를 돌보는 분에게 공유해 주세요.",
+    "hashtags": [
+      "#영유아정보",
+      "#아이랑가볼만한곳",
+      "#유아식",
+      "#워킹맘살림",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-09-family-daily-five",
+    "mode": "scheduled"
+  }
+}
