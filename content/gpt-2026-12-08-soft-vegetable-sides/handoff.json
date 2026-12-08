@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-08-soft-vegetable-sides",
+  "mode": "immediate",
+  "approved_at": "2026-12-08T19:07:45.841857+09:00",
+  "slot": "2026-12-08 07:30",
+  "source_request_sha256": "3b8353696f95ac7c8b4138ea1cc6bec46c20bfe6179cd9302aa878e518333cf1",
+  "topics": [
+    "당근두부무침",
+    "양송이감자수프",
+    "파프리카달걀볶음",
+    "양파애호박조림",
+    "토마토감자조림"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "0ad45f3a64c0e8b3bc4957e94d4e7d186156125bb9cba5e18de1dc722e1e48bc",
+    "out/slide_02.jpg": "ff2c0efb716c52558e9d939d35ec709ad6b4e9b9b97532d9c84a01dc9e37a3be",
+    "out/slide_03.jpg": "88790a5a9ee6e00c586de844219789d922e3c5a6ffe6b22124e45c31d134b941",
+    "out/slide_04.jpg": "d6947576a0adbd16d4abc477275981b791c2ceefea5667fe6376bd037410f26f",
+    "out/slide_05.jpg": "f88c1e0d82c9dcbf1353d3d760362fcada3663d1f50ec20084691fbd0d746fb6",
+    "out/caption.txt": "c34c7dfb2d7890fc5bc5b438c8b543874acf44441905b256c82bf3bf013596b9",
+    "out/reel.mp4": "b767c6cd914df64cef450e4978f61b6f91ebc9bb39f680b71ce07029c61c4a5b",
+    "post.json": "e3ddd9b63eb229f45decfbc49272d1adda1e0294acf45882238ee63f04641b69"
+  }
+}
