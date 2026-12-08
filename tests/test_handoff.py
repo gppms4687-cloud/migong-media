@@ -219,6 +219,7 @@ def test_explicit_reel_recovery_only(bundle, monkeypatch, scenario):
     ig.reel_container_from_url.return_value = "2220"
     ig.publish.return_value = "222"
     settings = C.Settings(ig_user_id="1111", media_host="repo", public_base_url="https://media.example")
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)  # Git checkpoint is covered by the retry tests.
     git = Mock()
     monkeypatch.setattr(H, "git", git)
 
