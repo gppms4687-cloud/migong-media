@@ -301,10 +301,12 @@ def recover_reel(folder, marker, post, state, ig, settings):
     require(feed == {row["ig_carousel"]} and len(reels) <= 1, "Carousel or reel could not be reconciled")
     if reels:
         row["ig_reel"] = reels.pop()
+        row.pop("_ig_reel_publish_pending", None)
         pipeline._save_state(state)
     else:
         attempt = C.ROOT / "state" / "reel_recovery_attempts" / f"{folder.name}.json"
-        require(not attempt.exists(), "Previous reel publish request needs read-only reconciliation")
+        require(not attempt.exists() and not row.get("_ig_reel_publish_pending"),
+                "Previous reel publish request needs read-only reconciliation")
         if row.get("_ig_reel_container"):
             status = ig._req("GET", row["_ig_reel_container"], {"fields": "status_code"}).get("status_code")
             require(status in {"IN_PROGRESS", "FINISHED", "ERROR", "EXPIRED"}, "Unresolved reel container")
@@ -394,7 +396,7 @@ def main():
             # originating push may reconcile. Scheduled runs never retry partial work.
             explicit = (args.cmd == "one" or (args.cmd == "changes" and len(folders) == 1
                         and int(os.environ.get("GITHUB_RUN_ATTEMPT", "1")) > 1))
-            publish(folder, args.live, now, allow_scheduled=args.cmd == "due", allow_reel_recovery=explicit)
+            publish(folder, args.live, now, allow_scheduled=args.cmd in {"due", "one"}, allow_reel_recovery=explicit)
         except Exception as e:
             # Don't print request URLs, credentials, or private file content.
             print(f"{folder.name}: held ({type(e).__name__})")

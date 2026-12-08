@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import json
 import logging
+import os
+import subprocess
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -145,19 +147,54 @@ def _save_state(st: dict) -> None:
     STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _publish_media(ig, state, post_id, key, container, caption, media_type):
+    """Persist the attempt before sending media_publish, including across Actions runners."""
+    row = state[post_id]
+    pending_key = f"_{key}_publish_pending"
+    if row.get(pending_key):
+        raise ApiError(f"{key}: previous publish outcome requires reconciliation")
+    if not ig.dry_run:
+        row[pending_key] = container
+        _save_state(state)
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            relative = STATE.relative_to(C.ROOT).as_posix()
+            for args in (
+                ("add", "--", relative),
+                ("commit", "-m", f"Record {key} publish attempt", "--", relative),
+                ("push", "origin", "HEAD:main"),
+            ):
+                subprocess.run(["git", *args], cwd=C.ROOT, check=True, capture_output=True)
+    media_id = ig.publish(container, caption, media_type)
+    if not media_id:
+        raise ApiError(f"{key}: missing publication ID")
+    row[key] = media_id
+    row.pop(pending_key, None)
+    if not ig.dry_run:
+        _save_state(state)
+
+
 def publish_reel(folder, post, caption, ig, host, state, *, before_publish=None):
     """Publish only the reel. Retain its container even if processing fails."""
     done = state.setdefault(folder.name, {})
     if done.get("ig_reel"):
         return
+    if done.get("_ig_reel_publish_pending"):
+        raise ApiError("ig_reel: previous publish outcome requires reconciliation")
     reel = folder / "out" / "reel.mp4"
-    cfg = post["reel"]
+    cfg = post.get("reel", {})
     options = {"cover_url": cfg.get("cover_url"), "ai_generated": post.get("ai_generated"),
-               "share_to_feed": cfg.get("share_to_feed", False)}
+               "share_to_feed": False}
     rid = done.get("_ig_reel_container")
-    phase = "creating container"
+    phase = "checking saved container"
     try:
+        if rid and not ig.dry_run and not post.get("handoff"):
+            status = ig._req("GET", rid, {"fields": "status_code"}).get("status_code")
+            if status in {"ERROR", "EXPIRED"}:
+                rid = None
+            elif status not in {"IN_PROGRESS", "FINISHED"}:
+                raise ApiError("ig_reel: saved container requires reconciliation")
         if not rid:
+            phase = "creating container"
             if cfg.get("upload_method") == "video_url" or (post.get("handoff") and host.s.media_host == "repo"):
                 rid = ig.reel_container_from_url(host.url_for(reel, f"{folder.name}/reel.mp4"), caption, **options)
             else:
@@ -170,9 +207,7 @@ def publish_reel(folder, post, caption, ig, host, state, *, before_publish=None)
         if before_publish:
             before_publish(rid)
         phase = "publishing ready container"
-        done["ig_reel"] = ig.publish(rid, caption, "VIDEO")
-        if not ig.dry_run:
-            _save_state(state)
+        _publish_media(ig, state, folder.name, "ig_reel", rid, caption, "VIDEO")
     except ApiError:
         log.error("Reel failed while %s (container %s)", phase, rid if str(rid).isdigit() else "unavailable")
         raise
@@ -204,7 +239,9 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True, *, handoff
     single = post.get("feed_format") == "single_image"
     feed_key = "ig_image" if single else "ig_carousel"
     container_key = "_ig_image_container" if single else "_ig_carousel_container"
-    if not reel_only and feed_key not in done:
+    if not reel_only and not done.get(feed_key):
+        if done.get(f"_{feed_key}_publish_pending"):
+            raise ApiError(f"{feed_key}: previous publish outcome requires reconciliation")
         cid = done.get(container_key)
         if not cid:
             if single:
@@ -219,10 +256,9 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True, *, handoff
                 done[container_key] = cid
                 st[pid] = done
                 _save_state(st)
-        done[feed_key] = ig.publish(cid, caption, "IMAGE" if single else "CAROUSEL_ALBUM")
-        if not dry_run:
-            st[pid] = done
-            _save_state(st)
+        else:
+            ig.wait_ready(cid, every_s=15, first_wait_s=10)
+        _publish_media(ig, st, pid, feed_key, cid, caption, "IMAGE" if single else "CAROUSEL_ALBUM")
 
     reel = out / "reel.mp4"
     # 2026-12-05 오전 변경: 영상은 다시 릴스가 기본(reel.as="reels"). 스토리는 reel.as="story"일 때만.
@@ -236,7 +272,7 @@ def publish_post(post_dir: Path, s: C.Settings, dry_run: bool = True, *, handoff
             st[pid] = done
             _save_state(st)
 
-    if reel.exists() and post.get("reel", {}).get("enabled", True) and reel_as == "reels" and "ig_reel" not in done:
+    if reel.exists() and post.get("reel", {}).get("enabled", True) and reel_as == "reels" and not done.get("ig_reel"):
         publish_reel(post_dir, post, caption, ig, host, st)
 
     story = out / "story.jpg"
@@ -291,8 +327,11 @@ def due_posts(content_dir: Path, now: datetime, grace: timedelta = timedelta(hou
             continue
         done = st.get(pj.parent.name, {})
         required = {format_keys.get(post.get("feed_format"), "ig_carousel")}
+        reel = post.get("reel", {})
+        if reel.get("enabled", True):
+            required.add("ig_story_video" if reel.get("as", "reels") == "story" else "ig_reel")
         if threads_policy.enabled(post):
             required.add("threads")
-        if t <= now < t + grace and not required <= done.keys():
+        if t <= now < t + grace and any(not done.get(key) for key in required):
             due.append(pj.parent)
     return due
