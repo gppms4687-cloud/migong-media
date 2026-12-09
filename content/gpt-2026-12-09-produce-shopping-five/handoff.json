@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-09-produce-shopping-five",
+  "mode": "scheduled",
+  "approved_at": "2026-12-09T16:05:49.064630+09:00",
+  "slot": "2026-12-09 17:00",
+  "source_request_sha256": "3e1eb720533d8c001fb91bf5c3f0e2094617149986bb8a89ac7a484e14b31a0e",
+  "topics": [
+    "토마토의 탄력과 멍 확인하기",
+    "오이의 무른 부분과 상처 확인하기",
+    "잎 달린 당근의 색과 단단함 살피기",
+    "사과 껍질의 상처와 멍 찾기",
+    "서양배 꼭지 근처로 후숙 상태 확인하기"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "37e681744100f9c505797a07d3ac77c931bc190553e9cc38d554a6c0d0d3c833",
+    "out/slide_02.jpg": "4b10b01f2a1a370a12f81ea629706ee837085f512943638eafc364b424507479",
+    "out/slide_03.jpg": "0643902fa240abcd2293f0d91c21789cd9e3028deb24f8efcce7cbcc0322f9ef",
+    "out/slide_04.jpg": "aa67308b1b7c07a144cb8a014cc2eb35fbce0a12ea26d9a4f46315e55764b5f3",
+    "out/slide_05.jpg": "7559157bf511f6581ed46c4975dd14bf70d0fc47a1d7035fb79dc80f1f51636c",
+    "out/caption.txt": "de8e6630dd09300ef6f95d7d2a513388c2a2e7fc6a301ead6fe6993fd0dd3f33",
+    "out/reel.mp4": "5a47a3cf77703d24607433db95728c40c123ee6c2d5d1552f2868decfd2f271b",
+    "post.json": "b3fcabf05bfeeb96a7327b3f60cd54f6a07cd457260e327c0ad9de919a7e7bd4"
+  }
+}

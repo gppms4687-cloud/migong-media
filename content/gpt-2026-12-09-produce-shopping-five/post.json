@@ -1,0 +1,63 @@
+{
+  "slot": "2026-12-09 17:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "토마토는 탄력을 봐요 실사진과 장보기 요령. 색이 선명한 걸 골라요. 검게 변한 곳은 없나요?. 단단하면서 살짝 눌리는 정도가 좋아요. 껍질 아래 멍도 한 번 더 살펴봐요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "오이는 끝까지 단단하게 실사진과 장보기 요령. 색이 고른지 살펴봐요. 상처 난 곳은 피하세요. 부분적으로 물렁한 곳이 없는지 봐요. 자르고 남은 오이는 밀봉해서 냉장해요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "당근은 색부터 살펴요 실사진과 장보기 요령. 색이 고른 걸 골라요. 흐물흐물하면 피하세요. 잎이 선명한 초록색인지 확인해요. 잎은 떼고 구멍 낸 봉지에 넣어 냉장해요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "사과는 한 바퀴 돌려 봐요 실사진과 장보기 요령. 터진 곳이 없는지 봐요. 멍이 든 건 피하세요. 단단하고 무른 부분이 없는 걸 골라요. 자른 사과는 물에 담아 용기째 냉장해요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "서양배는 꼭지 옆을 톡 실사진과 장보기 요령. 꼭지 옆을 살짝 눌러요. 부드러우면 잘 익었어요. 실온에서 부드러워질 때까지 익혀요. 잘 익은 서양배는 냉장하면 더 오래 가요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "토마토도 오이도 무조건 단단한 게 좋을까요? 🍅🥒",
+    "summary": "아이 반찬과 간식 장볼 때 토마토·오이·당근·사과·서양배 고르는 법을 한 장씩 정리했어요.",
+    "cta": "👉 저장해 두고 같이 장보는 분에게 공유해 주세요.",
+    "hashtags": [
+      "#아이반찬",
+      "#장보기팁",
+      "#채소고르는법",
+      "#과일고르는법",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-09-produce-shopping-five",
+    "mode": "scheduled"
+  }
+}
