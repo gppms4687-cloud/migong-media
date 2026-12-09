@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-09-freezer-prep-five",
+  "mode": "scheduled",
+  "approved_at": "2026-12-09T20:08:16.184029+09:00",
+  "slot": "2026-12-09 21:00",
+  "source_request_sha256": "30ff3737b7ad93b387fdb0e556de18942f494dc5096f81a07ff2bcf8d58a84e3",
+  "topics": [
+    "깍둑썰기한 양파를 쟁반에 펼쳐 따로 얼리기",
+    "볶음용 파프리카 모양에 따라 데치는 시간",
+    "당근을 얇게 썰 때와 통째로 데칠 때 차이",
+    "소스용 토마토 껍질과 심 제거 후 냉동",
+    "요리용 오렌지즙을 짜서 여유 공간 두고 냉동"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "a376eb1af32dc9de6ad0d71531f2694f853da4f27d5bb69ef5c2b764b161dece",
+    "out/slide_02.jpg": "92bf5927058ac7c039b25975b12f1fccd890f31150d9f011fbdcf6d7d8523a39",
+    "out/slide_03.jpg": "d61d7fd73d46ff220519c29c41b57a6fd0de81a6af9ffe8100a0a150a573bb6c",
+    "out/slide_04.jpg": "b351d2c41403bc8d721576182428377321c89087734accdf3ec595a8f0ca8031",
+    "out/slide_05.jpg": "47c073c5023e6fb3f74af43434a6c89c41ade4d011dab280b2c66eb1c5219f89",
+    "out/caption.txt": "95b329c4f756e8f025cdc1a62d1e391a0796e9d1bb68f49b7287e246770cf33d",
+    "out/reel.mp4": "082bcb0740bdb511ce16e856e98934f362cb48d31db1f69e0ae65a054f6591b6",
+    "post.json": "6129fb9a2c4ed52bc0a9004cd5bd33597a750cd093494fd48ce136915f5067ea"
+  }
+}
