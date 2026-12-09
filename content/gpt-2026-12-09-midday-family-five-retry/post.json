@@ -1,0 +1,63 @@
+{
+  "slot": "2026-12-09 13:30",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "새우 두부 달걀찜 실사진과 연두부, 새우, 달걀을 섞어 중간 불에서 약 10분 찌는 방법, 알레르기 확인을 정리한 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "겨울 마켓 자료사진과 2026 광화문마켓 기간, 요일별 운영시간, 광화문광장과 세종로공원 위치, 무료입장 정보를 정리한 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "박물관을 관람하는 아이 실사진과 서울생활사박물관 기획전 육아 가족의 성장 전시 기간과 장소를 정리한 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "깨끗한 식기 건조대 실사진과 음식물 제거, 10분 불리기, 충분히 헹구기, 그릇과 컵을 엎어 완전히 말리는 순서를 정리한 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "방울토마토 실사진과 아이 발달에 맞게 작은 조각으로 자르고 앉아서 먹게 하며 먹는 동안 지켜보는 질식 예방 수칙을 정리한 카드."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "오늘 저녁 준비부터 겨울 나들이까지, 바로 쓰는 육아 정보 5가지예요. ✨",
+    "summary": "두부 달걀찜·광화문마켓·육아 전시·아이 식기 세척·방울토마토 안전을 담았어요.",
+    "cta": "👉 저장하고 함께 아이를 돌보는 분에게 공유해 주세요.",
+    "hashtags": [
+      "#영유아정보",
+      "#아이랑가볼만한곳",
+      "#유아식",
+      "#육아살림",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-09-midday-family-five-retry",
+    "mode": "scheduled"
+  }
+}

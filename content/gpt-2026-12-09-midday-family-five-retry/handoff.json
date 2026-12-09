@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-09-midday-family-five-retry",
+  "mode": "scheduled",
+  "approved_at": "2026-12-09T12:43:00+09:00",
+  "slot": "2026-12-09 13:30",
+  "source_request_sha256": "e937f2d4618fbc91c63206df97a8b5532a1578747c2a870fad559d8ed7f4d226",
+  "topics": [
+    "새우 두부 달걀찜 중불에 10분",
+    "광화문마켓 12월 11일 개장",
+    "육아를 전시로 서울생활사박물관",
+    "아이 식기 씻고 말리는 순서",
+    "방울토마토 통째로 주지 않기"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "cef7d4d2b980ff91dd4cc9aeefc4551e8c8d2939814f1aaaf1175359aad0f60a",
+    "out/slide_02.jpg": "e436086a8042478f7a5f60e7e29d189affc3bc756c8d588c5727d04cc855afda",
+    "out/slide_03.jpg": "c33199e36d5a2689fb78280fc54ace4af80d241f14707e3c533d1d7a02ae9f8d",
+    "out/slide_04.jpg": "9013a638eddd4668d2b958653491e879b0e64446af75ef9e6bdf1ebf0a0374c4",
+    "out/slide_05.jpg": "4e454ae63fd69b170f25c114be91336ec3f86a9e3e27e1b9004c86fd1dcc260c",
+    "out/caption.txt": "99340404d333ca375bfade922c73d8fb39ad022a0c7ad1ef51ecec76dc5d778f",
+    "out/reel.mp4": "e36c221dc33b17e4b9e4ab08d4f8d13b0b3a912012b15737e74b5a12b2ec4b6a",
+    "post.json": "bad43cf452c08bf03dd568f70725aaab28eb381add837c5a165f484262fee92e"
+  }
+}
