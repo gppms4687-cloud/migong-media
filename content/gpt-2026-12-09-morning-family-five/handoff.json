@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-09-morning-family-five",
+  "mode": "scheduled",
+  "approved_at": "2026-12-09T09:36:21+09:00",
+  "slot": "2026-12-09 10:30",
+  "source_request_sha256": "5a4407477dd18ec240659e576abbfd192066fffb23e2132a3ca41fa81604f7a6",
+  "topics": [
+    "설탕 없이 바나나 팬구이",
+    "서울빛초롱축제 12월 11일 시작",
+    "국립어린이과학관 관람 시간 확인",
+    "달걀은 냉장고 문 말고 안쪽에",
+    "과일주스보다 통과일 먼저"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "0e48a7a3bc1cf61448402be345f15bc3ca574d5605400d5708162a6b26ee6955",
+    "out/slide_02.jpg": "ec21365d94cb16f867b30f4485215ce66ef5f6967413def0a99ebd70a350bba1",
+    "out/slide_03.jpg": "220b3b08da7dba7a6c7c6e26b64bec3721a8da94a8df30148ba0673afe0ec62b",
+    "out/slide_04.jpg": "b220515c4e4764d5c927890653bb7c9d9b58cea5fc4e1de8e04048dbd0be9503",
+    "out/slide_05.jpg": "c35340b6936244e7a5db3ce734558c7c0c783e73e90a7fbb8c02abc5cb8eb928",
+    "out/caption.txt": "124b04778e6c12a691ee45bd441fd8a4931c8af2f5bb4988251b2302968bd7bd",
+    "out/reel.mp4": "66491313208eddac353a94c185100c9892485a86587bce543bfd9cd376787187",
+    "post.json": "38a53750c8f4435d6a23622683945190adb9539193f828b1c81e7d926bd9cefe"
+  }
+}

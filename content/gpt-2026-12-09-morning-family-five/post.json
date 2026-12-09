@@ -1,0 +1,63 @@
+{
+  "slot": "2026-12-09 10:30",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "바나나 실사진과 함께 잘 익은 바나나 한 개를 기름 없는 팬에 굽고 식혀서 아이의 씹는 발달에 맞게 자르는 간단 간식 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "겨울 빛 행사 자료사진과 2026 서울빛초롱축제 기간, 매일 운영시간, 청계광장부터 삼일교까지의 장소와 무료 관람 정보를 정리한 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "전시를 보는 아이 뒷모습 실사진과 국립어린이과학관 관람시간, 입장마감, 정기 휴관일, 서울 종로구 위치를 정리한 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "냉장고 실사진과 달걀을 씻지 않고 별도 용기에 담아 냉장고 안쪽에 보관하며 껍데기를 만진 뒤 손을 씻는 방법을 설명한 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "오렌지 실사진과 12개월 전 주스 제한, 1세에서 3세의 100퍼센트 주스 하루 권고 상한 120밀리리터, 통과일 우선 원칙을 정리한 카드."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "오늘 아이 간식부터 겨울 나들이까지 한 번에 정리했어요. ✨",
+    "summary": "바나나 팬구이·서울빛초롱축제·어린이과학관·달걀 보관·과일주스 기준을 담았어요.",
+    "cta": "👉 저장하고 함께 아이를 돌보는 분에게 공유해 주세요.",
+    "hashtags": [
+      "#영유아정보",
+      "#아이랑가볼만한곳",
+      "#유아식",
+      "#워킹맘살림",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-09-morning-family-five",
+    "mode": "scheduled"
+  }
+}
