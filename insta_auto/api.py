@@ -274,7 +274,7 @@ class InstagramClient(_Client):
 
 class ThreadsClient(_Client):
     def _req(self, method, path, params=None, **kw):
-        if threads_policy.PAUSED and method.upper() == "POST":
+        if method.upper() == "POST" and (threads_policy.PAUSED or not getattr(self, "approved_companion", False)):
             raise ApiError("계정 운영 지시로 스레드 게시가 일시 중지되었습니다.")
         return super()._req(method, path, params, **kw)
 
@@ -314,6 +314,10 @@ class ThreadsClient(_Client):
 
     def publish(self, creation_id: str) -> str:
         return self._req("POST", f"{self.uid}/threads_publish", {"creation_id": creation_id})["id"]
+
+    def reply_container(self, parent: str, text: str) -> str:
+        return self._req("POST", f"{self.uid}/threads", {"media_type": "TEXT",
+                          "text": text, "reply_to_id": parent})["id"]
 
     def publishing_usage(self) -> dict:
         return self._req("GET", f"{self.uid}/threads_publishing_limit", {"fields": "quota_usage,config"})

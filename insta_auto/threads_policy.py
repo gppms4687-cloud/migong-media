@@ -1,7 +1,8 @@
-"""Account-level publication policy. Resume only on an explicit owner instruction."""
-
-PAUSED = True
+"""Only newly approved companion manifests can opt in. Legacy posts never resume."""
+PAUSED = False
 
 
 def enabled(post: dict) -> bool:
-    return not PAUSED and post.get("threads", {}).get("enabled", True)
+    # The original pipeline reuses Instagram images. Keep that path disabled.
+    # New companions run separately after both Instagram IDs are recorded.
+    return False

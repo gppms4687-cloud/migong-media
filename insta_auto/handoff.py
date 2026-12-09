@@ -1,6 +1,6 @@
-"""Approved GPT package -> immutable public staging -> Instagram only.
+"""Approved GPT package -> immutable public staging -> Instagram and approved Threads companion.
 
-No generation, no Threads calls. Drafts stay in the private topics repository.
+Unapproved Threads drafts and all credits stay in the private topics repository.
 Every live attempt is journaled on main before the first media POST.
 """
 from __future__ import annotations
@@ -18,7 +18,8 @@ from pathlib import Path
 
 from PIL import Image
 from . import config as C, pipeline
-from .api import InstagramClient
+from .api import InstagramClient, ThreadsClient
+from . import threads_policy
 from .hosting import MediaHost
 
 CARDS = [f"slide_{i:02d}.jpg" for i in range(1, 6)]
@@ -95,6 +96,32 @@ def caption_fields(raw, affiliate, ai):
     return {"hook": lines[0], "summary": "\n".join(lines[1:-2]), "cta": lines[-2], "hashtags": tags}
 
 
+THREAD_IMAGE = "threads_01.jpg"
+INPOCK = "https://link.inpock.co.kr/migongmom_on_the_road"
+
+
+def check_companion(data, image, card_hashes, affiliate):
+    require(isinstance(data, dict) and set(data) == {"body", "alt", "reply", "product_verified"},
+            "Unexpected Threads fields")
+    body, alt, reply = (data[k] for k in ("body", "alt", "reply"))
+    require(all(isinstance(s, str) and s == s.strip() for s in (body, alt, reply))
+            and 0 < len(body) <= 500 and 0 < len(alt) <= 1000 and len(reply) <= 500,
+            "Invalid Threads text")
+    require(not re.search(r"https?://|www\.|link\.inpock", body + alt, re.I), "URL in Threads body or ALT")
+    require(data["product_verified"] is bool(reply) and (not reply or
+            (reply.count(INPOCK) == 1 and reply.split()[-1] == INPOCK and
+             not re.search(r"https?://|www\.", reply[:-len(INPOCK)], re.I))), "Unverified product reply")
+    require(not affiliate or (body.startswith(DISCLOSURE) and reply.startswith(DISCLOSURE)),
+            "Affiliate disclosure required in body and reply")
+    regular(image)
+    require(digest(image) not in card_hashes, "Threads needs a separate image")
+    with Image.open(image) as im:
+        require(im.format == "JPEG" and im.size in {(1080, 1080), (1080, 1350)}
+                and not im.getexif() and not any(key in im.info for key in ("xmp", "comment", "photoshop")),
+                "Invalid Threads image or embedded metadata")
+        im.verify()
+
+
 def validate_source(src, now):
     require(src.is_dir() and not src.is_symlink(), "Bundle directory required")
     regular(src / REQUEST)
@@ -105,6 +132,14 @@ def validate_source(src, now):
     datetime.strptime(cid[:10], "%Y-%m-%d")
     require(all(q.get(flag) is True for flag in FLAGS), "Explicit owner approval and review flags required")
     expected = set(PUBLIC + PRIVATE)
+    companion = q.get("threads_companion")
+    if companion is not None:
+        require(q.get("mode") == "scheduled" and isinstance(companion, dict)
+                and set(companion) == {"alt", "product_verified"} and type(companion["product_verified"]) is bool,
+                "Only explicitly approved scheduled companions are supported")
+        expected.add(THREAD_IMAGE)
+        if companion["product_verified"]:
+            expected.add("threads-reply.txt")
     require(isinstance(q.get("sha256"), dict) and set(q["sha256"]) == expected,
             "All five cards, reel, caption, credits and Threads draft must be hashed")
     for name in expected:
@@ -145,6 +180,12 @@ def validate_source(src, now):
         "coupang": {"enabled": bool(links), "items": [{"link": x} for x in links]},
         "handoff": {"schema": 1, "content_id": cid, "mode": mode}
     }
+    if companion is not None:
+        data = dict(companion, body=(src / "threads.txt").read_text(encoding="utf-8").strip(),
+                    reply=(src / "threads-reply.txt").read_text(encoding="utf-8").strip()
+                    if companion["product_verified"] else "")
+        check_companion(data, src / THREAD_IMAGE, {q["sha256"][x] for x in CARDS}, bool(links))
+        p["threads_companion"] = data
     return q, p
 
 
@@ -202,11 +243,12 @@ def stage(src, root=C.ROOT, now=None):
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         temp = Path(tmp) / dest.name
         (temp / "out").mkdir(parents=True)
-        for name in PUBLIC:
+        assets = PUBLIC + ([THREAD_IMAGE] if "threads_companion" in post else [])
+        for name in assets:
             shutil.copyfile(src / name, temp / "out" / name)
         dump(temp / "post.json", post)
         check_media(temp)
-        files = {f"out/{n}": digest(temp / "out" / n) for n in PUBLIC}
+        files = {f"out/{n}": digest(temp / "out" / n) for n in assets}
         files["post.json"] = digest(temp / "post.json")
         dump(temp / MARKER, {
             "schema": 1, "content_id": q["content_id"], "mode": q["mode"],
@@ -224,7 +266,10 @@ def verify(folder, now, check_expiry=True):
     cid = m.get("content_id", "")
     require(m.get("schema") == 1 and ID_RE.fullmatch(cid) and folder.name == "gpt-" + cid,
             "Invalid handoff marker")
-    expected = {"post.json", *(f"out/{n}" for n in PUBLIC)}
+    assets = list(PUBLIC)
+    if "out/" + THREAD_IMAGE in m["sha256"]:
+        assets.append(THREAD_IMAGE)
+    expected = {"post.json", *(f"out/{n}" for n in assets)}
     require(set(m["sha256"]) == expected, "Bad public file manifest")
     for n, value in m["sha256"].items():
         regular(folder / n)
@@ -234,7 +279,12 @@ def verify(folder, now, check_expiry=True):
             and p.get("threads") == {"enabled": False} and p.get("feed_format") == "carousel"
             and p.get("reel") == {"enabled": True, "prebuilt": True, "as": "reels", "share_to_feed": False}
             and not p.get("story", {}).get("enabled") and p["slot"] == m["slot"], "Unsafe or inconsistent publication settings")
-    require(set(x.name for x in (folder / "out").iterdir()) == set(PUBLIC), "Unexpected public media")
+    require(("threads_companion" in p) == (THREAD_IMAGE in assets), "Threads manifest mismatch")
+    if "threads_companion" in p:
+        require(m["mode"] == "scheduled" and m["slot"][11:] in C.UPLOAD_SLOTS_KST, "Invalid companion slot")
+        check_companion(p["threads_companion"], folder / "out" / THREAD_IMAGE,
+                        {m["sha256"]["out/" + x] for x in CARDS}, p["coupang"]["enabled"])
+    require(set(x.name for x in (folder / "out").iterdir()) == set(assets), "Unexpected public media")
     if check_expiry:
         check_window(m["mode"], parse_time(m["approved_at"]), pipeline.slot_time(p), now)
     check_media(folder)
@@ -322,11 +372,58 @@ def recover_reel(folder, marker, post, state, ig, settings):
     print(f"{folder.name}: carousel={row['ig_carousel']} reel={row['ig_reel']}")
 
 
+def publish_companion(folder, post, settings):
+    """One attempt per immutable handoff. A missing account or uncertain result never retries IG."""
+    if "threads_companion" not in post:
+        return
+    require(not threads_policy.PAUSED and settings.threads_token and settings.threads_user_id,
+            "Threads account not connected; Instagram completed, Threads held")
+    state = pipeline._state()
+    done = state[folder.name]
+    require(done.get("ig_carousel") and done.get("ig_reel") and
+            not any(k in done for k in ("threads", "threads_reply", "_threads_pending", "_threads_reply_pending")),
+            "Reconcile existing publication before Threads")
+    data = post["threads_companion"]
+    th = ThreadsClient(settings.threads_base, settings.threads_token, settings.threads_user_id, dry_run=False)
+    me = th._req("GET", "me", {"fields": "id,username"})
+    require(str(me.get("id")) == str(settings.threads_user_id) and me.get("username") == "migongmom_on_the_road",
+            "Threads account mismatch")
+    recent = th._req("GET", f"{th.uid}/threads", {"fields": "id,text", "limit": 25})
+    require(isinstance(recent.get("data"), list) and not any(normalized(x.get("text") or "") ==
+            normalized(data["body"]) for x in recent["data"]), "Missing or duplicate Threads history")
+    url = MediaHost(settings, dry_run=False).url_for(folder / "out" / THREAD_IMAGE, THREAD_IMAGE)
+    th.approved_companion = True
+
+    def send(kind, creation):
+        th.wait_ready(creation)
+        key = "_" + kind + "_pending"
+        done[key] = creation
+        pipeline._save_state(state)
+        rel = pipeline.STATE.relative_to(C.ROOT).as_posix()
+        git("add", "--", rel)
+        git("commit", "-m", f"Record {kind} publish attempt", "--", rel)
+        git("push", "origin", "HEAD:main")
+        result = th.publish(creation)
+        require(result, "Missing Threads publication ID")
+        done[kind] = result
+        del done[key]
+        pipeline._save_state(state)
+        return result
+
+    parent = send("threads", th.image_container(url, text=data["body"], alt_text=data["alt"]))
+    if data["reply"]:
+        send("threads_reply", th.reply_container(parent, data["reply"]))
+    print(f"{folder.name}: threads={parent} reply={done.get('threads_reply', '-')}")
+
+
 def publish(folder, live, now, allow_scheduled=False, *, allow_reel_recovery=False):
     marker, post = verify(folder, now, check_expiry=False)
     state = pipeline._state()
     done = state.get(folder.name, {})
     if done.get("ig_carousel") and done.get("ig_reel"):
+        if "threads_companion" in post:
+            require(done.get("threads") and (not post["threads_companion"]["reply"] or done.get("threads_reply")),
+                    "Instagram complete; reconcile missing Threads IDs without reposting")
         print(f"{folder.name}: already complete")
         return
     check_window(marker["mode"], parse_time(marker["approved_at"]), pipeline.slot_time(post), now)
@@ -356,6 +453,7 @@ def publish(folder, live, now, allow_scheduled=False, *, allow_reel_recovery=Fal
     res = pipeline.publish_post(folder, s, dry_run=False, handoff_authorized=True)
     require(res.get("ig_carousel") and res.get("ig_reel"), "Missing Instagram publication IDs")
     print(f"{folder.name}: carousel={res['ig_carousel']} reel={res['ig_reel']}")
+    publish_companion(folder, post, s)
 
 
 def main():

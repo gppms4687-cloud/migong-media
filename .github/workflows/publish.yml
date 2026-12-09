@@ -52,6 +52,8 @@ jobs:
           IG_LOGIN_TYPE: ${{ vars.IG_LOGIN_TYPE || 'instagram' }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           MEDIA_HOST: repo
           PUBLIC_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
           # 저장소 Variables에 LIVE_PUBLISH=yes 를 넣기 전까지는 dry-run만 돈다
