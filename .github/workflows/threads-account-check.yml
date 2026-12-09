@@ -1,0 +1,34 @@
+name: Verify Threads account (read only)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/threads-account-check.yml'
+permissions: {}
+jobs:
+  account:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify account connection without publishing
+        env:
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request
+          if not os.getenv("THREADS_USER_ID") or not os.getenv("THREADS_ACCESS_TOKEN"):
+              sys.exit("::error::Threads connection is incomplete. Check official account settings.")
+          req = urllib.request.Request("https://graph.threads.net/v1.0/me?fields=id,username",
+                                      headers={"Authorization": "Bearer " + os.environ["THREADS_ACCESS_TOKEN"]})
+          try:
+              with urllib.request.urlopen(req, timeout=15) as response:
+                  identity = json.load(response)
+          except Exception:
+              sys.exit("::error::The official Threads profile could not be verified.")
+          if str(identity.get("id")) != os.environ["THREADS_USER_ID"] or identity.get("username") != "migongmom_on_the_road":
+              sys.exit("::error::Threads profile did not match the approved account.")
+          print("Official Threads account matched. No content published.")
+          PY

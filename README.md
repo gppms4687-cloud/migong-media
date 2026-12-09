@@ -21,9 +21,9 @@
 | 캐러셀 렌더링 | `insta_auto/render.py` | 1080×1080 JPEG. 표지(파스텔 클레이 이미지 + 한글 제목), 사진 카드(사진+출처), 텍스트 카드(항목+출처). 글자는 가장자리에서 64px 안쪽(규칙 최소 5px) |
 | 릴스 렌더링 | `insta_auto/render.py` | 같은 슬라이드로 1080×1920(9:16) MP4. `01 ·` 번호 굵은 자막 + 반투명 크림 바, H.264/AAC 30fps |
 | 캡션 | `insta_auto/captions.py` | 4줄(훅 / 요약 / 👉저장·공유 / 해시태그 3~5개). 쿠팡 상품이면 대가성 문구 자동 추가 |
-| 스레드 본문 | `insta_auto/captions.py` | `~ 정리했어요✨` / `저장해두셨다가 ~ 꺼내보세요🙌` (+상품이면 인포크 안내) / 해시태그 |
-| 규칙 검사 | `insta_auto/pipeline.py` `check` | 크기·포맷·장수·ALT·출처·캡션 규칙·메타데이터 잔존·업로드 시간(07:30/10:30/13:30/16:30/19:30)·위치태그 없음 |
-| 게시 | `insta_auto/api.py` | 인스타 캐러셀 → 인스타 릴스 → 스레드 캐러셀 순서. 중간 실패 시 이미 올라간 것은 다시 올리지 않음 |
+| 스레드 본문 | `insta_auto/captions.py` | 신규 승인분은 전용 사진과 다정한 짧은 본문을 사용하고 상품 확인 시에만 첫 답글에 인포크 링크를 쓴다. |
+| 규칙 검사 | `insta_auto/pipeline.py` `check` | 크기·포맷·장수·ALT·출처·캡션 규칙·메타데이터 잔존·업로드 시간(09:00/13:00/17:00/21:00/다음 날 01:00)·위치태그 없음 |
+| 게시 | `insta_auto/api.py` | 인스타 캐러셀 → 인스타 릴스 → 새 승인분의 스레드 전용 이미지와 첫 답글 순서. 중간 실패 시 이미 올라간 것은 다시 올리지 않음 |
 | 예약 | `.github/workflows/publish.yml` | 하루 4회 GitHub Actions가 `due` 명령 실행 |
 | 댓글 | `insta_auto/comments.py` | **내 게시물** 댓글에 대한 답글 *초안*만 출력 (자동 게시 안 함) |
 
@@ -62,7 +62,7 @@ python -m insta_auto publish content/2026-12-03_0930_example     # 로컬은 항
 
 | 필드 | 설명 |
 |---|---|
-| `slot` | `"2026-12-03 07:30"` 형식, KST. 07:30/10:30/13:30/16:30/19:30 외에는 거부 |
+| `slot` | `"2026-12-10 09:00"` 형식, KST. 09:00/13:00/17:00/21:00/다음 날 01:00 외에는 거부 |
 | `approved` | 육안 검수 후 `true`. `false` 면 예약 시간이 돼도 게시 안 함 |
 | `ai_generated` | 실사풍 AI 이미지가 들어가면 `true` → API의 AI 표시 파라미터로 전달 (아래 5장 참고) |
 | `slides[]` | `type`: `cover` / `photo` / `card`. 표지 외에는 `credit`(출처) 필수, 모든 장에 `alt`(키워드 포함) 필수 |
@@ -142,7 +142,7 @@ python -m insta_auto check content/2026-12-05_2030_겨울간식
    - **Secrets**: `IG_USER_ID`, `IG_ACCESS_TOKEN`, `THREADS_USER_ID`, `THREADS_ACCESS_TOKEN`, `S3_BUCKET`, `S3_ENDPOINT_URL`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`
    - **Variables**: `IG_LOGIN_TYPE`(instagram/facebook). 준비가 끝나면 `LIVE_PUBLISH=yes` 추가 (없으면 dry-run만 실행)
 3. 로컬에서 `build` → `check` → 검수 → `approved: true` 로 바꾼 뒤 `out/` 폴더까지 커밋·푸시.
-4. KST 07:30/10:30/13:30/16:30/19:30(UTC 22:30/01:30/04:30/07:30/10:30)에 승인된 게시물이 올라가고, `state/published.json` 에 기록이 커밋됩니다.
+4. KST 09:00/13:00/17:00/21:00/다음 날 01:00(UTC 00:00/04:00/08:00/12:00/16:00)에 승인된 게시물이 올라가고, `state/published.json` 에 기록이 커밋됩니다.
 
 ### 로컬 실게시 금지
 로컬 컴퓨터·cron·브라우저에서는 실제 게시를 실행하지 않습니다. 로컬 명령은 빌드·검사·dry-run 전용이며, 실게시에는 반드시 GitHub Actions 워크플로를 사용합니다.
@@ -182,3 +182,7 @@ python -m insta_auto dm-deals                        # 협찬·공구 DM 모아�
 - 스레드 개요(250건/24시간, 권한): https://developers.facebook.com/documentation/threads/overview
 - 인스타그램 이용약관: https://help.instagram.com/581066165581870
 - GitHub Actions 예약 실행: https://docs.github.com/actions/using-workflows/events-that-trigger-workflows#schedule
+
+## 2026-12-09 신규 연계 예약
+
+블로그와 동일한 한국 시각에 실행한다. 기존 묶음은 소급하지 않는다. handoff의 threads_companion 및 전용 JPEG가 함께 승인된 신규 정규 건만 인스타그램의 두 게시 ID를 확인한 후 같은 실행에서 스레드로 보낸다. threads와 threads_reply 상태를 따로 대조하고 이전 시도나 미확인 상태를 자동 재발행하지 않는다. 계정 연결 확인 작업은 읽기 전용이며 음악·사진·게시물을 생성하거나 게시하지 않는다. 연결에 성공해도 실제 게시 권한과 게시 성공은 게시 ID로 별도 확인해야 한다.
