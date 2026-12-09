@@ -124,8 +124,9 @@ def validate_source(src, now):
     if mode == "immediate":
         require(slot_text is None, "Immediate request must not carry a scheduled slot")
         # Legacy post.json validator requires a valid slot, but handoff immediate is never selected by due.
-        slot_text = a.strftime("%Y-%m-%d") + " 07:30"
+        slot_text = a.strftime("%Y-%m-%d") + " 09:00"
     slot = pipeline.slot_time({"slot": slot_text})
+    require(slot.strftime("%H:%M") in C.UPLOAD_SLOTS_KST, "New approvals must use a blog slot")
     check_window(mode, a, slot, now)
     links = q.get("affiliate_links", [])
     require(isinstance(links, list) and all(isinstance(x, str) and
@@ -187,7 +188,10 @@ def stage(src, root=C.ROOT, now=None):
         if not other.is_dir():
             continue
         if (other / MARKER).is_file():
-            existing_titles.update(normalized(x) for x in read_json(other / MARKER).get("topics", []))
+            previous = read_json(other / MARKER)
+            if q["mode"] == previous.get("mode") == "scheduled":
+                require(previous.get("slot") != post["slot"], "Existing scheduled slot; do not duplicate")
+            existing_titles.update(normalized(x) for x in previous.get("topics", []))
         cap = other / "out" / "caption.txt"
         if cap.is_file():
             require(normalized(cap.read_text(encoding="utf-8")) != new_caption, "Existing caption; hold")

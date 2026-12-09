@@ -34,7 +34,9 @@ def load_post(post_dir: Path) -> dict:
 
 def slot_time(post: dict) -> datetime:
     dt = datetime.strptime(post["slot"], "%Y-%m-%d %H:%M").replace(tzinfo=C.KST)
-    if dt.strftime("%H:%M") not in C.UPLOAD_SLOTS_KST:
+    # Keep past manifests readable without admitting old times for new requests.
+    legacy = dt.strftime("%Y-%m-%d %H:%M") <= "2026-12-09 13:30" and dt.strftime("%H:%M") in C.LEGACY_SLOTS_KST
+    if not legacy and dt.strftime("%H:%M") not in C.UPLOAD_SLOTS_KST:
         raise ValueError(f"업로드 시간은 {C.UPLOAD_SLOTS_KST} 중 하나여야 합니다: {post['slot']}")
     return dt
 
