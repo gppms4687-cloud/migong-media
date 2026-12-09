@@ -18,7 +18,7 @@ jobs:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
         run: |
           python3 - <<'PY'
-          import json, os, sys, urllib.request
+          import json, os, sys, urllib.request, urllib.error
           if not os.getenv("THREADS_USER_ID") or not os.getenv("THREADS_ACCESS_TOKEN"):
               sys.exit("::error::Threads connection is incomplete. Check official account settings.")
           req = urllib.request.Request("https://graph.threads.net/v1.0/me?fields=id,username",
@@ -26,6 +26,13 @@ jobs:
           try:
               with urllib.request.urlopen(req, timeout=15) as response:
                   identity = json.load(response)
+          except urllib.error.HTTPError as error:
+              try:
+                  detail = json.load(error).get("error", {})
+                  code = int(detail["code"])
+              except (KeyError, ValueError, TypeError, AttributeError):
+                  code = 0
+              sys.exit(f"::error::Threads profile unavailable (HTTP {error.code}, Meta {code}). No publishing attempted.")
           except Exception:
               sys.exit("::error::The official Threads profile could not be verified.")
           if str(identity.get("id")) != os.environ["THREADS_USER_ID"] or identity.get("username") != "migongmom_on_the_road":
