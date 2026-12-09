@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-10-first-tastes-five",
+  "mode": "scheduled",
+  "approved_at": "2026-12-10T08:06:48.386727+09:00",
+  "slot": "2026-12-10 09:00",
+  "source_request_sha256": "b2405b3d6bb864f8cebc0f8b885a9cc2ffa9ced0b007dd54390c338296a775e4",
+  "topics": [
+    "당근 고구마 매시를 만들 때 당근 먼저 삶기",
+    "큰 사과 한 개와 물 75mL로 만드는 사과 퓌레",
+    "브로콜리 송이를 부드럽게 삶아 포크로 으깨기",
+    "바나나와 아보카도를 불 없이 섞는 매시",
+    "서양배와 사과를 차례로 넣어 찌는 핑거푸드"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "fc8e23d7c16339b06cab684008bb66f3fe42ee9db3a2dc6cd9d366fd0a0a3c7d",
+    "out/slide_02.jpg": "1b0d3c0eb81fe53536dd00221fd014d89c4b5c2cb9058a6218d9046cd8862e40",
+    "out/slide_03.jpg": "c9e45284b04afedc851c34b47ee098fe8e7410c75548c36b8aa984029caa4b94",
+    "out/slide_04.jpg": "a5c8065472a3b853a23cb87055b02d029659a2053e40bd11f5d6f8bbb548761a",
+    "out/slide_05.jpg": "0193b5c41612f77b7555588531e254601d1140d101287ab6a2fe39f8737ddfe1",
+    "out/caption.txt": "3136ef97997f77f83bed3e670a73075e280b40053b757db5d7e5b2f8f88ddd02",
+    "out/reel.mp4": "d0a868ec5eb493f9991d19e8d846d32a7fa5628f5f63529bff00f66113eb5e6e",
+    "post.json": "883837fdc1b1f79744eb11aba8d215dc95b6d49c04f21a53b31af4baf5fee75f"
+  }
+}
