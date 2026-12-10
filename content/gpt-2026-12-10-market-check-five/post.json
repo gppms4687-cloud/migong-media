@@ -1,0 +1,62 @@
+{
+  "slot": "2026-12-10 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "오렌지 실사진. 오렌지는 두 개를 들어 봐요. 무게 더 묵직한 쪽. 손끝 단단한지 살펴요. 겉면 칼집처럼 갈라진 곳은 피하세요. 물렁한 부분이나 곰팡이도 확인해요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "빨간 파프리카 실사진. 파프리카는 꼭지도 봐요. 꼭지 초록색에 단단한 것. 껍질 윤기가 도는 것. 손끝 크기에 비해 묵직하고 단단한 것. 사진처럼 주름이 지거나 갈색 반점이 있으면 피해요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "청포도 한 알 실사진. 포도는 송이 안쪽까지. 포도알 탱탱하고 통통한 것. 줄기 초록색에 유연한 것. 붙은 정도 알이 줄기에 잘 붙어 있는지 봐요. 어린아이에게 줄 땐 길게 4등분해 주세요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "껍질이 마른 양파 실사진. 양파는 목을 살펴요. 겉껍질 매끈하고 마른 것. 양파 몸통 단단하고 건조한 것. 줄기 쪽 목 젖었거나 푹 무른 것은 피해요. 목에서 새싹이 올라왔는지도 살펴요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "노란 바나나 실사진. 바나나는 먹을 날에 맞춰요. 며칠 뒤 초록빛이 남은 것. 오늘 잘 익은 노란 것. 익는 순서 초록빛에서 노랗게, 그다음 갈색 점. 익을수록 속이 부드러워져요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "크기가 비슷한 오렌지 두 개, 어느 쪽을 장바구니에 담을까요? 🍊",
+    "summary": "오렌지 무게부터 파프리카 꼭지, 포도 줄기, 양파 목, 바나나 색까지 과일·채소 고르는 법을 모았어요.",
+    "cta": "👉 저장하고 공유해 주세요",
+    "hashtags": [
+      "#아이반찬",
+      "#장보기팁",
+      "#과일고르는법",
+      "#채소고르는법"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-10-market-check-five",
+    "mode": "scheduled"
+  }
+}

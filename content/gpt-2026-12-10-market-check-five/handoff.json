@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-10-market-check-five",
+  "mode": "scheduled",
+  "approved_at": "2026-12-10T20:02:14.350470+09:00",
+  "slot": "2026-12-10 21:00",
+  "source_request_sha256": "407009860cbabdf1d436626b2f518f17c8374572fdcf739879bd8207e2497b15",
+  "topics": [
+    "오렌지 크기가 비슷할 때 무게와 단단함 비교하기",
+    "파프리카 꼭지 색과 껍질 윤기로 고르기",
+    "포도알이 줄기에 붙은 정도와 줄기 탄력 확인하기",
+    "통양파 목의 물기와 새싹 확인하기",
+    "바나나 먹을 시점에 맞춰 초록색과 노란색 구분하기"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "a8b4a10856a4e80b623f63b3bc42598dd4cb6bc6e7037c13f1ec98b19f46a141",
+    "out/slide_02.jpg": "424f1f3c74d2ced042c98476be3f429114b3da5174909437b2ce72615138ae7e",
+    "out/slide_03.jpg": "614ed5a0cdc93893b8260d69d8c5636a63643f52748daa66f61b01f228b4231f",
+    "out/slide_04.jpg": "51a6419b4070db1b16cc67313b0544a06b16c5bafb3e0d332bb5d1fb58628fe5",
+    "out/slide_05.jpg": "8abb4869a03e119e0d6ca323dc1989bd6ce0d5b5d3e28fbf0245755003d2b664",
+    "out/caption.txt": "3467e6639acd1a73374683e3ccde584ee8cb25afe064962d694d3416d21aabc7",
+    "out/reel.mp4": "cff0d5e3941e3eaac2ba6f142a18d59c5fd4ce3250ec6bdc38dfd98d4bd8fa18",
+    "post.json": "651300d56d7099f24baad2aca0bc908cefb52ff7426ef59c4317d696ee43d91d"
+  }
+}
