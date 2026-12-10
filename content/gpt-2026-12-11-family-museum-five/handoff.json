@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-11-family-museum-five",
+  "mode": "scheduled",
+  "approved_at": "2026-12-11T00:14:43.820972+09:00",
+  "slot": "2026-12-11 01:00",
+  "source_request_sha256": "4b29e8eef0587a01892494e7e2b4a4eb224a1ad05c392e23ffe5b5423e57e15e",
+  "topics": [
+    "서울역사박물관",
+    "인천 국립세계문자박물관",
+    "국립과천과학관",
+    "국립현대미술관 과천",
+    "대전 국립중앙과학관"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "04f2b0e6a75315a3222cfabe608b48003fcf274f092452ddf142766c096e3727",
+    "out/slide_02.jpg": "1d1e50f93fa85bc7a0d322e8b7a68682147619dbd2b73450af310866cddeabab",
+    "out/slide_03.jpg": "da1dd7a3eb232a7cb93a72528f11d4f760c2e9349020f02fc88c4325f82cdbed",
+    "out/slide_04.jpg": "32c5faeb9ad778f6a94939c7e84900c4e8c0ac8dfdf4c256d342c17904a0ddc6",
+    "out/slide_05.jpg": "980b73355aa92792da657c761528d91ede25e02ec2d4e680597937efe89a1285",
+    "out/caption.txt": "4064d1f5b98bd40ad874e4e094e4f253af881b78b2782f36c2c083a1923ceabb",
+    "out/reel.mp4": "5cfa41fb311a3e0132a3bd4dccbf5369349863bb45a6d1aa93285918d8a3e79b",
+    "post.json": "46d798245b7d6ed772b6e7cf9acbec9bea95e7a05fe3e65b54a41d0aa8132590"
+  }
+}
