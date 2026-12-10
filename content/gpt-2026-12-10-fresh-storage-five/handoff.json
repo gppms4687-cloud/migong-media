@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-10-fresh-storage-five",
+  "mode": "scheduled",
+  "approved_at": "2026-12-10T16:05:09.222168+09:00",
+  "slot": "2026-12-10 17:00",
+  "source_request_sha256": "275043ae155f5cb515bad3821326bec483efd6f9912a5fa1cfe4acd0bb0b733e",
+  "topics": [
+    "통오이를 냉장고 앞쪽에 두는 이유와 통풍",
+    "바나나가 익은 뒤 냉장할 때 껍질 색 변화",
+    "껍질이 마른 통양파를 망에 담고 목이 굵은 것부터 쓰기",
+    "익은 통토마토를 겹치지 않게 두고 자르면 냉장하기",
+    "잎 달린 당근 손질과 냉장 봉지에 통풍 구멍 내기"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "20d89303dcebdb50a195802646837d54dcc3da498c12803121d0db240d9d881e",
+    "out/slide_02.jpg": "6c2e436e5209e67ff79536edd73c9678e0c5e7457f42922d7f2d43afa9b8daa1",
+    "out/slide_03.jpg": "b812ca161e1e648f58a18224acc646f4b6c266e4926f91e30fe6f6e87c66abfd",
+    "out/slide_04.jpg": "42e842389eaf6985cfff6577c736fc590f156f530d5978309decc6da1b7660b0",
+    "out/slide_05.jpg": "bc57991488febe91d958df9c88171d93e0a53a391ee7e19a84c04ed8fc2ee48b",
+    "out/caption.txt": "3775e88614c105ea42944d30c7ff33d38e6393ed71ad3cabeb30f0de6b462bfd",
+    "out/reel.mp4": "252d47289f3eafc617963af3285a06823cfe38d53eaa6852c07f2f12035275ef",
+    "post.json": "a25cb85e094a3b586ac4308a1454b597be9b9930f6682dd7fdcafbe81ab1bf20"
+  }
+}

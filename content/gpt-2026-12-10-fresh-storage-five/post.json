@@ -1,0 +1,63 @@
+{
+  "slot": "2026-12-10 17:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "오이는 냉장고 앞쪽에. 초록 오이 실사진. 통오이 공기가 통하는 봉지에. 냉장 위치 너무 차갑지 않은 앞쪽. 사용 시점 일주일 안에 쓰는 걸 권해요. 자른 오이는 잘 감싸서 냉장해요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "바나나, 언제 냉장할까요?. 노란 바나나 실사진. 덜 익으면 실온에서 익혀요. 다 익으면 냉장해 후숙을 늦춰요. 껍질 색 냉장하면 검게 변할 수 있어요. 빨리 익히려면 종이봉투를 닫고 매일 확인해요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "통양파는 망에 담아요. 껍질이 마른 양파 실사진. 담는 곳 망이나 철망 바구니. 놓는 곳 서늘하고 습하지 않게. 담는 이유 양파 사이로 바람이 통해요. 목이 굵은 양파는 오래 두지 말고 먼저 써요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "익은 토마토는 한 층으로. 빨간 토마토 실사진. 통토마토 햇빛을 피해 실온에. 담는 법 열린 용기에 한 층만. 자른 뒤 뚜껑을 닫아 바로 냉장해요. 자른 토마토는 이틀 안에 사용해요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "당근 봉지에 작은 숨구멍. 당근 실사진. 손질 순서 씻고 초록 잎을 잘라요. 통당근 비닐봉지에 담아 냉장. 공기 순환 봉지에 작은 구멍을 몇 개 내요. 통당근 냉장 보관은 3~4주가 권장돼요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "아이 간식으로 산 바나나, 한 송이가 한꺼번에 익어 버렸나요? 🍌",
+    "summary": "오이 냉장 위치부터 바나나 냉장 시점, 통양파 보관망, 토마토 놓는 법, 당근 봉지의 숨구멍까지 채소·과일 보관법을 모았어요.",
+    "cta": "👉 저장하고 공유해 주세요",
+    "hashtags": [
+      "#채소보관법",
+      "#과일보관법",
+      "#냉장고정리",
+      "#살림팁",
+      "#아이간식"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-10-fresh-storage-five",
+    "mode": "scheduled"
+  }
+}
