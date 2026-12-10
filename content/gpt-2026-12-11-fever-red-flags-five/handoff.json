@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-11-fever-red-flags-five",
+  "mode": "scheduled",
+  "approved_at": "2026-12-11T08:14:55.764230+09:00",
+  "slot": "2026-12-11 09:00",
+  "source_request_sha256": "04d18176c08c029a2e69f30b5751894fe5d9874291bc07a8e47687de191a39df",
+  "topics": [
+    "3개월 미만 · 38℃ 이상",
+    "입술·손톱이 푸르스름해요",
+    "숨이 빠르거나 끙끙거려요",
+    "깨워도 반응이 약해요",
+    "눌러도 발진이 남아요"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "eead363c95e77dfed7eca0a11a6d0c33fd5ea045bf16dcca6fe2719ce5cf947f",
+    "out/slide_02.jpg": "84e8876ffc9bb0027fbc26bb27f9ec4169af915bff194e5637ab819dbb464158",
+    "out/slide_03.jpg": "f1143ee1b04a90d211d79e5dd2fc8bc13adfc39921632057ae6cfa67afd5d996",
+    "out/slide_04.jpg": "61025f7016fc2f1a05d69516e67b2856c419959bc0ddd8237009089b6d09f4a7",
+    "out/slide_05.jpg": "97e8adc43bf32af8096f2928ba15db0e03fb2556a10589044ba9938db9c56d79",
+    "out/caption.txt": "a04c53f7aa2a2c59d74c5c01a4a3b605779efc97dc9daeed843484aa6f786486",
+    "out/reel.mp4": "9be6e761aa3272d412440b8470c56161f3b3883234796bf14ded5563d66af46d",
+    "post.json": "b74d01804fe8998860f42f0e94c21e22f8f2b34d8c4600ed99d53a1a792f71f4"
+  }
+}

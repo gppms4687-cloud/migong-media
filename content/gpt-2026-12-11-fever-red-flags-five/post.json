@@ -1,0 +1,65 @@
+{
+  "slot": "2026-12-11 09:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "전시장에 선 아이의 뒷모습 자료사진 위에 생후 3개월 미만 아기의 체온이 38도 이상이면 바로 응급실 평가가 필요하다는 정보를 담은 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "아이의 뒷모습 자료사진과 함께 입술이나 손톱이 푸르거나 피부가 창백하고 얼룩덜룩하면 바로 응급 평가를 받아야 한다는 정보를 담은 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "아이 자료사진 위에 숨을 끙끙거리며 쉬거나 호흡이 매우 빠르고 영아가 분당 60회 이상 숨 쉬면 바로 도움을 요청하라는 정보를 담은 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "아이 자료사진과 함께 깨워도 반응이 약하거나 축 늘어지고 평소와 다르게 처지면 바로 응급 평가를 받으라는 정보를 담은 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "아이 자료사진 위에 투명한 컵으로 눌러도 색이 사라지지 않는 발진은 빨간 신호이며 하나라도 해당하면 119 또는 응급실로 가라는 정보를 담은 카드."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "아이 열날 때 체온 숫자만 보고 계셨나요?",
+    "summary": "생후 3개월 미만 38℃ 이상부터 피부색·호흡·반응·눌러도 남는 발진까지, 바로 도움을 요청해야 할 빨간 신호 5가지를 정리했어요.",
+    "cta": "👉 당황할 때 바로 보게 저장해 두세요",
+    "hashtags": [
+      "#영유아건강",
+      "#아이발열",
+      "#응급신호",
+      "#육아정보",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-11-fever-red-flags-five",
+    "mode": "scheduled"
+  },
+  "editorial_category": "안전건강",
+  "long_form": false
+}
