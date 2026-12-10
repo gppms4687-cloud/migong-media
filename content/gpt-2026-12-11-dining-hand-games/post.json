@@ -1,0 +1,65 @@
+{
+  "slot": "2026-12-11 09:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "눈 위 토끼와 함께 검지와 중지로 귀를 만들고 접었다 펴는 외식 대기 손놀이."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "꽃에 앉은 주황색 나비처럼 엄지끼리 걸고 손가락을 팔랑이는 놀이."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "먹이를 든 다람쥐 사진과 두 주먹 중 상상의 도토리가 숨은 손을 맞히는 놀이."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "눈 위의 여우처럼 양손 끝을 모아 뾰족한 코를 만들고 아이와 손끝을 맞대는 놀이."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "물가의 곰 사진과 두 손에 뺨을 기대고 자는 아기 곰을 깨우는 놀이."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "“엄마, 밥 언제 나와?” 주문한 지 1분 됐는데요. 😅",
+    "summary": "아이랑 외식할 때 장난감을 깜빡했다면, 두 손으로 동물 놀이를 시작해 보세요.\n🐰 손가락 두 개로 토끼 귀를 쫑긋!\n🦋 엄지끼리 걸고 나비 날개를 팔랑팔랑.\n🐿️ 빈 주먹에 상상 속 도토리를 숨기고 “어느 손에 있을까?”\n🦊 손끝을 모아 여우 코끼리 톡!\n🐻 두 손을 베고 쿨쿨 자는 아기 곰 흉내까지.\n아이가 동작을 따라 하기 어렵다면 어른이 먼저 아기 곰이 되어 보세요.\n아이가 깨워 줄 때마다 눈을 번쩍 뜨는 거예요. 👀",
+    "cta": "👉 다음 외식 때 꺼내 보게 저장해 두세요.",
+    "hashtags": [
+      "#아이와외식",
+      "#엄마표놀이",
+      "#손놀이",
+      "#아기랑외식",
+      "#유아놀이"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-11-dining-hand-games",
+    "mode": "immediate"
+  },
+  "editorial_category": "나들이",
+  "long_form": false
+}

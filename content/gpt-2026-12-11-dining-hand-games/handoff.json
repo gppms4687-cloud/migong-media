@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-11-dining-hand-games",
+  "mode": "immediate",
+  "approved_at": "2026-12-11T00:42:17.197537+09:00",
+  "slot": "2026-12-11 09:00",
+  "source_request_sha256": "3e3880eb40431198e603bc4b6883d291351f2c38bd32be7f8733bca3db24ada6",
+  "topics": [
+    "외식 손놀이 · 토끼 귀 쫑긋",
+    "외식 손놀이 · 나비 날개 팔랑",
+    "외식 손놀이 · 다람쥐의 도토리",
+    "외식 손놀이 · 여우 코 쏙",
+    "외식 손놀이 · 아기 곰 쿨쿨"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "9fbc811b65188660071427b6744a8be78ad4a7f657a3974849f5ba1e63e38828",
+    "out/slide_02.jpg": "5fd6df255ef905278d2b1fc1a24f15e53db73107986008d073676e9bf1f2d4f6",
+    "out/slide_03.jpg": "9961a8d14ea658748b7e1c11757d224ab446a770f77e330a60c47f471fdf3b25",
+    "out/slide_04.jpg": "784a8bed3d7ac788ddf5de398d706fb13dd521d56266401de4a8b352df46cd60",
+    "out/slide_05.jpg": "5b037c6f80b996b5adec7044a1740c743cbced754184d16892eab8093077d6cd",
+    "out/caption.txt": "7427eb02a56ebcace5c9dd6cf38becde760968ff8808130d542733fe84194138",
+    "out/reel.mp4": "d600b92fb0f277d69374264b65862679c2cbbac43ddc06f23c2df7314ed405b0",
+    "post.json": "4028d2ef0e2366b118e1bbcf1678540a69374ae7a586b8395a472ba2d471954a"
+  }
+}
