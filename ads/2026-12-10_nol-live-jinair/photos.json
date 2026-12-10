@@ -33,24 +33,24 @@
       "license": "CC0"
     },
     "luggage": {
-      "search": "suitcases luggage",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Suitcase_with_luggage_labels_%28178491614%29.jpg/1920px-Suitcase_with_luggage_labels_%28178491614%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "page": "https://commons.wikimedia.org/wiki/File:Suitcase_with_luggage_labels_(178491614).jpg",
-      "title": "File:Suitcase with luggage labels (178491614).jpg",
-      "author": "Bryan Ledgard",
-      "license": "CC BY 2.0"
+      "search": [
+        "rolling suitcase",
+        "modern suitcase",
+        "travel suitcase"
+      ],
+      "exclude": [
+        "File:Suitcase with luggage labels (178491614).jpg"
+      ]
     },
     "tangerine": {
       "search": [
-        "Jeju tangerine",
-        "Citrus unshiu fruit",
-        "mandarin oranges tree"
+        "mandarin oranges harvest",
+        "ripe mandarin oranges",
+        "Citrus unshiu harvest"
       ],
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Citrus_unshiu%2C_fruit_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "page": "https://commons.wikimedia.org/wiki/File:Citrus_unshiu,_fruit_01.jpg",
-      "title": "File:Citrus unshiu, fruit 01.jpg",
-      "author": "ootahara genzo from Japan.",
-      "license": "CC BY 2.1 jp"
+      "exclude": [
+        "File:Citrus unshiu, fruit 01.jpg"
+      ]
     }
   }
 }
