@@ -32,23 +32,6 @@
       "author": "Jeong seolah",
       "license": "CC0"
     },
-    "luggage": {
-      "search": [
-        "packed suitcase",
-        "open suitcase",
-        "suitcase packing clothes",
-        "suitcase"
-      ],
-      "exclude": [
-        "File:Suitcase with luggage labels (178491614).jpg",
-        "File:Saks Fifth Avenue Brickell City Centre rolling suitcases August 2023.jpg"
-      ],
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/A_Neatly_Packed_Suitcase_for_a_Holiday.jpg/1920px-A_Neatly_Packed_Suitcase_for_a_Holiday.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "page": "https://commons.wikimedia.org/wiki/File:A_Neatly_Packed_Suitcase_for_a_Holiday.jpg",
-      "title": "File:A Neatly Packed Suitcase for a Holiday.jpg",
-      "author": "Familydestinationsguide.com Images",
-      "license": "CC BY 2.0"
-    },
     "tangerine": {
       "search": [
         "mandarin oranges harvest",
