@@ -2,10 +2,20 @@
   "_설명": "실제 사진. fetch_photos.py 가 search 로 위키미디어 공용에서 CC0·PD·CC BY(SA·NC·ND 제외)를 골라 url·작가·라이선스를 채운다. 사람 얼굴·항공사 로고·간판·등록번호가 보이면 exclude 에 제목을 넣고 다시 고른다.",
   "photos": {
     "wing": {
-      "search": "airplane wing window clouds"
+      "search": "airplane wing window clouds",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Sunset_view_from_an_airplane_window_above_the_clouds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Sunset_view_from_an_airplane_window_above_the_clouds.jpg",
+      "title": "File:Sunset view from an airplane window above the clouds.jpg",
+      "author": "Salwa Farwaneh Dameh",
+      "license": "CC0"
     },
     "jeju": {
-      "search": "Seongsan Ilchulbong Jeju"
+      "search": "Seongsan Ilchulbong Jeju",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Seongsan%2C_Jeju_Island.jpg/1920px-Seongsan%2C_Jeju_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Seongsan,_Jeju_Island.jpg",
+      "title": "File:Seongsan, Jeju Island.jpg",
+      "author": "Bernard Gagnon",
+      "license": "CC0"
     },
     "coast": {
       "search": [
@@ -15,17 +25,32 @@
       ],
       "exclude": [
         "File:USCGC Midgett (WMSL 757) departs Jeju Island, South Korea (9827685).jpg"
-      ]
+      ],
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Gwakji_Beach_in_Jeju_Island%2C_2022.jpg/1920px-Gwakji_Beach_in_Jeju_Island%2C_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Gwakji_Beach_in_Jeju_Island,_2022.jpg",
+      "title": "File:Gwakji Beach in Jeju Island, 2022.jpg",
+      "author": "Jeong seolah",
+      "license": "CC0"
     },
     "luggage": {
-      "search": "suitcases luggage"
+      "search": "suitcases luggage",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Suitcase_with_luggage_labels_%28178491614%29.jpg/1920px-Suitcase_with_luggage_labels_%28178491614%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Suitcase_with_luggage_labels_(178491614).jpg",
+      "title": "File:Suitcase with luggage labels (178491614).jpg",
+      "author": "Bryan Ledgard",
+      "license": "CC BY 2.0"
     },
     "tangerine": {
       "search": [
         "Jeju tangerine",
         "Citrus unshiu fruit",
         "mandarin oranges tree"
-      ]
+      ],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Citrus_unshiu%2C_fruit_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Citrus_unshiu,_fruit_01.jpg",
+      "title": "File:Citrus unshiu, fruit 01.jpg",
+      "author": "ootahara genzo from Japan.",
+      "license": "CC BY 2.1 jp"
     }
   }
 }
