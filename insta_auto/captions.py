@@ -30,14 +30,14 @@ def build_ig_caption(c: dict, coupang: bool = False) -> str:
     """훅 / 요약 / (빈 줄) 👉저장·공유 / 해시태그 캡션. 정보 목록은 여러 줄을 허용한다."""
     hook = c["hook"].strip()
     summary = c["summary"].strip()
-    cta = c.get("cta", "👉 나중에 꺼내보게 저장하고, 필요한 친구에게 공유해 주세요").strip()
+    cta = c.get("cta", "👉 나중에 꺼내보게 저장해 주세요").strip()
     if not cta.startswith("👉"):
         cta = "👉 " + cta
     tags = " ".join(check_hashtags(c["hashtags"]))
     lines = [hook, summary, cta, tags]
     caption = "\n".join(lines[:2] + [""] + lines[2:])  # 규칙: 👉 줄 위에 한 줄 띄움
     if coupang:
-        caption += "\n\n" + C.COUPANG_DISCLOSURE + "\n🛒 제품 링크는 프로필 링크(인포크)에 모아뒀어요"
+        caption = C.COUPANG_DISCLOSURE.lstrip("*") + "\n" + caption
     if len(caption) > C.IG_CAPTION_MAX:
         raise RuleError(f"인스타 캡션은 {C.IG_CAPTION_MAX}자 이하 (현재 {len(caption)}자)")
     return caption
@@ -62,7 +62,7 @@ def build_threads_text(t: dict, coupang: bool = False) -> tuple[str, str | None]
     if t.get("text"):  # GPT가 쓴 스레드 본문을 그대로 쓰는 경우 (2026-12-05)
         text = t["text"].strip()
         if coupang and C.COUPANG_DISCLOSURE not in text:
-            text += "\n\n" + C.COUPANG_DISCLOSURE
+            text = C.COUPANG_DISCLOSURE + "\n" + text
         if threads_len(text) > C.THREADS_TEXT_MAX:
             raise RuleError(f"스레드 본문은 500자 이하 (현재 약 {threads_len(text)}자)")
         tags = re.findall(r"#([^\s#]+)", text) or [h.lstrip("#") for h in t.get("hashtags", [])]
@@ -80,7 +80,7 @@ def build_threads_text(t: dict, coupang: bool = False) -> tuple[str, str | None]
     tags = check_hashtags(t["hashtags"])
     lines += ["", " ".join(tags)]
     if coupang:
-        lines += ["", C.COUPANG_DISCLOSURE]
+        lines.insert(0, C.COUPANG_DISCLOSURE)
     text = "\n".join(lines)
     if threads_len(text) > C.THREADS_TEXT_MAX:
         raise RuleError(f"스레드 본문은 500자 이하 (현재 약 {threads_len(text)}자)")

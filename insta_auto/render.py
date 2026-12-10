@@ -1,4 +1,4 @@
-"""캐러셀(1080x1080 JPEG)과 릴스(1080x1920 MP4) 렌더링.
+"""캐러셀(1080x1350 JPEG)과 릴스(1080x1920 MP4) 렌더링.
 
 - 표지: 외부 도구로 만든 '파스텔 3D 클레이' 이미지를 넣으면 그 위에 한글 제목을 얹는다.
   이미지가 없으면 파스텔 그라데이션 배경으로 대신한다. (이미지 생성 자체는 이 코드 범위 밖)
@@ -183,9 +183,13 @@ def render_slide(slide: dict, post_dir: Path, idx: int) -> Image.Image:
 def render_carousel(post: dict, post_dir: Path, out_dir: Path) -> list[Path]:
     paths = []
     for i, s in enumerate(post["slides"], 1):
-        if s["type"] != "cover" and not s.get("credit"):
+        if s.get("type") != "cover" and not s.get("credit"):
             raise ValueError(f"{i}번 슬라이드에 출처(credit)가 없습니다. 규칙상 표지 이후 슬라이드는 출처 표기 필수.")
-        img = render_slide(s, post_dir, i)
+        if "editorial" in post:
+            from .studio import card
+            img = card(post, post_dir, i)
+        else:
+            img = render_slide(s, post_dir, i)
         assert img.size == C.CAROUSEL_SIZE
         paths.append(save_clean_jpeg(img, out_dir / f"slide_{i:02d}.jpg"))
     return paths

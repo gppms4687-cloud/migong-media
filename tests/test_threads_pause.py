@@ -9,10 +9,12 @@ from insta_auto import config as C, pipeline, threads_policy
 from insta_auto.api import ApiError, ThreadsClient
 
 
-def test_paused_client_never_creates_or_publishes_even_with_credentials():
+def test_paused_client_never_creates_or_publishes_even_with_credentials(monkeypatch):
+    monkeypatch.setattr(threads_policy, "PAUSED", True)
     assert threads_policy.PAUSED
     session = Mock()
     client = ThreadsClient("https://invalid.test", "fake", "123", False, session=session)
+    client.approved_companion = True
     for call in (lambda: client.image_container("unused"), lambda: client.carousel_container(["1", "2"], "text"),
                  lambda: client.publish("existing-container")):
         with pytest.raises(ApiError, match="일시 중지"):

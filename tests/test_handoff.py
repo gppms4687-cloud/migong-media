@@ -92,7 +92,7 @@ def test_staged_bytes_are_immutable(bundle):
 
 def test_scheduled_early_or_expired_request_cannot_publish(bundle, monkeypatch):
     src, root, now, req = bundle
-    req.update(mode="scheduled", slot="2026-12-07 13:30")
+    req.update(mode="scheduled", slot="2026-12-07 13:00")
     H.dump(src / H.REQUEST, req)
     H.stage(src, root, now)
     dest = root / "content" / ("gpt-" + src.name)
@@ -246,3 +246,14 @@ def test_explicit_reel_recovery_only(bundle, monkeypatch, scenario):
     assert pipeline._state()[folder.name]["ig_carousel"] == "111"
     ig.image_container.assert_not_called()
     ig.carousel_container.assert_not_called()
+
+
+def test_new_bundle_requires_review_and_motion(bundle):
+    src,root,now,q=bundle
+    now=now.replace(day=12)
+    q["approved_at"]=now.isoformat()
+    H.dump(src/H.REQUEST,q)
+    with pytest.raises(ValueError,match="v3 review"):
+        H.stage(src,root,now)
+    with pytest.raises(ValueError,match="4:5"):
+        H.editorial.audit(src)

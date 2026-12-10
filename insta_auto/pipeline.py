@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image
 
 from . import config as C
-from . import threads_policy
+from . import editorial, threads_policy
 from .api import ApiError, InstagramClient, ThreadsClient
 from .captions import build_ig_caption, build_threads_text, check_alt
 from .hosting import MediaHost
@@ -47,18 +47,24 @@ def build(post_dir: Path) -> Path:
     out = post_dir / "out"
     clean = out / "clean_src"
     # 1) 원본 사진의 EXIF/XMP/ICC/GPS 제거본을 만들어 그것만 사용
-    for s in post["slides"]:
+    for index, s in enumerate(post["slides"],1):
         if s.get("image"):
             src = post_dir / s["image"]
-            dst = clean / (Path(s["image"]).stem + ".jpg")
+            dst = clean / f"source_{index:02}.jpg"
             strip_image(src, dst)
             s["image"] = str(dst.relative_to(post_dir))
+    if post.get("slot","") >= "2026-12-11" and "editorial" not in post:
+        raise ValueError("신규 제작은 editorial 검수표 필요")
     # 2) 캐러셀
     slides = render_carousel(post, post_dir, out)
     # 3) 릴스 (같은 주제, 번호 자막)
     reel_cfg = post.get("reel", {})
     if reel_cfg.get("enabled", True):
-        render_reel(slides, reel_subtitles(post), out / "reel.mp4", reel_cfg.get("seconds_per_slide", 3.0))
+        if "editorial" in post:
+            from .studio import reel
+            reel(post, post_dir, out / "reel.mp4")
+        else:
+            render_reel(slides, reel_subtitles(post), out / "reel.mp4", reel_cfg.get("seconds_per_slide", 3.0))
     # 3-1) 스토리 9:16 (선택)
     if post.get("story", {}).get("enabled"):
         render_story(slides[0], out / "story.jpg", post["story"].get("text"))
@@ -69,7 +75,17 @@ def build(post_dir: Path) -> Path:
         thumbs = [render_inpock_thumb(post_dir / it["image"], out / f"inpock_{i + 1}.jpg")
                   for i, it in enumerate(items) if it.get("image")]
         write_inpock_sheet(post, out, thumbs)
-    (out / "caption.txt").write_text(build_ig_caption(post["caption"], coupang), encoding="utf-8")
+    cap = dict(post["caption"])
+    if post.get("ai_generated"):
+        cap["hook"] = "AI 가상인물 포함 게시물\n" + cap["hook"]
+    if "editorial" in post:
+        plan = post["editorial"]
+        from .studio import inventory_sheet
+        inventory_sheet(plan, post_dir, out)
+        if any(x.get("featured") and x["kind"] == "naver" for x in plan.get("inventory", [])):
+            cap["hook"] = editorial.NAVER + "\n" + cap["hook"]
+        (out/"editorial.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out / "caption.txt").write_text(build_ig_caption(cap, coupang), encoding="utf-8")
     if threads_policy.enabled(post):
         text, topic = build_threads_text(post["threads"], coupang)
         (out / "threads.txt").write_text(text + f"\n\n[topic_tag: {topic}]", encoding="utf-8")
@@ -134,6 +150,18 @@ def check(post_dir: Path) -> list[str]:
     if cp.get("enabled"):
         for it in cp.get("items") or [{"link": cp.get("partners_link")}]:
             problems += check_coupang(it.get("link"))
+    if not post.get("handoff") and ("editorial" in post or post["slot"] >= "2026-12-11"):
+        try:
+            editorial.need(len(slides) == len(alts) == 5 and len({s["heading"].strip() for s in post["slides"]}) == 5,
+                           "서로 다른 카드 5장 필요")
+            cfg = post.get("reel", {})
+            editorial.need(cfg.get("enabled",True) and not cfg.get("share_to_feed") and
+                           cfg.get("as","reels") == "reels" and post.get("feed_format","carousel") == "carousel", "게시 형식")
+            editorial.review(post["editorial"], (out/"caption.txt").read_text(encoding="utf-8"),
+                             [x["link"] for x in cp.get("items", [])] if cp.get("enabled") else [], slot_time(post).date())
+            editorial.audit(out, post["editorial"].get("long_form",False))
+        except Exception as exc:
+            problems.append("v3 검수 " + str(exc))
     if post.get("location"):
         problems.append("규칙상 위치태그는 넣지 않습니다 (location 필드 제거)")
     return problems

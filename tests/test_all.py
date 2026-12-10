@@ -21,7 +21,11 @@ EXAMPLE = C.ROOT / "content" / "2026-12-03_0730_example"
 @pytest.fixture
 def post_dir(tmp_path, monkeypatch):
     d = tmp_path / "content" / "2026-12-03_0730_t"
-    shutil.copytree(EXAMPLE, d, ignore=shutil.ignore_patterns("out"))
+    d.mkdir(parents=True)
+    data = dict(slot="2026-12-03 07:30",approved=False,reel={"seconds_per_slide":0.5},
+        caption=dict(hook="테스트",summary="요약",hashtags=["가족","육아","외출"]),
+        slides=[dict(type="card",heading=f"제목 {i}",bullets=["정보"],credit="테스트",alt=f"카드 {i}") for i in range(3)])
+    (d/"post.json").write_text(json.dumps(data))
     monkeypatch.setattr(pipeline, "STATE", tmp_path / "state.json")
     return d
 
@@ -69,7 +73,7 @@ def test_build_check_and_dry_run_publish(post_dir):
     out = pipeline.build(post_dir)
     slides = sorted(out.glob("slide_*.jpg"))
     assert len(slides) == 3
-    assert all(Image.open(p).size == (1080, 1080) for p in slides)
+    assert all(Image.open(p).size == (1080, 1350) for p in slides)
     assert (out / "reel.mp4").exists()
     assert [p for p in pipeline.check(post_dir) if "캐러셀 장수" not in p] == []  # 예시는 3장
     res = pipeline.publish_post(post_dir, C.Settings(), dry_run=True)
@@ -128,6 +132,7 @@ def test_live_client_sends_expected_requests(monkeypatch):
 
     th = ThreadsClient("https://graph.threads.net/v1.0", "TOKEN", "9", dry_run=False, session=FakeSession())
     sent.clear()
+    th.approved_companion = True
     th.publish("c1")
     assert sent[0][1] == "https://graph.threads.net/v1.0/9/threads_publish"
 

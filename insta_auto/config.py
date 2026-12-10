@@ -28,9 +28,9 @@ REEL_SIZE = (1080, 1920)  # 9:16
 MIN_MARGIN_PX = 5  # 규칙상 최소 여백 (2026-12-04 변경: 20→5). 실제 렌더링은 SAFE_MARGIN_PX 사용
 SAFE_MARGIN_PX = 64
 HASHTAG_MIN, HASHTAG_MAX = 3, 5
-CAROUSEL_ITEMS_MIN, CAROUSEL_ITEMS_MAX = 5, 6  # 규칙: 한 캐러셀에 5~6장
+CAROUSEL_ITEMS_MIN, CAROUSEL_ITEMS_MAX = 5, 5  # 정규 캐러셀 5장
 
-COUPANG_DISCLOSURE = "*이 게시물은 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다."  # 사용자 지정 문구
+COUPANG_DISCLOSURE = "이 게시물은 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다."  # 사용자 지정 문구
 
 # ── 공식 API 제약 (README의 출처 참고) ─────────────────────────
 IG_CAPTION_MAX = 2200

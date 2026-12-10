@@ -19,7 +19,7 @@ from pathlib import Path
 from PIL import Image
 from . import config as C, pipeline
 from .api import InstagramClient, ThreadsClient
-from . import threads_policy
+from . import threads_policy, editorial
 from .hosting import MediaHost
 
 CARDS = [f"slide_{i:02d}.jpg" for i in range(1, 6)]
@@ -132,6 +132,10 @@ def validate_source(src, now):
     datetime.strptime(cid[:10], "%Y-%m-%d")
     require(all(q.get(flag) is True for flag in FLAGS), "Explicit owner approval and review flags required")
     expected = set(PUBLIC + PRIVATE)
+    v3 = q.get("editorial_version") == 3
+    require(v3 or parse_time(q["approved_at"]).date().isoformat() < "2026-12-11", "v3 review required")
+    if v3:
+        expected.add("editorial.json")
     companion = q.get("threads_companion")
     if companion is not None:
         require(q.get("mode") == "scheduled" and isinstance(companion, dict)
@@ -171,6 +175,17 @@ def validate_source(src, now):
     require(isinstance(ai, bool) and (not ai or q.get("ai_character_only") is True),
             "Only the disclosed existing AI avatar is allowed")
     raw = (src / "caption.txt").read_text(encoding="utf-8").strip()
+    if v3:
+        plan = read_json(src / "editorial.json")
+        naver = editorial.review(plan, raw, links, slot.date())
+        if companion and companion["product_verified"]:
+            require(any(x.get("featured") and x["kind"] != "free" for x in plan.get("inventory", [])), "Verify product")
+        if naver:
+            raw = raw.replace(editorial.NAVER + "\n", "", 1)
+            if companion:
+                prefix = (DISCLOSURE + "\n" if links else "") + editorial.NAVER
+                require(companion["product_verified"] and all((src / f).read_text(encoding="utf-8").startswith(prefix)
+                        for f in ("threads.txt", "threads-reply.txt")), "Naver disclosure required")
     cap = caption_fields(raw, bool(links), ai)
     p = {
         "slot": slot_text, "approved": True, "ai_generated": ai, "feed_format": "carousel",
@@ -180,6 +195,9 @@ def validate_source(src, now):
         "coupang": {"enabled": bool(links), "items": [{"link": x} for x in links]},
         "handoff": {"schema": 1, "content_id": cid, "mode": mode}
     }
+    if v3:
+        p["editorial_category"] = plan["category"]
+        p["long_form"] = bool(plan.get("long_form"))
     if companion is not None:
         data = dict(companion, body=(src / "threads.txt").read_text(encoding="utf-8").strip(),
                     reply=(src / "threads-reply.txt").read_text(encoding="utf-8").strip()
@@ -205,6 +223,9 @@ def check_media(folder):
     streams = json.loads(probe.stdout).get("streams", [])
     require(len(streams) == 1 and streams[0].get("codec_name") == "h264" and
             (streams[0].get("width"), streams[0].get("height")) == (1080, 1920), "Reel must be H.264, 1080x1920")
+    post = pipeline.load_post(folder)
+    if "editorial_category" in post:
+        editorial.audit(out, post["long_form"])
     problems = pipeline.check(folder)
     require(not problems, "Package check failed: " + "; ".join(problems))
 
