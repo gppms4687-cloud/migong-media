@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-10-hangang-winter-five",
+  "mode": "scheduled",
+  "approved_at": "2026-12-10T12:06:03.577434+09:00",
+  "slot": "2026-12-10 13:00",
+  "source_request_sha256": "4fc9123ee37917ed0424ac6ee6e7aa32d4e66e1495ebfc7e7d09ecbd332cc058",
+  "topics": [
+    "한강바람축제 소망 연 만들기 예약 기간과 현장 잔여분",
+    "뚝섬 한강플플 무드등과 펠트 트리 만들기 날짜별 현장 접수",
+    "봄ON한강 포토돔과 휴식돔의 간식 허용 범위",
+    "여의도 봄ON한강 과일 찹쌀떡 만들기 참여 조건과 하루 정원",
+    "망원 서울함공원 소원 트리 체험과 겨울 전시 입장 마감"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "860e784800a9fee7c69ff39eaa66fbaf923f0b38e63003dcf7a582ca352230c7",
+    "out/slide_02.jpg": "0023fb78c99c1edd4383822bd6e665c8a0f1c849df8fb6bd7ce73c313bf74afa",
+    "out/slide_03.jpg": "6acc28fb55787b58c51f5db3c59d28736d85fcac0b0fc7865097c728cd046f5d",
+    "out/slide_04.jpg": "96be01dc21ea10f758993197c34d7d8dc86f58079e57f2043ba5dc4b1d4be92f",
+    "out/slide_05.jpg": "b218b5c6d0b1619c42a74f994903cc2fdfd173a0333a153d8b107b0c4e728133",
+    "out/caption.txt": "1ecab46ea1b1e86f828a206665bdab2efcb0aab4be0d6a3e7b5913ce34f6e0b5",
+    "out/reel.mp4": "4b3e3dfdfac37a19f72dafb6dfd4c4ac51117cafb3a30166ed0046e6acb9de88",
+    "post.json": "5c49e2258c97778ade57ca81a12aab4e0cccd161cfebd477d2d9e98b154a3620"
+  }
+}
