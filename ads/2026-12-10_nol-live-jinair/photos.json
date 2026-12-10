@@ -34,18 +34,15 @@
     },
     "luggage": {
       "search": [
-        "rolling suitcase",
-        "modern suitcase",
-        "travel suitcase"
+        "packed suitcase",
+        "open suitcase",
+        "suitcase packing clothes",
+        "suitcase"
       ],
       "exclude": [
-        "File:Suitcase with luggage labels (178491614).jpg"
-      ],
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Saks_Fifth_Avenue_Brickell_City_Centre_rolling_suitcases_August_2023.jpg/1920px-Saks_Fifth_Avenue_Brickell_City_Centre_rolling_suitcases_August_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "page": "https://commons.wikimedia.org/wiki/File:Saks_Fifth_Avenue_Brickell_City_Centre_rolling_suitcases_August_2023.jpg",
-      "title": "File:Saks Fifth Avenue Brickell City Centre rolling suitcases August 2023.jpg",
-      "author": "Phillip Pessar",
-      "license": "CC BY 2.0"
+        "File:Suitcase with luggage labels (178491614).jpg",
+        "File:Saks Fifth Avenue Brickell City Centre rolling suitcases August 2023.jpg"
+      ]
     },
     "tangerine": {
       "search": [
