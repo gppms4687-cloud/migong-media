@@ -99,6 +99,13 @@ def reel(post, folder, target):
                 "-crf","21","-map_metadata","-1",str(root/f"{n}.mp4")],check=True)
         (root/"list").write_text("".join(f"file '{n}.mp4'\n" for n in range(len(scenes))))
         cmd = base+["-f","concat","-safe","1","-i",str(root/"list")]
+        if not cfg.get("narration") and cfg.get("auto_voice", True):
+            from .voice import synthesize
+            lines=cfg.get("voice_lines",[scene[1] for scene in scenes])
+            need(isinstance(lines,list) and len(lines)==len(scenes),"장면별 대본 수 확인")
+            voice_path=root/"ko-f3.wav"
+            synthesize(lines,seconds,voice_path)
+            cmd += ["-i",str(voice_path),"-map","0:v","-map","1:a:0","-c:a","aac","-ar","48000","-b:a","128k"]
         if cfg.get("narration"):
             voice = str(folder/cfg["narration"])
             duration = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration",

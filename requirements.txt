@@ -3,3 +3,4 @@ requests>=2.31
 python-dotenv>=1.0
 # MEDIA_HOST=s3 를 쓸 때만 필요
 # boto3>=1.34
+espeakng-loader==0.2.4

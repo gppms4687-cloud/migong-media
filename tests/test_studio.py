@@ -59,3 +59,14 @@ def test_inventory_and_disclosures():
     items[0]["checked"]="2026-12-01"
     with pytest.raises(ValueError,match="재확인"):
         E.review(p,raw,[items[0]["url"]],day)
+
+
+def test_offline_korean_voice(tmp_path):
+    from insta_auto.voice import synthesize
+    import wave
+    path=tmp_path/"voice.wav"
+    synthesize(["아이랑 가 볼까요?", "저장해 두세요."],3,path)
+    with wave.open(str(path)) as w:
+        assert w.getnframes()==w.getframerate()*6
+        for _ in range(2):
+            assert any(w.readframes(3*w.getframerate()))
