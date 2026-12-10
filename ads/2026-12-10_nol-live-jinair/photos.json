@@ -1,10 +1,31 @@
 {
   "_설명": "실제 사진. fetch_photos.py 가 search 로 위키미디어 공용에서 CC0·PD·CC BY(SA·NC·ND 제외)를 골라 url·작가·라이선스를 채운다. 사람 얼굴·항공사 로고·간판·등록번호가 보이면 exclude 에 제목을 넣고 다시 고른다.",
   "photos": {
-    "wing": {"search": "airplane wing window clouds"},
-    "jeju": {"search": "Seongsan Ilchulbong Jeju"},
-    "coast": {"search": "Jeju island coast sea"},
-    "luggage": {"search": "suitcases luggage"},
-    "tangerine": {"search": "Jeju tangerine mandarin"}
+    "wing": {
+      "search": "airplane wing window clouds"
+    },
+    "jeju": {
+      "search": "Seongsan Ilchulbong Jeju"
+    },
+    "coast": {
+      "search": [
+        "Hyeopjae beach Jeju",
+        "Jeju island beach",
+        "Jeju coast"
+      ],
+      "exclude": [
+        "File:USCGC Midgett (WMSL 757) departs Jeju Island, South Korea (9827685).jpg"
+      ]
+    },
+    "luggage": {
+      "search": "suitcases luggage"
+    },
+    "tangerine": {
+      "search": [
+        "Jeju tangerine",
+        "Citrus unshiu fruit",
+        "mandarin oranges tree"
+      ]
+    }
   }
 }

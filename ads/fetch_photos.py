@@ -30,6 +30,15 @@ def plain(html: str) -> str:
 
 
 def search(p: dict) -> dict:
+    qs = p["search"] if isinstance(p["search"], list) else [p["search"]]
+    for one in qs:
+        r = search_one({**p, "search": one})
+        if r:
+            return r
+    raise SystemExit(f"조건 맞는 사진 없음: {qs}")
+
+
+def search_one(p: dict):
     """photos.json 항목에 url 대신 search 가 있으면 위키미디어 공용에서 찾아
     CC0·퍼블릭 도메인·CC BY(SA·NC·ND 제외), 가로 1000px 이상 첫 결과를 고른다. exclude 제목은 건너뜀."""
     import urllib.parse
@@ -38,7 +47,7 @@ def search(p: dict) -> dict:
         "gsrsearch": p["search"] + " filetype:bitmap", "gsrlimit": 30,
         "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1600})
     req = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": UA})
-    pages = json.loads(urllib.request.urlopen(req, timeout=60).read())["query"]["pages"].values()
+    pages = json.loads(urllib.request.urlopen(req, timeout=60).read()).get("query", {}).get("pages", {}).values()
     skip = set(p.get("exclude", []))
     for pg in sorted(pages, key=lambda x: x.get("index", 99)):
         if pg["title"] in skip:
@@ -51,7 +60,7 @@ def search(p: dict) -> dict:
         author = plain(md.get("Artist", {}).get("value", "")) or "작가 미상"
         return {"url": ii.get("thumburl") or ii["url"], "page": ii["descriptionurl"], "title": pg["title"],
                 "author": author, "license": "퍼블릭 도메인" if lic.lower().startswith(("pd", "public")) else lic}
-    raise SystemExit(f"조건 맞는 사진 없음: {p['search']}")
+    return None
 
 
 def main(ep: Path):
@@ -63,7 +72,7 @@ def main(ep: Path):
         if not p.get("url") and p.get("search"):
             p.update(search(p))
             changed = True
-            print(f"검색 '{p['search']}' → {p['title']} ({p['license']})")
+            print(f"검색 {p['search']} → {p['title']} ({p['license']})")
     if changed:
         pj.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     out = ep / "photos"
