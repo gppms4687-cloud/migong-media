@@ -1,0 +1,45 @@
+# 광고형 릴스 미리보기: ads/ 아래 편(ad.json·photos.json)이 바뀌면 실제 사진을 내려받아
+# 릴스·피드·검수 프레임을 다시 만들고 같은 브랜치에 커밋한다. 게시는 하지 않는다.
+name: ad-preview
+
+on:
+  push:
+    paths:
+      - "ads/**/ad.json"
+      - "ads/**/photos.json"
+      - "ads/make_ad.py"
+      - "ads/fetch_photos.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ad-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    if: "!contains(github.event.head_commit.message, '[ad-preview]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install pillow
+      - name: 실제 사진 받기 + 렌더
+        run: |
+          for ep in ads/*/; do
+            [ -f "$ep/ad.json" ] || continue
+            [ -f "$ep/photos.json" ] && python ads/fetch_photos.py "$ep"
+            python ads/make_ad.py "$ep"
+          done
+      - name: 결과 커밋
+        run: |
+          git config user.name "ad-preview-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add ads
+          git diff --cached --quiet && exit 0
+          git commit -m "광고형 미리보기 다시 렌더 [ad-preview]"
+          git push
