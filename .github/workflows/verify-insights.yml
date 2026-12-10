@@ -1,0 +1,56 @@
+name: Verify Instagram insight access
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-insights.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Read recent owned media insights without logging private values
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+          LOGIN: ${{ vars.IG_LOGIN_TYPE || 'instagram' }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, urllib.error
+          token=os.getenv("TOKEN","").strip()
+          if not token:
+              raise SystemExit("NO_REPOSITORY_TOKEN")
+          host="facebook" if token.startswith("EAA") or os.getenv("LOGIN")=="facebook" else "instagram"
+          def read(path):
+              req=urllib.request.Request("https://graph."+host+".com/v26.0/"+path,
+                  headers={"Authorization":"Bearer "+token})
+              try:
+                  with urllib.request.urlopen(req,timeout=15) as res:
+                      return json.load(res)
+              except urllib.error.HTTPError as exc:
+                  e=json.loads(exc.read()).get("error",{})
+                  print("HTTP",exc.code,"Meta",e.get("code"),"subcode",e.get("error_subcode"))
+                  return {}
+          uid=os.getenv("ACCOUNT","").strip()
+          user=read((uid if uid.isdigit() else "me")+"?fields=id,username")
+          if user.get("username")!="migongmom_on_the_road":
+              raise SystemExit("ACCOUNT_UNCONFIRMED")
+          print("ACCOUNT_CONFIRMED")
+          media=read(str(user["id"])+"/media?fields=id,media_type,media_product_type&limit=12")
+          found=set()
+          for item in media.get("data",[]):
+              kind="reel" if item.get("media_product_type")=="REELS" else "feed"
+              if kind in found: continue
+              if not str(item["id"]).isdigit(): continue
+              data=read(str(item["id"])+"/insights?metric=reach,views,saved,shares")
+              names={v["name"] for v in data.get("data",[]) if v.get("values") and isinstance(v["values"][0].get("value"),(int,float))}
+              if names:
+                  print("READ_OK",kind,sorted(names))
+                  found.add(kind)
+              else:
+                  break
+              if len(found)==2: break
+          if not found: raise SystemExit("NO_VERIFIED_INSIGHTS")
+          PY
