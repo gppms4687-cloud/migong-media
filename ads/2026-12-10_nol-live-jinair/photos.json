@@ -40,7 +40,12 @@
       ],
       "exclude": [
         "File:Suitcase with luggage labels (178491614).jpg"
-      ]
+      ],
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Saks_Fifth_Avenue_Brickell_City_Centre_rolling_suitcases_August_2023.jpg/1920px-Saks_Fifth_Avenue_Brickell_City_Centre_rolling_suitcases_August_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Saks_Fifth_Avenue_Brickell_City_Centre_rolling_suitcases_August_2023.jpg",
+      "title": "File:Saks Fifth Avenue Brickell City Centre rolling suitcases August 2023.jpg",
+      "author": "Phillip Pessar",
+      "license": "CC BY 2.0"
     },
     "tangerine": {
       "search": [
@@ -50,7 +55,12 @@
       ],
       "exclude": [
         "File:Citrus unshiu, fruit 01.jpg"
-      ]
+      ],
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Harvest_Kinnow.jpg/1920px-Harvest_Kinnow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Harvest_Kinnow.jpg",
+      "title": "File:Harvest Kinnow.jpg",
+      "author": "SirSadiq at en.wikipedia",
+      "license": "CC BY 3.0"
     }
   }
 }
