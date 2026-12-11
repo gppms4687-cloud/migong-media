@@ -138,9 +138,9 @@ def validate_source(src, now):
         expected.add("editorial.json")
     companion = q.get("threads_companion")
     if companion is not None:
-        require(q.get("mode") == "scheduled" and isinstance(companion, dict)
+        require(q.get("mode") in {"scheduled", "immediate"} and isinstance(companion, dict)
                 and set(companion) == {"alt", "product_verified"} and type(companion["product_verified"]) is bool,
-                "Only explicitly approved scheduled companions are supported")
+                "Invalid approved Threads companion")
         expected.add(THREAD_IMAGE)
         if companion["product_verified"]:
             expected.add("threads-reply.txt")
@@ -302,7 +302,8 @@ def verify(folder, now, check_expiry=True):
             and not p.get("story", {}).get("enabled") and p["slot"] == m["slot"], "Unsafe or inconsistent publication settings")
     require(("threads_companion" in p) == (THREAD_IMAGE in assets), "Threads manifest mismatch")
     if "threads_companion" in p:
-        require(m["mode"] == "scheduled" and m["slot"][11:] in C.UPLOAD_SLOTS_KST, "Invalid companion slot")
+        require(m["mode"] in {"scheduled", "immediate"} and m["slot"][11:] in C.UPLOAD_SLOTS_KST,
+                "Invalid companion mode or slot")
         check_companion(p["threads_companion"], folder / "out" / THREAD_IMAGE,
                         {m["sha256"]["out/" + x] for x in CARDS}, p["coupang"]["enabled"])
     require(set(x.name for x in (folder / "out").iterdir()) == set(assets), "Unexpected public media")
@@ -462,6 +463,7 @@ def publish(folder, live, now, allow_scheduled=False, *, allow_reel_recovery=Fal
     ig = InstagramClient(s.ig_base, s.ig_token, s.ig_user_id, dry_run=False)
     if recover:
         recover_reel(folder, marker, post, state, ig, s)
+        publish_companion(folder, post, s)
         return
     require(not (C.ROOT / "state" / "handoff_attempts" / f"{folder.name}.json").exists(),
             "Previous attempt requires reconciliation")
