@@ -1,0 +1,67 @@
+name: One authorized Threads test post
+on:
+  push:
+    branches: ['manual/threads-single-post-20261211']
+    paths: ['.github/workflows/one-threads-test-20261211.yml']
+permissions: {}
+concurrency: one-threads-test-20261211
+jobs:
+  publish:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Publish one authorized Migongmom Threads test on December 11'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify account, publish one text, and read its permalink
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_ID: ${{ secrets.THREADS_USER_ID }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.parse
+          import urllib.request
+          from urllib.error import HTTPError
+
+          def request(path, **fields):
+              data = urllib.parse.urlencode(fields).encode() if fields else None
+              req = urllib.request.Request("https://graph.threads.net/v1.0/" + path, data=data,
+                                           headers={"Authorization": "Bearer " + os.environ["THREADS_TOKEN"]})
+              try:
+                  with urllib.request.urlopen(req, timeout=22) as response:
+                      return json.load(response)
+              except HTTPError as error:
+                  detail = json.load(error).get("error", {})
+                  raise SystemExit(f"Meta HTTP {error.code}, code {detail.get('code')}, subcode {detail.get('error_subcode')}")
+
+          username = "migongmom_on_the_road"
+          text = "미공맘 온더로드입니다. Threads 게시 연결을 확인하는 테스트 글입니다."
+          account = request("me?fields=id,username")
+          assert account.get("username") == username and account.get("id") == os.environ["THREADS_ID"]
+          posts = request("me/threads?fields=id,username,text,permalink&limit=50")["data"]
+          for post in posts:
+              if post.get("text") == text and post.get("username") == username:
+                  print("Existing matching post:", post["permalink"])
+                  raise SystemExit(0)
+          container = request("me/threads", media_type="TEXT", text=text)["id"]
+          for attempt in range(15):
+              status = request(container + "?fields=status")["status"]
+              if status == "FINISHED":
+                  break
+              if status != "IN_PROGRESS":
+                  raise SystemExit(f"Container status: {status}")
+              time.sleep(4)
+          else:
+              raise SystemExit("Container was not ready.")
+          post_id = request("me/threads_publish", creation_id=container)["id"]
+          print("Published Threads ID:", post_id, flush=True)
+          for attempt in range(6):
+              post = request(post_id + "?fields=id,username,text,permalink")
+              if post.get("username") == username and post.get("text") == text and post.get("permalink"):
+                  print("Verified Threads permalink:", post["permalink"])
+                  break
+              time.sleep(3)
+          else:
+              raise SystemExit("Published ID received. Permalink not yet verified.")
+          PY
