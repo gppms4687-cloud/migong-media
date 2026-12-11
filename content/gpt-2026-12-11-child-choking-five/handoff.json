@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-11-child-choking-five",
+  "mode": "scheduled",
+  "approved_at": "2026-12-11T12:11:50.480849+09:00",
+  "slot": "2026-12-11 13:00",
+  "source_request_sha256": "af0300b00128a851106bddc030f2e00e2c3cbf559d9ff2acf30b0ee62f1804c8",
+  "topics": [
+    "큰 기침이 나오면 지켜봐요",
+    "말·기침·호흡이 안 되면 119",
+    "1세 이상 · 등 5회 먼저",
+    "1세 미만 · 등 5 + 가슴 5",
+    "반응 잃으면 CPR로 전환"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "2b00cea7fd74bb58029010612a883f57919046c9ca380e10a18e98bdf79f688c",
+    "out/slide_02.jpg": "4c6754e55107a1786a6d75b5e4ef499c5f04c2befbf346568027a5d6c41824c6",
+    "out/slide_03.jpg": "2c4c8c760d2d6038eb1fb4129333551a30a12966ff5fd984ddce83d492cbf219",
+    "out/slide_04.jpg": "ba760e2cdce54813f3ecbd70b0fd9d33c206e7a28632793e5e74144e15afe000",
+    "out/slide_05.jpg": "fc25df6ab153e38ae47c027023738546b9a3b1996de209412b7d26c37cb6bb33",
+    "out/caption.txt": "ccb40970ead97c0fcd41914e8dd7972f25c0436379edd4658275ecae62ed6b43",
+    "out/reel.mp4": "96a49151c76d1c1641389117af215df20c2a6560f80fe38702bbf70547e50e23",
+    "post.json": "75a7a89f4b4704206e18ad8db687e069a110dbe27044cc3a62d6d83c2cb8f931"
+  }
+}

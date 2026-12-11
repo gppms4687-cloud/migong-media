@@ -1,0 +1,65 @@
+{
+  "slot": "2026-12-11 13:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "아이 자료사진 위에 말하고 숨 쉬며 큰 기침을 할 수 있으면 자발적인 기침을 방해하지 말고 관찰하라는 정보를 담은 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "아이 자료사진과 함께 기침 소리가 나지 않고 말하거나 숨 쉬지 못하거나 청색증이 보이면 즉시 119에 신고하라는 정보를 담은 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "아이 자료사진 위에 1세 이상 소아의 심한 기도폐쇄에는 등 두드리기 5회를 먼저 하고 효과가 없으면 복부 밀어내기 5회를 시행하라는 정보를 담은 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "아이 자료사진과 함께 1세 미만 영아는 얼굴을 가슴보다 낮게 받치고 등 두드리기 5회와 가슴 밀어내기 5회를 반복하며 복부 밀어내기는 하지 말라는 정보를 담은 카드."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "아이 자료사진 위에 기도폐쇄 중 반응을 잃으면 단단한 바닥에 눕혀 가슴압박부터 심폐소생술을 시작하고 입안에 보이는 이물만 제거하라는 정보를 담은 카드."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "아이 목에 음식이 걸렸을 때, 연령별 순서 기억나세요?",
+    "summary": "큰 기침은 지켜보고, 심한 기도폐쇄면 119 신고 후 1세 이상은 등 5회·복부 5회, 1세 미만은 등 5회·가슴 5회로 대응해요.",
+    "cta": "👉 당황하지 않게 가족에게 공유해 두세요",
+    "hashtags": [
+      "#영유아안전",
+      "#기도폐쇄",
+      "#응급처치",
+      "#육아정보",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-11-child-choking-five",
+    "mode": "scheduled"
+  },
+  "editorial_category": "안전건강",
+  "long_form": false
+}
