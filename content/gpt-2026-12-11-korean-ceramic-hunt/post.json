@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-11 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "옅은 비취색 병의 전체 모습과 세로로 오목하게 파인 몸통을 나란히 보여 주는 사진."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "분청사기 병 전체와 옆쪽에서 찍은 물고기 얼굴 확대 사진. 둥근 눈, 휘어진 입, 가는 선으로 그은 지느러미가 보인다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "꽃잎 모양 잔과 넓은 받침 옆에 잔에 새겨 넣은 줄기와 국화무늬가 크게 보이는 사진."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "둥근 흰 항아리 전체와 갈색 붓선으로 그린 용의 둥근 눈과 겹친 비늘을 확대한 사진."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "입이 작고 어깨가 둥근 매병을 옆에서 본 사진과 위에서 본 사진. 입구 둘레에 꽃잎처럼 생긴 무늬가 보인다."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "도자기에서 웃는 물고기를 찾을 수 있을까요?",
+    "summary": "클리블랜드 미술관 무료 온라인 소장품을 열고, 참외 모양 병부터 위에서 본 매병의 작은 입구까지 한국 도자기 다섯 점을 아이와 들여다봐요.",
+    "cta": "👉 다음 미술 놀이에 저장해요",
+    "hashtags": [
+      "#집콕미술",
+      "#아이와미술관",
+      "#한국도자기",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-11-korean-ceramic-hunt",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "분청사기 물고기무늬 병의 전체 모습 옆에 물고기 얼굴을 다른 각도에서 찍은 상세 사진이 있다. 눈과 입, 가느다란 지느러미 선이 보인다.",
+    "product_verified": false,
+    "body": "도자기에서 물고기랑 눈 마주쳐 본 적 있어요? 🐟\n동그란 눈 옆에 입이 씩 올라가 있어요. 하얀 흙물을 입힌 병에 선을 새겨 그린 물고기래요.\n아이랑 누가 먼저 웃는 입을 찾나, 한 번 해볼까요?",
+    "reply": ""
+  }
+}

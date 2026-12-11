@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-11-korean-ceramic-hunt",
+  "mode": "scheduled",
+  "approved_at": "2026-12-11T20:16:50.827898+09:00",
+  "slot": "2026-12-11 21:00",
+  "source_request_sha256": "21fac7c708b53980cf4058c3d2a87171fec350a7eb6703ab983b84f9f53b19b0",
+  "topics": [
+    "참외가 병이 됐어요",
+    "물고기가 씩 웃어요",
+    "꽃잎 같은 잔에 국화가",
+    "항아리에서 용이 빼꼼",
+    "위에서 본 병의 입구"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "fea4cb7eace7b6792950aea48ff6507d15d6161dff9f030fdf02d95e6ec428bb",
+    "out/slide_02.jpg": "040846e262032b735979c4324d3c844adde5e905e29383ef440dc32df4540cf5",
+    "out/slide_03.jpg": "8d697d5c8f895f094f48d55145551c73c0542c07bc10264ac6e9315be0fd2252",
+    "out/slide_04.jpg": "816e369848760bdba51c5f420c87ad8d1b4bbf53c55bc10bc2a0964a41882f52",
+    "out/slide_05.jpg": "68951bf531d25d17139131eb63954a426c460d56e4be11bb874a437559f00bd2",
+    "out/caption.txt": "c4eba08d2d112d4941c09297b88108fb17f313bdfb8dbb379d6cf575d6b339c4",
+    "out/reel.mp4": "42f24a40f19046bebbea8f7be616a78daffdc1ec453c1668de408b77926b05ed",
+    "out/threads_01.jpg": "0c406a204b5103e04c33e708f2115bf5e464119ba65b665898ab51eff555f455",
+    "post.json": "9cefcc23455ba482b067a33fbf65ab64d495e23df256bab0ce71e53ce4d1e649"
+  }
+}
