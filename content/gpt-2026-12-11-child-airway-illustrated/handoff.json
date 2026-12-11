@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-11-child-airway-illustrated",
+  "mode": "immediate",
+  "approved_at": "2026-12-11T15:01:18.226522+09:00",
+  "slot": "2026-12-11 09:00",
+  "source_request_sha256": "ee81b0a3b1f139d6e7a5a7b1071e56d8e3043ce3cc471d34dae19cb358c22d1a",
+  "topics": [
+    "식사 중 큰 기침이 들리면",
+    "소리 없이 숨을 못 쉬면",
+    "돌 지난 아이는 등부터",
+    "돌 전 아기는 등이 먼저예요",
+    "반응이 사라지는 순간"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "09f4686f051a55d66a1aed7ac3498448359055df339107fb246f08b35693cb13",
+    "out/slide_02.jpg": "37c82b20abd7180d31c231e93a3c52442380aa578a6f769619922b91d7176a70",
+    "out/slide_03.jpg": "a2f22806df80ec1f8f77b4aaf9540877150bf8e41206c995d6ade161fa8673aa",
+    "out/slide_04.jpg": "83556c9626d7e8b3693e8b4f81d95385382f6258ab974b8a1db2422fbd2dfee4",
+    "out/slide_05.jpg": "5199694c18a002591ca6a92f17cea73b0967d031bf9f3aa248115a1aa9866c34",
+    "out/caption.txt": "ec6752f5f1a62d9ee16c67752f6ff9d308a79e5381aad22a8c29c6324121ecd4",
+    "out/reel.mp4": "b64217b5fe269bfd156a534cfc6f1d61df45e8ca03374a027377578c35f8722f",
+    "out/threads_01.jpg": "54b3704ed16b3fc66acdf02fd19a69c599d5c9221710fd59bc6b04e91d0d0360",
+    "post.json": "a2fb7ef7777954a656083521b0aab8d58e8797e5f4c9698a06a27bb32ac67592"
+  }
+}
