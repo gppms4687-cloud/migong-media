@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-12-space-clues",
+  "mode": "scheduled",
+  "approved_at": "2026-12-12T08:07:02.983159+09:00",
+  "slot": "2026-12-12 09:00",
+  "source_request_sha256": "55ee4965121c704c83709f652b504ff41b09d2d74f272528baaaf2d75e6ddd23",
+  "topics": [
+    "파란 지구에 하얀 소용돌이",
+    "달에 줄이 쭉 뻗었어요",
+    "달 흙에 찍힌 밑창 무늬",
+    "목성에 커다란 타원 하나",
+    "토성 고리는 어디로 갔지?"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "03378ae7ac2ea7ae85cf291d4b23b3f043bafc507dda86aac63ccb8b295af608",
+    "out/slide_02.jpg": "007f138d2fd60744e5f431a4c925d3be35b607abd69a82c709a255ca658b7308",
+    "out/slide_03.jpg": "8df84b51b5d4cb4ed8dc18e2c2c7d4db686b9a89ffe9980a041936cfcee2aa0c",
+    "out/slide_04.jpg": "d02d5d2e4a9a7134160812dec3e9d0338eb19b045514cfc23782e42b16a3d9db",
+    "out/slide_05.jpg": "77caef0ccdaed2dc6ef385452d732526897bd0ffc1a036622639ff067c83f872",
+    "out/caption.txt": "beffcff76b8996062d89b011ce8ecbb882619ce4bf03fdde8e48d9fe301de83d",
+    "out/reel.mp4": "6814f03f22bfee06718582fceb955eb1a0e865e6084041e407e9ca21c84b2a57",
+    "out/threads_01.jpg": "d02ac4b4cd563bc3b8aad48557611419bb824e092d1bcb903bdbcb2cfe75f149",
+    "post.json": "cc3ae8a64ee30cccb464535eafa81cc174dbf61ed7000922720331d7ee4a28ab"
+  }
+}

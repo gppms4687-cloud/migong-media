@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-12 09:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "검은 우주 속 동그란 지구와 아프리카 남쪽 바다 위에 소용돌이치는 하얀 구름 상세."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "달 전체 사진과 아래쪽 티코 충돌구에서 사방으로 뻗은 밝은 줄무늬 상세."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "회색 달 표면에 찍힌 장화 자국과 밑창의 나란한 가로줄을 크게 보여 주는 사진."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "목성의 소용돌이 구름과 오른쪽 위에 보이는 주황빛 타원형 대적점 상세."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "기울어진 토성과 고리 전체 옆에 토성 앞을 비스듬히 지나는 여러 겹 고리의 상세."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "달에 찍힌 발자국, 맨발일까요 신발일까요?",
+    "summary": "NASA 사진 속 지구 구름, 달의 밝은 줄과 신발 자국, 목성의 폭풍, 토성의 고리를 아이와 하나씩 찾아봐요.",
+    "cta": "👉 다음 우주 놀이에 저장해요",
+    "hashtags": [
+      "#집콕놀이",
+      "#아이와우주여행",
+      "#우주사진",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-12-space-clues",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "왼쪽에는 달 표면에 홀로 찍힌 우주비행사의 신발 자국, 오른쪽에는 그 자국을 확대해 밑창의 가로줄과 깊은 그림자가 보인다.",
+    "product_verified": false,
+    "body": "달에서도 신발 밑창 무늬가 보일까요? 👟\n아폴로 11호가 찍은 사진을 크게 보면 회색 흙에 가로줄이 나란히 찍혀 있어요.\n우리 아이 운동화는 어떤 무늬인지 뒤집어 보고 싶어지네요.",
+    "reply": ""
+  }
+}
