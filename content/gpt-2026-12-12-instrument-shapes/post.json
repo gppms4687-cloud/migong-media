@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-12 01:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "둥근 나무 몸통과 짧은 목을 가진 월금 전체와 나뭇결이 보이는 둥근 몸통 상세."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "쓰즈미 북의 넓은 양쪽 면과 그 사이에 묶인 끈을 확대한 사진."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "오래된 나무 하프 전체와 왼쪽 기둥에서 오른쪽 몸통으로 이어지는 윗부분 상세."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "옻칠한 대나무 피리 전체와 표면에 그려진 금빛 꽃과 꽃잎의 상세."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "갈색 나무 몸체에 길이가 다른 가느다란 쇠판을 나란히 고정한 악기의 전체와 쇠판 상세."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "악기 속에는 어떤 모양이 숨어 있을까요?",
+    "summary": "클리블랜드 미술관 무료 온라인 소장품에서 월금과 북, 하프, 피리, 엄지 피아노까지 다섯 악기를 보며 아이와 모양을 찾아요.",
+    "cta": "👉 다음 모양 놀이에 저장해요",
+    "hashtags": [
+      "#아이와미술관",
+      "#집콕놀이",
+      "#세계악기",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-12-instrument-shapes",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "중국 월금의 전체 모습을 왼쪽에, 보름달처럼 둥근 나무 몸통과 줄을 붙잡는 아래쪽 부분을 확대한 모습을 오른쪽에 배치한 사진.",
+    "product_verified": false,
+    "body": "달에 손잡이가 달린 걸까요? 🌕\n중국 악기 월금은 둥근 몸통이 보름달을 닮아서 붙은 이름이래요.\n아이랑 사진 보면서 손가락으로 달 한 바퀴 그려 봐요.",
+    "reply": ""
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-12-instrument-shapes",
+  "mode": "scheduled",
+  "approved_at": "2026-12-12T00:12:30.595580+09:00",
+  "slot": "2026-12-12 01:00",
+  "source_request_sha256": "465517a1e44ec74ea2838b30c29ac1eb84a9b449470d19c30f33f9c3770b5895",
+  "topics": [
+    "보름달처럼 둥근 월금",
+    "가운데가 잘록한 북",
+    "길쭉한 세모 하프",
+    "대나무 피리에 핀 꽃",
+    "긴 쇠판 짧은 쇠판"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "fccb4944cabc936b316589967ae743753ea8d65813065322c40d5c7b7920d7f6",
+    "out/slide_02.jpg": "56aa9c01780bf825a0b381373d76bad4f8fe158cc113705eac88a12a1ae9c0a6",
+    "out/slide_03.jpg": "a43943a22f633b6a6bf9b5246d9531b263092ec94778f19d607d4b67a4a31849",
+    "out/slide_04.jpg": "935961d2b3ccd77c4ac4f6b428843b9364e44bc2e7bdf707e70439382fa5f057",
+    "out/slide_05.jpg": "35d3518112d010be7e981d823bdd612b4a26a4849143d855ae12d00af354b5e2",
+    "out/caption.txt": "b9790e12cf2a691f4c37495915094fd120e68bfa2f6a3777734d8790e77a547a",
+    "out/reel.mp4": "76ffd7b3c2bdc77a7216f6ed1f5996e68fc4f8e93efdaa55ae4bb8f71d592631",
+    "out/threads_01.jpg": "96ba354e4059fa51456a62365daa6e0e8b7541849bfdb6f64c7bc15e759dc907",
+    "post.json": "5d9ba658351661830d0cd7117752b72fd4b8db71017913c79e3d71b14e990293"
+  }
+}
