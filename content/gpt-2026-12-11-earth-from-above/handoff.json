@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-11-earth-from-above",
+  "mode": "scheduled",
+  "approved_at": "2026-12-11T16:11:33.774105+09:00",
+  "slot": "2026-12-11 17:00",
+  "source_request_sha256": "86d5387d70cedf9a1b74a954afc918e57fa3a70bbdbae6bb193322a518406afb",
+  "topics": [
+    "나일강 끝에 부채가 활짝",
+    "바다에 징검다리 같은 섬",
+    "모래언덕에 별이 숨어요",
+    "사하라에 커다란 눈동자",
+    "한 호수에 두 가지 물빛"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "1a99a85988239ad9f12ec0d5238690eced4b97020b921f3ca23d3c5e2a8f74a4",
+    "out/slide_02.jpg": "d2c3154ed36b1210f86ba6cef20cd0d7cf6210a99d9e2061900e0adee4918354",
+    "out/slide_03.jpg": "d853a3845fb863c67f937ee3e9b4aaf0675ba276bb12b1ac182fd80df008cb0e",
+    "out/slide_04.jpg": "72377acb7663ef091f2945c22e3aecc4c8900720477af4867041b7f161f944d7",
+    "out/slide_05.jpg": "da6618720f1afd5fc41487e13df4868f61b02e24576fd356c52b2b7dcf9fe61a",
+    "out/caption.txt": "7396ff7ad61b64cbf7e6aceff69696cede6f16c712943519ffb33d4419476105",
+    "out/reel.mp4": "7c12b928b42aff545b42e038727f61fecad92d949e6807047cf2746fed1a180e",
+    "out/threads_01.jpg": "c9c0b1f15b1c8d34d99c4b751aa4e8e245b179d9756836d59991519fa0bc14a2",
+    "post.json": "e2b4dcf1a4a7f49fbc385b3c856ac7985e5dfa4cdf9eb570b708beea471d9974"
+  }
+}

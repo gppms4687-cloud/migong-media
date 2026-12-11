@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-11 17:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "사막의 가느다란 나일강 끝에 어두운 부채 모양 삼각주가 펼쳐지고 오른쪽에 바다가 보이는 우주 촬영 사진."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "태평양과 구름 사이로 크기가 다른 하와이 섬들이 대각선으로 이어지는 우주왕복선 촬영 사진."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "나미브 사막의 붉은 모래언덕 사이로 밝은 강바닥이 길게 이어지고 양옆으로 능선들이 뻗은 사진."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "모리타니 사막에서 리샤트 구조의 둥근 중심과 겹겹의 동심원 지층을 위에서 본 사진."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "눈 덮인 산 옆 그레이트솔트호에서 청록색 물과 어두운 물이 직선 경계를 따라 나뉘어 보이는 우주 촬영 사진."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "지구에 어떤 무늬가 숨어 있을까요?",
+    "summary": "우주에서 찍은 지구 사진 다섯 장으로 나일강의 부채꼴부터 유타 호수의 두 물빛까지, 아이 손끝으로 여행해요.",
+    "cta": "👉 다음 지구 여행에 저장해요",
+    "hashtags": [
+      "#아이와세계여행",
+      "#집콕놀이",
+      "#지구관찰",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-11-earth-from-above",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "모리타니 사하라 사막의 리샤트 구조를 우주에서 촬영한 사진 두 장. 위 사진은 모래 평원 안의 둥근 지층 전체를, 아래 확대 사진은 가운데와 주변에 겹겹이 드러난 띠를 보여 줘요.",
+    "product_verified": false,
+    "body": "사막 한가운데 눈동자가 보이면 아이는 뭐라고 할까요? 👀\n가운데 점을 빙 둘러서 둥근 줄이 몇 겹이나 보여요.\n땅이 오랫동안 깎이면서 드러난 무늬래요. 손끝으로 빙글빙글, 미로 같기도 해요.",
+    "reply": ""
+  }
+}
