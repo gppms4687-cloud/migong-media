@@ -5,7 +5,7 @@ import subprocess
 from datetime import date, timedelta
 from urllib.parse import urlsplit
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageOps, ImageStat
 
 WEIGHTS = {"안전건강": 30, "나들이": 30, "혜택": 20, "육아용품": 15, "유아식": 5}
 NAVER = "네이버 쇼핑 커넥트 활동으로 구매 시 수수료를 제공받을 수 있습니다."
@@ -54,6 +54,43 @@ def review(plan, caption, links, day):
     if links:
         need("쿠팡 파트너스" in lines[0], "쿠팡 첫 줄 고지")
     return naver
+
+
+def card_photo(path):
+    # Interior of the studio card's 950 x 450 photo at (65, 362).
+    # Exclude rounded corners, captions, badges and the shared card frame.
+    with Image.open(path) as card:
+        need(card.size == (1080, 1350), f"카드 규격 확인: {path.name}")
+        photo = card.crop((100, 390, 980, 780)).convert("RGB")
+        return photo.resize((32, 20), Image.Resampling.LANCZOS)
+
+
+def same_photo(first, second):
+    # Compare coarse spatial detail and color. Re-encoding, mild cropping and
+    # brightness edits need not produce byte-identical JPEGs.
+    diff = ImageChops.difference(first, second)
+    if sum(ImageStat.Stat(diff).mean) / 3 > 24:
+        return False
+    a = ImageOps.autocontrast(first.convert("L"))
+    b = ImageOps.autocontrast(second.convert("L"))
+    return ImageStat.Stat(ImageChops.difference(a, b)).mean[0] <= 14
+
+
+def check_card_photos(folder, previous_folders):
+    current = []
+    for i in range(1, 6):
+        path = folder / f"slide_{i:02}.jpg"
+        photo = card_photo(path)
+        for previous, other in current:
+            need(not same_photo(photo, other),
+                 f"카드 사진 중복: {path.name}, {previous.name}. 소주제에 맞는 다른 장면을 선택하세요.")
+        current.append((path, photo))
+    for previous_folder in previous_folders:
+        for previous in previous_folder.glob("slide_*.jpg"):
+            other = card_photo(previous)
+            for path, photo in current:
+                need(not same_photo(photo, other),
+                     f"이전 게시물 사진 재사용: {path.name}, {previous}. 새 사진을 선택하세요.")
 
 
 def audit(folder, long_form=False):

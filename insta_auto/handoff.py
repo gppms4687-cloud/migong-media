@@ -240,6 +240,10 @@ def stage(src, root=C.ROOT, now=None):
         require(marker.get("source_request_sha256") == digest(src / REQUEST), "Existing content_id conflicts")
         verify(dest, now, check_expiry=False)
         return False
+    if "editorial_category" in post:
+        previous_folders = (manifest.parent / "out" for manifest in (root / "content").glob("gpt-*/post.json")
+                            if "editorial_category" in read_json(manifest))
+        editorial.check_card_photos(src, previous_folders)
     state_file = root / "state" / "published.json"
     state = read_json(state_file) if state_file.exists() else {}
     require(dest.name not in state, "Existing publication state; hold")
