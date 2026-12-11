@@ -38,4 +38,20 @@ jobs:
           if str(identity.get("id")) != os.environ["THREADS_USER_ID"] or identity.get("username") != "migongmom_on_the_road":
               sys.exit("::error::Threads profile did not match the approved account.")
           print("Official Threads account matched. No content published.")
+          quota_request = urllib.request.Request(
+              "https://graph.threads.net/v1.0/me/threads_publishing_limit?fields=quota_usage,config",
+              headers=req.headers,
+          )
+          try:
+              with urllib.request.urlopen(quota_request, timeout=15) as response:
+                  quota = json.load(response)["data"][0]
+              used = quota["quota_usage"]
+              limit = quota["config"]["quota_total"]
+              if type(used) is not int or type(limit) is not int or min(used, limit) < 0:
+                  raise ValueError("Invalid quota")
+          except urllib.error.HTTPError as error:
+              sys.exit(f"::error::Threads publishing quota query failed (HTTP {error.code}).")
+          except (OSError, KeyError, IndexError, TypeError, ValueError):
+              sys.exit("::error::Could not verify the Threads publishing quota.")
+          print(f"Threads publishing quota verified: {used}/{limit} posts used. No content published.")
           PY
