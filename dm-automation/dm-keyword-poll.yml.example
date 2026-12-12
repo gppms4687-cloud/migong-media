@@ -1,0 +1,104 @@
+name: dm-keyword-poll
+
+# 댓글 키워드 -> 비공개 답장(DM) 폴링. 실행은 이 공개 저장소(migong-media)에서 한다.
+# 이유: IG_USER_ID / IG_ACCESS_TOKEN 시크릿이 이미 이 저장소에 있기 때문이다.
+# 키워드 규칙·정리본 링크·발송 상태는 비공개 저장소(migong-content-topics)에
+# 그대로 두고, TOPICS_TOKEN으로 체크아웃해서 읽고 상태만 되돌려 커밋한다.
+# 정리본 링크와 댓글 ID 기록을 공개 저장소에 남기지 않기 위해서다.
+#
+# 기본 꺼짐: 이 저장소 Variables에 DM_AUTOMATION_ENABLED=yes 를 넣기 전에는
+# 예약 실행이 돌지 않는다. 켜도 DM_DRY_RUN 기본값이 켜짐이라 실제 발송은
+# DM_DRY_RUN=no 로 바꿀 때만 일어난다.
+# GitHub cron은 최소 5분 간격이며 실행이 지연·누락될 수 있다(공식 문서).
+# 15분 간격이라 댓글 후 최대 15분+지연만큼 늦게 DM이 갈 수 있다.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true면 읽기 전용 조회 후 보낼 내용만 출력"
+        required: false
+        default: "true"
+        type: choice
+        options: ["true", "false"]
+
+permissions:
+  contents: read  # 이 저장소에는 쓰지 않는다. 상태는 비공개 저장소에 PAT로 커밋한다.
+
+concurrency:
+  group: dm-keyword-poll
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (vars.DM_AUTOMATION_ENABLED == 'yes' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 실행 코드 체크아웃 (migong-media)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: media
+          persist-credentials: false
+
+      - name: 규칙·상태 체크아웃 (비공개 migong-content-topics)
+        uses: actions/checkout@v4
+        with:
+          repository: gppms4687-cloud/migong-content-topics
+          ref: main
+          token: ${{ secrets.TOPICS_TOKEN }}
+          path: private-topics
+          sparse-checkout: |
+            dm-automation
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 규칙·상태 파일 확인
+        run: |
+          test -f private-topics/dm-automation/dm-keywords.json
+          test -f private-topics/dm-automation/dm-state.json
+          python -m json.tool private-topics/dm-automation/dm-keywords.json > /dev/null
+          python -m json.tool private-topics/dm-automation/dm-state.json > /dev/null
+          echo "규칙·상태 파일 확인 완료 (내용은 로그에 남기지 않음)"
+
+      - name: 댓글 키워드 확인 (기본 dry-run)
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_LOGIN_TYPE: ${{ vars.IG_LOGIN_TYPE || 'instagram' }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION || 'v26.0' }}
+          IG_USERNAME: migongmom_on_the_road
+          DM_AUTOMATION_ENABLED: ${{ vars.DM_AUTOMATION_ENABLED || 'no' }}
+          # 수동 실행에서 dry_run=false를 고르고, 변수 DM_DRY_RUN=no 일 때만 실제 발송
+          DM_DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run == 'true') && 'yes' || vars.DM_DRY_RUN || 'yes' }}
+          DM_PUBLIC_REPLY_ENABLED: ${{ vars.DM_PUBLIC_REPLY_ENABLED || 'no' }}
+          DM_MAX_SEND_PER_RUN: ${{ vars.DM_MAX_SEND_PER_RUN || '20' }}
+        run: |
+          # 실제 발송 전에 상태 파일을 비공개 저장소에 되돌려 쓸 수 있는지 먼저 확인한다.
+          # 못 쓰면 DM만 나가고 기록이 안 남아 다음 실행에서 중복 발송될 수 있어 중단한다.
+          if [ "$DM_DRY_RUN" = "no" ]; then
+            git -C private-topics push --dry-run origin main
+            python media/tools/dm_poll.py --live \
+              --rules private-topics/dm-automation/dm-keywords.json \
+              --state private-topics/dm-automation/dm-state.json
+          else
+            python media/tools/dm_poll.py --dry-run \
+              --rules private-topics/dm-automation/dm-keywords.json \
+              --state private-topics/dm-automation/dm-state.json
+          fi
+
+      - name: 발송 기록 저장 (비공개 저장소)
+        if: always()
+        run: |
+          cd private-topics
+          git config user.name "migong-dm-bot"
+          git config user.email "migong-dm-bot@users.noreply.github.com"
+          git add dm-automation/dm-state.json
+          git diff --cached --quiet || (git commit -m "DM 발송 기록 업데이트" && git pull --rebase && git push)
