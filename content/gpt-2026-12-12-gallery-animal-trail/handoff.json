@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-12-gallery-animal-trail",
+  "mode": "scheduled",
+  "approved_at": "2026-12-12T20:12:20.328237+09:00",
+  "slot": "2026-12-12 21:00",
+  "source_request_sha256": "3a346141ae4a22052c7b57990dd87a5cb233bc9502741d4116a9fe5bb4b1f0db",
+  "topics": [
+    "하마는 발 하나를 들었어요",
+    "고양이도 귀걸이를 했네",
+    "따오기의 부리는 어디로?",
+    "금반지 위에 앉은 개구리",
+    "매는 두 발을 가지런히"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "1ef12e9aad78d841e7675f0605c77616b7d2243a09197ba2d0a2a5ab8ffb1ef3",
+    "out/slide_02.jpg": "8fc46d1a4508d377fd2b9789fb9d0a3a02bf5b54ee19d9df649552f1b4a37b28",
+    "out/slide_03.jpg": "ab2946c48511f68a8db4cc99bea235542c018c49cc406547479231394db0eac2",
+    "out/slide_04.jpg": "d6aea007669f9f69fcfca5d213a123fe845f4f091907873c0ceb960e35234d40",
+    "out/slide_05.jpg": "ea45b7a5cdf00509f40dd045ca4dedbac3121f8aee46f33a17772dae2bf72e32",
+    "out/caption.txt": "a031b5f0d57444ee4de28939ec63ab741fd0b26dab1810a4631db8d8f0cb0628",
+    "out/reel.mp4": "1a2ba6e1aa2e0f57b725db41cb09b050b619228b9fdeebeec6445266cd62a25b",
+    "out/threads_01.jpg": "1a9579929c1732fbb966a6c21a99ecfa5822ac8e1145d86e158b9442034a963f",
+    "post.json": "48add663436e0f33e5609d51e1929fcbf4b5b36ea95ef7f2a68c0aa5a620c22a"
+  }
+}

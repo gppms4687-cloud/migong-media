@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-12 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "청동 하마가 고개를 들고 한 뒷발을 들어 올린 옆모습과 다리 확대."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "앉아 있는 고양이 조각과 사진 오른쪽 귀에 걸린 금빛 고리의 상세."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "받침에 선 청동 따오기와 머리에서 아래로 굽은 부리 확대."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "금반지의 둥근 장식 위에 앉은 개구리와 금 장식의 세부."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "받침 위에 꼿꼿이 선 청동 매의 전신과 아래쪽 두 발 상세."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "미술관에서 귀걸이 한 고양이를 만나면 어디부터 볼까요? ☁️",
+    "summary": "미국 클리블랜드 미술관은 일반 입장이 무료예요. 103번 로마실에서 발을 든 하마를 찾고, 107번 이집트실에서 고양이와 따오기, 개구리, 매를 찾아봐요. 출발 전 작품 페이지에서 전시실을 다시 확인해 주세요.",
+    "cta": "👉 다음 미술관 여행에 저장해요",
+    "hashtags": [
+      "#아이와미술관",
+      "#미국가족여행",
+      "#클리블랜드",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-12-gallery-animal-trail",
+    "mode": "scheduled"
+  },
+  "editorial_category": "여행",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "앉아 있는 청동 고양이의 전체 모습과 왼쪽 귀에 걸린 금 고리의 확대 사진.",
+    "product_verified": false,
+    "body": "고양이 귀에도 귀걸이가 어울릴까요? 🐈\n클리블랜드 미술관의 청동 고양이는 왼쪽 귀에 진짜 금 고리를 걸고 있어요.\n아이랑 사진만 보고 어느 쪽인지 먼저 찾아봐도 재밌겠어요.",
+    "reply": ""
+  }
+}
