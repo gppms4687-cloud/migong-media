@@ -1,4 +1,8 @@
-"""Original 4:5 magazine cards and 9:16 scene renderer. No network calls."""
+"""B-minimal 4:5 cards and 9:16 scene renderer (2026-12-12). No network calls.
+
+White background, large real photo, clean small text, sage accent
+(#5A826E), hairlines (#E6E6E6) — matching draft 1 reel v3-minimal.
+"""
 import subprocess
 from tempfile import TemporaryDirectory
 from pathlib import Path
@@ -7,7 +11,8 @@ from PIL import Image, ImageDraw, ImageOps
 from .render import fit_text
 from .editorial import need
 
-INK, CREAM, BUTTER, GREEN = "#39334c", "#fff8ea", "#ffe181", "#d9edb7"
+INK, CREAM, BUTTER, GREEN = "#202226", "#ffffff", "#5a826e", "#eef3f0"
+GREY, SAGE, HAIR = "#787c80", "#5a826e", "#e6e6e6"
 
 
 def words(d, box, text, size, minimum=32, lines=1, color=INK):
@@ -20,46 +25,39 @@ def words(d, box, text, size, minimum=32, lines=1, color=INK):
 
 
 def flower(d,x,y):
-    for dx,dy in [(-29,0),(29,0),(0,29),(0,-29)]:
-        d.ellipse((x+dx-23,y+dy-23,x+dx+23,y+dy+23), "#ffb6a4")
-    d.ellipse((x-30,y-30,x+30,y+30),BUTTER)
-    for a in (-10,10):
-        d.ellipse((x+a-3,y-8,x+a+3,y),INK)
-    d.arc((x-9,y-2,x+9,y+11),10,170,INK,3)
+    # B 미니멀: 여백에만 두는 작은 세이지 점 하나
+    d.ellipse((x-7,y-7,x+7,y+7), SAGE)
 
 
 def card(post, folder, i):
     s = post["slides"][i-1]
     im = Image.new("RGB",(1080,1350),CREAM)
     d = ImageDraw.Draw(im)
-    for y in range(16,1350,36):
-        for x in range(16,1080,36):
-            d.ellipse((x,y,x+3,y+3),"#f4e4cb")
-    d.rounded_rectangle((60,54,805,135),40,BUTTER)
-    words(d,(94,54,680,81),post["series"],40)
-    words(d,(834,54,127,81),f"{i:02}/05",36)
-    flower(d,995,94)
-    words(d,(65,151,948,110),s["heading"],76,48)
-    words(d,(67,270,948,72),s["hook"],42)
-    photo = ImageOps.fit(Image.open(folder/s["image"]).convert("RGB"),(950,450))
-    mask = Image.new("L",photo.size)
-    ImageDraw.Draw(mask).rounded_rectangle((0,0,949,449),48,255)
-    im.paste(photo,(65,362),mask)
+    # 상단: 작은 묶음명(세이지) + 번호(회색) + 얇은 구분선
+    words(d,(65,48,760,52),post["series"],32,26,color=SAGE)
+    words(d,(880,48,135,52),f"{i:02} / 05",30,24,color=GREY)
+    d.line((65,116,1015,116),fill=HAIR,width=2)
+    # 제목·훅: 작고 정돈되게, 왼쪽 정렬
+    words(d,(65,132,950,104),s["heading"],58,40)
+    words(d,(65,244,950,58),s["hook"],34,28,color=GREY)
+    # 큰 실제 사진
+    photo = ImageOps.fit(Image.open(folder/s["image"]).convert("RGB"),(950,520))
+    im.paste(photo,(65,322))
+    d.line((65,842,1015,842),fill=HAIR,width=2)
+    # 정보: 둥근 칸 대신 키(세이지 작은 글씨)/값 텍스트와 구분선
     need(3 <= len(s["facts"]) <= 4, "정보칸 3~4개")
     for j,(key,value) in enumerate(s["facts"]):
-        x,y = 65+j%2*483,834+j//2*130
+        x,y = 65+j%2*483,858+j//2*108
         width = 950 if j==2 and len(s["facts"])==3 else 466
-        d.rounded_rectangle((x,y,x+width,y+118),26,"white")
-        words(d,(x+21,y+4,424,48),key,30,27,color="#865333")
-        words(d,(x+21,y+48,width-42,62),value,40)
-    d.rounded_rectangle((65,1100,1015,1182),36,GREEN)
-    words(d,(94,1100,892,82),s["tip"],38)
-    words(d,(66,1189,948,50),s["credit"],25,21)
-    words(d,(66,1248,440,53),"@migongmom_on_the_road",29,24)
+        words(d,(x,y,width-17,40),key,27,24,color=SAGE)
+        words(d,(x,y+40,width-17,56),value,36,28)
+    d.line((65,1086,1015,1086),fill=HAIR,width=2)
+    words(d,(65,1098,950,64),s["tip"],34,27,color=SAGE)
+    words(d,(65,1174,950,44),s["credit"],24,20,color=GREY)
+    words(d,(65,1240,440,52),"@migongmom_on_the_road",28,23,color=GREY)
     if i == 5:
-        words(d,(516,1248,500,53),post["card_cta"],34,26)
+        words(d,(516,1240,499,52),post["card_cta"],32,25,color=SAGE)
     return im
-
 
 def reel(post, folder, target):
     slides, cfg = post["slides"], post["reel"]
@@ -75,15 +73,18 @@ def reel(post, folder, target):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         for n,(i,label,s) in enumerate(scenes):
-            layer = Image.new("RGBA",(1080,1920))
+            # B 미니멀: 흰 바탕 + 큰 사진 창(투명) + 아래 정돈된 자막
+            layer = Image.new("RGBA",(1080,1920),(255,255,255,255))
             d = ImageDraw.Draw(layer)
-            d.rounded_rectangle((78,265,920,365),46,BUTTER)
-            words(d,(110,265,690,100),post["series"],46)
-            flower(d,871,315)
-            d.rounded_rectangle((76,1170,948,1468),48,CREAM)
+            d.rectangle((0,300,1080,1240),(0,0,0,0))
+            words(d,(72,120,800,60),post["series"],36,28,color=SAGE)
+            flower(d,980,150)
+            d.line((72,210,1008,210),fill=HAIR,width=2)
             badge = "궁금해요" if not i else ("기억해요" if i==6 else f"{i:02} / 05")
-            words(d,(125,1196,720,66),badge,40,color="#965037")
-            words(d,(124,1264,780,176),label,64,44,2)
+            words(d,(72,1290,700,58),badge,36,28,color=SAGE)
+            words(d,(72,1360,936,190),label,62,42,2)
+            d.line((72,1590,200,1590),fill=SAGE,width=6)
+            words(d,(72,1640,700,52),"@migongmom_on_the_road",30,24,color=GREY)
             layer.save(root/"layer.png")
             frames = seconds*30
             if s.get("clip"):

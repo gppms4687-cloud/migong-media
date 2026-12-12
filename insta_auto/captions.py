@@ -26,9 +26,30 @@ def check_hashtags(tags: list[str]) -> list[str]:
     return tags
 
 
+_CUTE_EMOJI = ["🌿", "✨", "🧸", "☁️", "🌼", "🧤", "🍀", "🫧"]
+_HANDLE = "@migongmom_on_the_road"
+
+
+def _has_emoji(s: str) -> bool:
+    return any(ord(ch) > 0xFFFF or 0x2600 <= ord(ch) <= 0x27BF for ch in s)
+
+
+def _blank_paragraph_before_handle(caption: str, handle: str = _HANDLE) -> str:
+    """캡션에 인스타그램 아이디가 있으면 그 위에 빈 문단(빈 줄)을 둔다 (2026-12-12 공주 지시)."""
+    if handle not in caption:
+        return caption
+    return re.sub(r"(?<!\n\n)(?<!^)" + re.escape(handle), "\n\n" + handle, caption, count=1)
+
+
 def build_ig_caption(c: dict, coupang: bool = False) -> str:
-    """훅 / 요약 / (빈 줄) 👉저장·공유 / 해시태그 캡션. 정보 목록은 여러 줄을 허용한다."""
+    """훅 / 요약 / (빈 줄) 👉저장·공유 / 해시태그 캡션. 정보 목록은 여러 줄을 허용한다.
+
+    친근하고 귀여운 말투를 전제로, 훅에 이모지가 없으면 주제마다 다른
+    이모지를 하나 붙인다. 아이디를 넣을 때는 그 위에 빈 문단을 둔다.
+    """
     hook = c["hook"].strip()
+    if not _has_emoji(hook):
+        hook = f"{hook} {_CUTE_EMOJI[sum(hook.encode('utf-8')) % len(_CUTE_EMOJI)]}"
     summary = c["summary"].strip()
     cta = c.get("cta", "👉 나중에 꺼내보게 저장해 주세요").strip()
     if not cta.startswith("👉"):
@@ -36,6 +57,13 @@ def build_ig_caption(c: dict, coupang: bool = False) -> str:
     tags = " ".join(check_hashtags(c["hashtags"]))
     lines = [hook, summary, cta, tags]
     caption = "\n".join(lines[:2] + [""] + lines[2:])  # 규칙: 👉 줄 위에 한 줄 띄움
+    handle = (c.get("handle") or c.get("instagram_id") or "").strip()
+    if handle:
+        if not handle.startswith("@"):
+            handle = "@" + handle
+        if handle not in caption:
+            caption = caption + "\n\n" + handle
+    caption = _blank_paragraph_before_handle(caption, handle or _HANDLE)
     if coupang:
         caption = C.COUPANG_DISCLOSURE.lstrip("*") + "\n" + caption
     if len(caption) > C.IG_CAPTION_MAX:

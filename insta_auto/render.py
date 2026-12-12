@@ -1,10 +1,10 @@
-"""캐러셀(1080x1350 JPEG)과 릴스(1080x1920 MP4) 렌더링.
+"""캐러셀(1080x1350 JPEG)과 릴스(1080x1920 MP4) 렌더링 — B 미니멀 (2026-12-12).
 
-- 표지: 외부 도구로 만든 '파스텔 3D 클레이' 이미지를 넣으면 그 위에 한글 제목을 얹는다.
-  이미지가 없으면 파스텔 그라데이션 배경으로 대신한다. (이미지 생성 자체는 이 코드 범위 밖)
-- 본문: 사진 카드(사진+출처) 또는 텍스트 카드(소제목+항목+출처).
+흰 바탕, 큰 실제 사진, 작고 정돈된 글씨, 세이지 포인트와 얇은 구분선.
+- 표지: 실제 사진을 크게 보여주고 아래 흰 영역에 제목을 둔다.
+- 본문: 사진 카드(큰 사진+소제목+설명+출처) 또는 텍스트 카드.
 - 모든 글자는 SAFE_MARGIN_PX(기본 64px, 규칙상 최소 5px) 안쪽에만 그린다.
-- 릴스: 슬라이드마다 '01 · 소제목' 굵은 자막 + 하단 반투명 크림 바, 무음 AAC 트랙 포함.
+- 릴스: 흰 바탕에 슬라이드와 '01 · 소제목' 자막, 무음 AAC 트랙 포함.
 """
 from __future__ import annotations
 
@@ -73,11 +73,8 @@ def cover_crop(img: Image.Image, size: tuple[int, int]) -> Image.Image:
 
 
 def pastel_bg(size, idx=0) -> Image.Image:
-    a = C.PASTELS[idx % len(C.PASTELS)]
-    b = C.PASTELS[(idx + 1) % len(C.PASTELS)]
-    w, h = size
-    grad = Image.linear_gradient("L").resize((w, h))
-    return Image.composite(Image.new("RGB", size, b), Image.new("RGB", size, a), grad)
+    """B 미니멀 흰 바탕 (이름은 호환성 때문에 유지)."""
+    return Image.new("RGB", size, (255, 255, 255))
 
 
 def rounded_panel(base: Image.Image, box, fill_rgba, radius=36):
@@ -93,7 +90,7 @@ def render_cover(title: str, subtitle: str | None, image: Path | None, idx=0) ->
     d = ImageDraw.Draw(base)
     panel_h = 330 if subtitle else 260
     box = (m, H - m - panel_h, W - m, H - m)
-    out = rounded_panel(base, box, (*C.CREAM, 225))
+    out = rounded_panel(base, box, (255, 255, 255, 242), radius=8)
     d = ImageDraw.Draw(out)
     pad = 36
     inner_w = box[2] - box[0] - pad * 2
@@ -105,7 +102,7 @@ def render_cover(title: str, subtitle: str | None, image: Path | None, idx=0) ->
         y += lh
     if subtitle:
         fs = font(38, bold=False)
-        d.text((box[0] + pad, box[3] - pad - 46), subtitle, font=fs, fill=(110, 98, 88))
+        d.text((box[0] + pad, box[3] - pad - 46), subtitle, font=fs, fill=C.GREY)
     return out.convert("RGB")
 
 
@@ -115,18 +112,18 @@ def _credit(d: ImageDraw.ImageDraw, credit: str, y_bottom: int, on_dark=False, x
     lines = wrap(d, credit, f, W - 2 * m)[:2]
     y = y_bottom - len(lines) * 32
     for ln in lines:
-        d.text((m, y), ln, font=f, fill=(245, 240, 232) if on_dark else (120, 110, 100))
+        d.text((m, y), ln, font=f, fill=(255, 255, 255) if on_dark else C.GREY)
         y += 32
 
 
 def render_photo(image: Path, heading: str, body: str | None, credit: str) -> Image.Image:
-    """사진 카드: 위쪽 사진, 아래쪽 크림 영역에 소제목/설명/출처."""
+    """사진 카드: 위쪽 큰 사진, 아래쪽 흰 영역에 소제목/설명/출처."""
     m = C.SAFE_MARGIN_PX
     canvas = Image.new("RGB", (W, H), C.CREAM)
-    photo_h = 640
+    photo_h = 700
     photo = cover_crop(Image.open(image), (W - 2 * m, photo_h))
     mask = Image.new("L", photo.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, *photo.size), radius=28, fill=255)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, *photo.size), radius=8, fill=255)
     canvas.paste(photo, (m, m), mask)
     d = ImageDraw.Draw(canvas)
     y = m + photo_h + 28
@@ -138,17 +135,17 @@ def render_photo(image: Path, heading: str, body: str | None, credit: str) -> Im
     if body:
         bl, bf, blh = fit_text(d, body, W - 2 * m, max(60, area_h - len(hl) * hlh), 36, bold=False)
         for ln in bl:
-            d.text((m, y + 6), ln, font=bf, fill=(85, 76, 68))
+            d.text((m, y + 6), ln, font=bf, fill=(70, 72, 76))
             y += blh
     _credit(d, credit, H - m)
     return canvas
 
 
 def render_card(heading: str, bullets: list[str], credit: str, idx=0) -> Image.Image:
-    """텍스트 카드: 파스텔 배경 + 크림 패널 + 소제목 + 항목."""
+    """텍스트 카드: 흰 바탕 + 소제목 + 항목, 세이지 구분선."""
     m = C.SAFE_MARGIN_PX
     base = pastel_bg((W, H), idx)
-    out = rounded_panel(base, (m, m, W - m, H - m), (*C.CREAM, 240))
+    out = base.convert("RGBA")
     d = ImageDraw.Draw(out)
     pad = 48
     x, y = m + pad, m + pad
@@ -162,7 +159,7 @@ def render_card(heading: str, bullets: list[str], credit: str, idx=0) -> Image.I
     body = "\n".join(f"• {b}" for b in bullets)
     bl, bf, blh = fit_text(d, body, inner_w, avail, 50, bold=False, spacing=1.5)
     for ln in bl:
-        d.text((x, y), ln, font=bf, fill=(70, 62, 55))
+        d.text((x, y), ln, font=bf, fill=(70, 72, 76))
         y += blh
     _credit(d, credit, H - m - 28, x=m + pad)
     return out.convert("RGB")
@@ -199,8 +196,7 @@ def render_carousel(post: dict, post_dir: Path, out_dir: Path) -> list[Path]:
 def reel_frame(slide_img: Image.Image, subtitle: str | None) -> Image.Image:
     """9:16 프레임. 슬라이드 아래에 자막 바를 두고, 화면 아래 UI(캡션·버튼)에 가리지 않도록 하단 약 470px은 비운다."""
     RW, RH = C.REEL_SIZE
-    bg = slide_img.resize((RW, RH)).filter(ImageFilter.GaussianBlur(40))
-    bg = Image.blend(bg, Image.new("RGB", (RW, RH), (120, 108, 98)), 0.35)
+    bg = Image.new("RGB", (RW, RH), (255, 255, 255))
     top = 190
     bg.paste(slide_img.resize((RW, RW)), (0, top))
     frame = bg.convert("RGBA")
@@ -212,7 +208,7 @@ def reel_frame(slide_img: Image.Image, subtitle: str | None) -> Image.Image:
         bar_top = top + RW + 36
         bar_bottom = min(bar_top + bar_h, RH - 470)
         box = (side, bar_bottom - bar_h, RW - side, bar_bottom)
-        frame = rounded_panel(frame, box, (*C.CREAM, 225), radius=30)
+        frame = rounded_panel(frame, box, (255, 255, 255, 255), radius=8)
         d = ImageDraw.Draw(frame)
         y = box[1] + 24
         for ln in lines:
