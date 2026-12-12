@@ -19,7 +19,7 @@ from pathlib import Path
 from PIL import Image
 from . import config as C, pipeline
 from .api import InstagramClient, ThreadsClient
-from . import threads_policy, editorial
+from . import threads_policy, editorial, privacy
 from .hosting import MediaHost
 
 CARDS = [f"slide_{i:02d}.jpg" for i in range(1, 6)]
@@ -178,6 +178,8 @@ def validate_source(src, now):
     if v3:
         plan = read_json(src / "editorial.json")
         naver = editorial.review(plan, raw, links, slot.date())
+        privacy.check_text(*(t["title"] for t in topics), *(t["alt"] for t in topics))
+        privacy.check_cards(src, plan, CARDS)
         if companion and companion["product_verified"]:
             require(any(x.get("featured") and x["kind"] != "free" for x in plan.get("inventory", [])), "Verify product")
         if naver:
@@ -203,6 +205,11 @@ def validate_source(src, now):
                     reply=(src / "threads-reply.txt").read_text(encoding="utf-8").strip()
                     if companion["product_verified"] else "")
         check_companion(data, src / THREAD_IMAGE, {q["sha256"][x] for x in CARDS}, bool(links))
+        if v3:
+            privacy.check_text(data["body"], data["alt"], data["reply"])
+            with Image.open(src / THREAD_IMAGE) as im:
+                require(not privacy.faces(im) or privacy.faces_allowed(plan, 0),
+                        "Threads 사진에 얼굴이 보입니다. 얼굴을 모자이크하세요.")
         p["threads_companion"] = data
     return q, p
 

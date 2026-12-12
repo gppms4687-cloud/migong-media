@@ -7,7 +7,10 @@ from urllib.parse import urlsplit
 
 from PIL import Image, ImageChops, ImageOps, ImageStat
 
-WEIGHTS = {"안전건강": 30, "나들이": 30, "혜택": 20, "육아용품": 15, "유아식": 5}
+# 2026-12-12 공주 결정: 아이와 주말 나들이·해외여행 계정, 여행·생활용품과 생활정보 포함.
+# 0인 분류는 기존 승인분 호환용이며 새로 추천하지 않는다.
+WEIGHTS = {"나들이": 30, "여행": 25, "생활정보": 20, "여행·생활용품": 15, "혜택": 5, "안전건강": 5,
+           "육아용품": 0, "유아식": 0}
 NAVER = "네이버 쇼핑 커넥트 활동으로 구매 시 수수료를 제공받을 수 있습니다."
 SECTIONS = ("나들이·예약", "여행", "육아 필수템", "육아 살림템", "유아식·간식")
 
@@ -17,8 +20,23 @@ def need(ok, message):
         raise ValueError(message)
 
 
+def check_prices(plan, day):
+    """생활정보: every price is checked at the official source on or the day before posting."""
+    prices = plan.get("prices")
+    need(isinstance(prices, list) and prices, "생활정보 가격 출처 필요")
+    for x in prices:
+        u = urlsplit(str(x.get("url", "")))
+        need(str(x.get("name", "")).strip() and str(x.get("price", "")).strip() and u.scheme == "https"
+             and u.hostname and x.get("official") is True, "가격 공식 출처 확인")
+        need(day - timedelta(days=1) <= date.fromisoformat(x["checked"]) <= day, "가격 확인일 확인")
+
+
 def review(plan, caption, links, day):
-    need(plan["category"] in WEIGHTS, "영유아 카테고리 확인")
+    from insta_auto import privacy
+    need(plan["category"] in WEIGHTS, "카테고리 확인")
+    privacy.check_text(caption)
+    if plan["category"] == "생활정보":
+        check_prices(plan, day)
     for key in ("parent_relevance", "cute_design", "readability", "rights", "motion",
                 "subtitle_sync", "facts", "single_cta"):
         need(plan.get(key) is True, f"검수 미완료 {key}")

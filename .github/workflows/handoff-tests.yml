@@ -6,6 +6,9 @@ on:
       - 'insta_auto/api.py'
       - 'insta_auto/__main__.py'
       - 'insta_auto/pipeline.py'
+      - 'insta_auto/privacy.py'
+      - 'insta_auto/editorial.py'
+      - 'tests/test_privacy.py'
       - 'tests/test_handoff.py'
       - 'tests/test_publish_retry.py'
       - 'tests/test_reel_only.py'
@@ -19,6 +22,9 @@ on:
       - 'insta_auto/api.py'
       - 'insta_auto/__main__.py'
       - 'insta_auto/pipeline.py'
+      - 'insta_auto/privacy.py'
+      - 'insta_auto/editorial.py'
+      - 'tests/test_privacy.py'
       - 'tests/test_handoff.py'
       - 'tests/test_publish_retry.py'
       - 'tests/test_reel_only.py'
@@ -46,4 +52,4 @@ jobs:
           python-version: '3.12'
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -r requirements.txt pytest
-      - run: python -m pytest -q tests/test_handoff.py tests/test_delete_target.py tests/test_publish_retry.py tests/test_reel_only.py
+      - run: python -m pytest -q tests/test_handoff.py tests/test_delete_target.py tests/test_publish_retry.py tests/test_reel_only.py tests/test_privacy.py

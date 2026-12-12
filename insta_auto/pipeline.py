@@ -53,6 +53,16 @@ def build(post_dir: Path) -> Path:
             dst = clean / f"source_{index:02}.jpg"
             strip_image(src, dst)
             s["image"] = str(dst.relative_to(post_dir))
+            if "editorial" in post:
+                # 사용 조건이 확인되지 않은 사진은 얼굴만 모자이크해 카드와 릴스에 쓴다.
+                from . import privacy
+                if privacy.clean_photo(dst, post["editorial"], index):
+                    log.info("슬라이드 %d 사진의 얼굴을 모자이크했습니다.", index)
+        if s.get("clip") and "editorial" in post:
+            from . import privacy
+            if not privacy.faces_allowed(post["editorial"], index):
+                privacy.need(privacy.clip_faces(post_dir / s["clip"]) == 0,
+                             f"{index}번 영상에 얼굴이 보입니다. 사용 조건을 확인하거나 사진으로 바꾸세요.")
     if post.get("slot","") >= "2026-12-11" and "editorial" not in post:
         raise ValueError("신규 제작은 editorial 검수표 필요")
     # 2) 캐러셀
