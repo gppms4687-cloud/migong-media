@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-13-textile-detectives",
+  "mode": "scheduled",
+  "approved_at": "2026-12-13T08:01:45.229104+09:00",
+  "slot": "2026-12-13 09:00",
+  "source_request_sha256": "37ab7526f75ff2c3d7eda6ab49d51a5b874c71df8051fcfb571d2c6f9bcd1779",
+  "topics": [
+    "딸기를 노리는 새를 찾아요",
+    "장화 두 짝이 마주 봐요",
+    "모자에 뾰족뾰족한 숲",
+    "옷자락 아래로 긴 술이 찰랑",
+    "흰 숄에 흰 무늬가 쏙"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "5a09b149ee886d74eb90bfeacc59b9316daf9331ded8cd43de7c4138da7fc931",
+    "out/slide_02.jpg": "e34edfd1470790ac102f54f9da0ab835995bc7d9dd80dabec514ffa9b0549c48",
+    "out/slide_03.jpg": "549106ff4cb8bfdff85e04f19a30cf1d8d346c09d0bb29bad29ff74cee9d121b",
+    "out/slide_04.jpg": "7c1b374cce83f90d00682b2c1c6608775c6fec4004c56fab08ff05928ccba458",
+    "out/slide_05.jpg": "fabaad5c29b2cc456bff07c8eab97b90c8b4b5e03f1b94ca413a8092674b4c8a",
+    "out/caption.txt": "6999f41876783becd34cd5a54a808ed83542bbc29f5473ad1026893f937fd4ab",
+    "out/reel.mp4": "6ced9ae7173d7511a67609f0d56229ca4ed7d90ba55f56e3f1e880bcc6547749",
+    "out/threads_01.jpg": "fc13d871281ef878f240308dd9b5d5d065332fc8fd41ba0c5ec9bdc493aa2156",
+    "post.json": "43054ac7cf140b17003f709d04a5290bcc2183791e923fa7dfaf6793ee86af53"
+  }
+}

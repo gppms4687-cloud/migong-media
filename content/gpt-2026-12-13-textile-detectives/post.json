@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-13 09:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "푸른 바탕에 꽃과 새, 붉은 딸기가 반복되는 직물."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "누런 갈색 장화 한 켤레가 발끝을 가운데로 향하고 있다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "여러 색의 가는 돌기가 바깥으로 뻗은 카메룬 머리장식."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "붉고 검은 무늬의 페루 튜닉 아랫단에 긴 검은 술이 달려 있다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "긴 흰 숄 두 장에 밝기가 다른 네모 무늬가 줄지어 보인다."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "이 천에서 딸기 도둑을 찾을 수 있을까요? ✨",
+    "summary": "클리블랜드 미술관의 무료 온라인 소장품을 펼쳐 봐요. 🍓 새가 숨은 천부터 발끝을 맞댄 장화, 뾰족한 모자까지! 아이가 먼저 발견한 무늬를 손가락으로 짚게 해 주세요. 현장 일반 입장도 무료예요.",
+    "cta": "👉 다음 관찰 놀이에 저장해요",
+    "hashtags": [
+      "#아이와미술관",
+      "#무료나들이",
+      "#집콕놀이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-13-textile-detectives",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "왼쪽에는 딸기 도둑 직물 전체, 오른쪽에는 새와 열매 무늬를 확대해 나란히 놓은 사진.",
+    "product_verified": false,
+    "body": "이 예쁜 천 이름이 ‘딸기 도둑’인 거 아셨어요? 🍓\n모리스가 정원에서 딸기를 먹는 지빠귀를 보고 떠올린 무늬래요.\n아이랑 새부터 찾을지 딸기부터 찾을지, 은근 고민되네요.",
+    "reply": ""
+  }
+}
