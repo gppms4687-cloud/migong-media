@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-13 01:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "마른 풀밭에 큰뿔양 두 마리가 서 있고 왼쪽 수컷의 뿔이 둥글게 말렸다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "풀밭에서 앞뒤로 걷는 검갈색 들소 두 마리. 어깨가 높고 앞부분의 털이 길다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "노란 꽃 사이의 노새사슴 수컷. 머리에 가지가 갈라진 뿔과 양옆으로 뻗은 귀가 있다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "높은 바위 능선에 흰 북미산양 여러 마리가 흩어져 서 있다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "초지에 선 프롱혼 수컷의 목과 배에 밝은 무늬가 보이고 뒤로 산과 구름이 펼쳐진다."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "뿔만 보고도 두 마리를 구별할 수 있을까요? 🧸",
+    "summary": "옐로스톤 국립공원 사진으로 아이와 다섯 동물을 찾아봐요. 큰뿔양은 뿔, 들소는 어깨, 노새사슴은 귀부터 보면 쉬워요. 실제 공원에서 이 다섯 동물과는 최소 25야드(약 23m) 거리를 두고 쌍안경으로 관찰해요.",
+    "cta": "👉 다음 관찰 놀이에 저장해요",
+    "hashtags": [
+      "#옐로스톤",
+      "#가족여행",
+      "#야생동물관찰",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-13-yellowstone-wildlife",
+    "mode": "scheduled"
+  },
+  "editorial_category": "여행",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "풀밭에 선 큰뿔양 두 마리의 전체 모습과 왼쪽 수컷의 크게 말린 뿔을 확대한 사진.",
+    "product_verified": false,
+    "body": "같은 큰뿔양인데 뿔 모양은 왜 이렇게 다를까요?\n옐로스톤 사진을 보면 수컷은 뿔이 크게 말려 있고, 옆의 암컷은 짧아요.\n아이랑 손가락으로 돌돌 따라 그려 보기 딱이네요 🐏",
+    "reply": ""
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-13-yellowstone-wildlife",
+  "mode": "scheduled",
+  "approved_at": "2026-12-13T00:12:01.338371+09:00",
+  "slot": "2026-12-13 01:00",
+  "source_request_sha256": "66cceccdd48c8f27be4910df48829067858ac75e86c598e03873bba640698216",
+  "topics": [
+    "큰뿔양의 뿔은 소용돌이",
+    "들소는 어깨가 봉긋해요",
+    "노새사슴은 귀부터 찾아요",
+    "바위 능선에 흰 점이 보여요",
+    "프롱혼의 목에는 흰 줄"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "727924c91e7454f8c0d0ede3b3f4386e61aae14bdeafc88f65f0a2edb6503d70",
+    "out/slide_02.jpg": "f191d4bb3d4acc588a4d301877775288e67f4c9b9c718288f5d75d7b80a12758",
+    "out/slide_03.jpg": "0f40cfcae846fb69f3b904ce33ddd428f039948d7c0e218a55501debc9707cfe",
+    "out/slide_04.jpg": "d5ac143504bbb409651a6d2d7f82c24e4d61204f509cc742d729337c0279801f",
+    "out/slide_05.jpg": "a94452a05e496bb91838a11ca6727cf9660f1d32afb86f5214e92a5fcd9a1ade",
+    "out/caption.txt": "4bb0bf966d1d32ce3ab944d376c54c6979b5a0e66256f472cb25a4c6f270ae9b",
+    "out/reel.mp4": "281f5899ec1bb0cc5ca783d94174712b635636e036caba5da7f4290089fd783e",
+    "out/threads_01.jpg": "dc62268e7517f735b27901df05f80d59bb072ddf0e3d9547bf66757a18c672ae",
+    "post.json": "fc507c2253f2ab2a8a237d576bdd2788f47acee33994d56493071acfb487de35"
+  }
+}
