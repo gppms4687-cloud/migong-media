@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-12 17:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "물 밖으로 비스듬히 뛰어오른 혹등고래가 긴 지느러미를 펼친 모습."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "바위 위 얕은 물에서 푸른바다거북이 긴 앞지느러미를 양쪽으로 펼친 모습."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "푸른 바닷속에서 대왕쥐가오리를 아래에서 본 모습. 밝은 배 양옆으로 지느러미가 뻗어 있다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "초록 잘피 잎 사이에 얼룩진 갈색 겨울가자미가 섞여 있는 바닷속 사진."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "푸른 바닥 위 앵무조개. 둥글게 감긴 주황빛 줄무늬 껍데기와 밖으로 나온 촉수가 보인다."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "바닷속에 연이 떠 있을까요?",
+    "summary": "미국 해양대기청의 무료 온라인 사진으로 바다 여행을 떠나요. 물 밖으로 솟은 혹등고래부터 잘피 사이에 숨은 겨울가자미까지, 아이랑 몸짓으로 하나씩 따라 해 봐요.",
+    "cta": "👉 다음 바다 놀이에 저장해요",
+    "hashtags": [
+      "#집콕놀이",
+      "#바다생물",
+      "#아이와자연관찰",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-12-ocean-neighbors",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "푸른 바다에서 대왕쥐가오리를 아래에서 본 사진. 왼쪽에 몸 전체, 오른쪽에 위로 길게 뻗은 가슴지느러미 끝을 확대해 나란히 놓았다.",
+    "product_verified": false,
+    "body": "바닷속에서 연이 날면 이런 모양일까요?\n대왕쥐가오리를 아래에서 보니 양옆으로 길게 뻗은 게 날개 같아요. 가슴지느러미래요.\n아이랑 팔 쫙 펴면 거실에서도 가오리 한 마리 🌊",
+    "reply": ""
+  }
+}

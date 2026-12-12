@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-12-ocean-neighbors",
+  "mode": "scheduled",
+  "approved_at": "2026-12-12T16:14:17.399582+09:00",
+  "slot": "2026-12-12 17:00",
+  "source_request_sha256": "f324b0e5fefdad0e71d6d912a4587e0813cbba4994c96043b9c8eb4e4d8d1016",
+  "topics": [
+    "고래가 물 밖으로 쏙",
+    "거북이의 앞발은 노처럼",
+    "바닷속에 뜬 커다란 연",
+    "풀숲에 물고기가 숨어요",
+    "돌돌 감긴 집에 줄무늬"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "c37ddda8ef156e082d6d97d397b20558a4b4bdb0f6df46728c759dfa0f7373c4",
+    "out/slide_02.jpg": "096b07cd0293fef86fc2307bee891c24071e00f00cba48e53258e64067c2641c",
+    "out/slide_03.jpg": "d86ba43e4aeade545d7a5af6ec11f6c0307550af7b299b45e4d8b7831ee77a55",
+    "out/slide_04.jpg": "9a5648a9a35a3e6b5fa44d88bcfe08c2fdd31c1cbb548dca5e356e2062a9b48d",
+    "out/slide_05.jpg": "b0f9e7b9a4a3bfab44519c6785a1af20209d260bc25474007a6b63ebab47f249",
+    "out/caption.txt": "1152b2466b8ce0dea95b574c2b7612b42836786f52d98973a409bc4241e34e32",
+    "out/reel.mp4": "61e8430d28a514108f620b6f3fcb52ac734f5daa5104eadd9bc9735a08989307",
+    "out/threads_01.jpg": "f4b24ad14011503bce4e37040ab260e02b9ce6b993e8ed0d77f03fe8b0f6f53a",
+    "post.json": "9bff5244a1d77499ccb6277a932857075b5b584d92fce7edddc9b25cfe50a2e3"
+  }
+}
