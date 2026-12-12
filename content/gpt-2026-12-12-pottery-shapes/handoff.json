@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-12-pottery-shapes",
+  "mode": "scheduled",
+  "approved_at": "2026-12-12T12:10:44.850270+09:00",
+  "slot": "2026-12-12 13:00",
+  "source_request_sha256": "6bd8c3dfbb42a73dee2498f1e94096b9d7cc785348b9ab92610ccfab09d29339",
+  "topics": [
+    "네모난 병에 흐르는 한강",
+    "항아리에 뿔이 났어요",
+    "높이 5.5cm 작은 기름병",
+    "의자에 꽃창이 뚫렸어요",
+    "잔에 손잡이가 두 개"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "8ead551a39a30a13f7b6ba64b4b981e15d899a90aa3c97e71b57bb01f8ac0454",
+    "out/slide_02.jpg": "53884bc7e9cc19d7c1c15faa80d2292e524a800dd72fd6e2b42d2c6807e6b98b",
+    "out/slide_03.jpg": "232f155f13ad0ad58d0bd4dcf1bc96f52c6a40dfa4ffbf5056cb2585e6f4c390",
+    "out/slide_04.jpg": "c66c90585c66c4d79fb6cd5116795c9ea7e8805ce11817aca47902b438508630",
+    "out/slide_05.jpg": "76724cef9f86746e19affc5cb34e3a400900a05829c0f21899eddf172c0fa776",
+    "out/caption.txt": "603ddea050403908a80b5933d6eb298775cbae68a0fd4503e0a7157a24f3ab98",
+    "out/reel.mp4": "14cb5b6ffda17947882f04f85d16a3edf4acab46c4abbd068c8d0b4122ac4566",
+    "out/threads_01.jpg": "65bd5916207773008aa56472fba3974573d1b9a393f5deed0f2bf309678efd46",
+    "post.json": "238919ce719ea0dc1c327f1d92651fa3f2f4c18fa3128dc2099698be9aa2a2f3"
+  }
+}

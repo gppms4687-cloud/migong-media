@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-12 13:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "네모난 흰 병의 정면과 푸른 산수 그림 상세."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "갈색 항아리 전체와 위로 휜 왼쪽 손잡이 상세."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "납작한 청자 기름병과 어깨에 새긴 둥근 무늬 상세."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "청자 의자 파편 전체와 고리 사이로 뚫린 틈 상세."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "뚜껑과 굽이 있는 검은 잔 전체와 옆 손잡이 상세."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "항아리에 웬 뿔이 달렸을까요?",
+    "summary": "무료 온라인 소장품 다섯 점에서 한강 그림, 뿔 손잡이, 작은 기름병, 의자의 구멍, 굽다리잔의 고리를 아이와 찾아봐요.",
+    "cta": "👉 다음 미술 놀이에 저장해요",
+    "hashtags": [
+      "#아이와미술관",
+      "#집콕놀이",
+      "#한국도자기",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-12-pottery-shapes",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "왼쪽에는 목이 넓은 토기 항아리 전체와 양옆으로 솟은 손잡이, 오른쪽에는 소뿔처럼 위로 휜 손잡이의 확대 모습이 보인다.",
+    "product_verified": false,
+    "body": "항아리 양쪽에 뿔이 난 거 보셨어요?\n끝이 위로 살짝 휜 게 소뿔 모양 손잡이래요.\n아이랑 검지 두 개 세워 보면 우리도 금세 소 한 마리 🐮",
+    "reply": ""
+  }
+}
