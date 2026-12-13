@@ -100,20 +100,25 @@ def reel(post, folder, target):
                 "-crf","21","-map_metadata","-1",str(root/f"{n}.mp4")],check=True)
         (root/"list").write_text("".join(f"file '{n}.mp4'\n" for n in range(len(scenes))))
         cmd = base+["-f","concat","-safe","1","-i",str(root/"list")]
-        if not cfg.get("narration") and cfg.get("auto_voice", True):
-            from .voice import synthesize
-            lines=cfg.get("voice_lines",[scene[1] for scene in scenes])
-            need(isinstance(lines,list) and len(lines)==len(scenes),"장면별 대본 수 확인")
-            voice_path=root/"ko-f3.wav"
-            synthesize(lines,seconds,voice_path)
-            cmd += ["-i",str(voice_path),"-map","0:v","-map","1:a:0","-c:a","aac","-ar","48000","-b:a","128k"]
-        if cfg.get("narration"):
-            voice = str(folder/cfg["narration"])
-            duration = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration",
-                "-of","csv=p=0",voice]))
-            need(0 < duration <= seconds*len(scenes),"내레이션 길이 확인")
-            cmd += ["-i",voice,"-map","0:v","-map","1:a:0","-c:a","aac"]
+        # 음성 금지(2026-12-13): narration/auto_voice 설정이 있어도 음성을 넣지 않는다.
+        # 무료 배경음악 풀에서 무작위 선택해 낮은 볼륨으로 넣고, 실패하면 무음 폴백.
+        total = seconds*len(scenes)
+        try:
+            from .music import write_music_bed
+            bed = root/"music.wav"
+            info = write_music_bed(bed, total, seed=post.get("series") or str(target))
+            cmd += ["-i",str(bed),"-map","0:v","-map","1:a:0","-c:a","aac","-ar","48000","-b:a","128k"]
+        except Exception:
+            info = {"track": None, "license": None, "voice": False, "fallback": "silent"}
+            cmd += ["-f","lavfi","-t",str(total),"-i","anullsrc=channel_layout=stereo:sample_rate=48000",
+                    "-map","0:v","-map","1:a:0","-c:a","aac","-ar","48000","-b:a","128k"]
         subprocess.run(cmd+["-c:v","copy","-map_metadata","-1","-movflags","+faststart",str(target)],check=True)
+        # 묶음 검수용 곡·라이선스 기록 (공개 게시 파일이 아님)
+        try:
+            import json
+            Path(str(target)+".music.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
+        except Exception:
+            pass
 
 
 def inventory_sheet(plan, folder, out):

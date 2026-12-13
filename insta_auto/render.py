@@ -4,7 +4,7 @@
 - 표지: 실제 사진을 크게 보여주고 아래 흰 영역에 제목을 둔다.
 - 본문: 사진 카드(큰 사진+소제목+설명+출처) 또는 텍스트 카드.
 - 모든 글자는 SAFE_MARGIN_PX(기본 64px, 규칙상 최소 5px) 안쪽에만 그린다.
-- 릴스: 흰 바탕에 슬라이드와 '01 · 소제목' 자막, 무음 AAC 트랙 포함.
+- 릴스: 흰 바탕에 슬라이드와 '01 · 소제목' 자막, 음성 없이 무료 배경음악(CC0 코드 패드) 포함.
 """
 from __future__ import annotations
 
@@ -218,8 +218,13 @@ def reel_frame(slide_img: Image.Image, subtitle: str | None) -> Image.Image:
     return frame.convert("RGB")
 
 
-def render_reel(slide_paths: list[Path], subtitles: list[str | None], out: Path, sec_per_slide: float = 3.0) -> Path:
-    """슬라이드 이미지 + 번호 자막으로 MP4 생성. H.264/AAC, 30fps, faststart (인스타 릴스 권장 사양)."""
+def render_reel(slide_paths: list[Path], subtitles: list[str | None], out: Path, sec_per_slide: float = 3.0,
+                seed: str | None = None, music_info: dict | None = None) -> Path:
+    """슬라이드 이미지 + 번호 자막으로 MP4 생성. H.264/AAC, 30fps, faststart.
+
+    음성은 넣지 않는다. 무료 배경음악 풀에서 seed로 무작위 선택해 낮은 볼륨으로
+    넣고, music_info dict가 주어지면 곡·라이선스를 기록한다. 실패하면 무음 폴백.
+    """
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         frames = []
@@ -231,7 +236,17 @@ def render_reel(slide_paths: list[Path], subtitles: list[str | None], out: Path,
         for fp in frames:
             cmd += ["-loop", "1", "-t", str(sec_per_slide), "-framerate", "30", "-i", str(fp)]
         total = sec_per_slide * len(frames)
-        cmd += ["-f", "lavfi", "-t", str(total), "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"]
+        try:
+            from .music import write_music_bed
+            bed = Path(tmp) / "music.wav"
+            info = write_music_bed(bed, total, seed=seed or out.stem)
+            if music_info is not None:
+                music_info.update(info)
+            cmd += ["-i", str(bed)]
+        except Exception:
+            if music_info is not None:
+                music_info.update({"track": None, "license": None, "voice": False, "fallback": "silent"})
+            cmd += ["-f", "lavfi", "-t", str(total), "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"]
         n = len(frames)
         chain = "".join(f"[{i}:v]" for i in range(n)) + f"concat=n={n}:v=1:a=0,format=yuv420p[v]"
         cmd += [
