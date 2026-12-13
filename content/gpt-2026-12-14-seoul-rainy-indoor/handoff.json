@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-14-seoul-rainy-indoor",
+  "mode": "scheduled",
+  "approved_at": "2026-12-14T08:12:13.539705+09:00",
+  "slot": "2026-12-14 09:00",
+  "source_request_sha256": "ab5d97567528d7bbbd18c7d381b6c4410e61816aa1ad302bd5d5b75b8c9c8ed1",
+  "topics": [
+    "국립중앙박물관 어린이박물관",
+    "씨라이프 코엑스 아쿠아리움",
+    "대한민국역사박물관",
+    "국립민속박물관 어린이박물관",
+    "롯데월드 어드벤처"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "115e4f35ca822a57678fb3fd1cc74366d401d6148a63e33010228f94cb072707",
+    "out/slide_02.jpg": "f4a8c39808c60405566ca478f25684ff4a2481153d6113338ae9ca020c5b4d15",
+    "out/slide_03.jpg": "c9d970536fd13ced8f97c3d4988710b570bf658a2050ea9d1f0db69a0052400f",
+    "out/slide_04.jpg": "47dee4aaa085770a72e875ecdcd4d245d962c81c6642292151541c7bce3746cc",
+    "out/slide_05.jpg": "f06492d106664afd7d8b8655c3eb1379d73ec176489733b6956c6463f7d5752a",
+    "out/caption.txt": "425a68b626f96eef9c9489ad0e9c40fca4f4578f13635e0f5a2590c16e9b469e",
+    "out/reel.mp4": "ed955338411d29dcefb19e8d18e1cf0a7d732f643646060658158e0a38b58390",
+    "out/threads_01.jpg": "a1aced594dacc2d55074072239b6216e6cf0b58d94214e3d1ec042af33681f6b",
+    "post.json": "56603a0618df3b1eca5268bed0c5a536e2dde94e3e9d475a5b8e812cb6a2ca52"
+  }
+}

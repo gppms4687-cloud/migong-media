@@ -1,0 +1,69 @@
+{
+  "slot": "2026-12-14 09:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "연못과 정자 너머로 국립중앙박물관 본관이 보입니다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "코엑스 아쿠아리움 해저터널의 상어가 수조 바닥에 누워 있습니다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "태극기와 흰색 외벽이 보이는 대한민국역사박물관 전경입니다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "국립민속박물관 어린이박물관 쪽의 정원과 건물, 조형물이 보입니다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "롯데월드 실내 조명과 놀이시설 아래로 아이스링크가 내려다보입니다."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "우산에 유아차까지, 비 오는 날 어디로 갈까요? ☔",
+    "summary": "국립중앙박물관 어린이박물관은 12월 15일부터 회차 시작 후 20분 안에 입장해야 예약이 유지돼요. 14일까지는 30분이에요.\n코엑스 아쿠아리움에 보호자와 가는 36개월 미만 아기는 나이 증빙을 챙기세요. 단체는 무료입장 대상에서 빠져요. 🐠\n광화문에선 역사박물관의 옛 식탁을, 국립민속박물관에선 도깨비 전시를 만날 수 있어요. 잠실 롯데월드에서 비를 피하려면 실내 어드벤처 쪽이에요.",
+    "cta": "👉 비 오는 날 꺼내 보게 저장해 주세요",
+    "hashtags": [
+      "#서울실내나들이",
+      "#아이와가볼만한곳",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-14-seoul-rainy-indoor",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "연못 건너 국립중앙박물관 전경 아래에 어린이박물관의 회차 시작 후 입장 기한이 표시되어 있어요. 12월 14일까지는 30분, 15일부터는 20분이에요.",
+    "product_verified": false,
+    "body": "아이 우비 벗기다 예약 시간 훌쩍 지난 적 있나요? ☔\n국립중앙박물관 어린이박물관은 12월 14일까지 회차 시작 후 30분 안에 들어가야 해요.\n15일부터는 20분. 같은 회차를 예약해도 입장 여유가 딱 10분 줄어요.",
+    "reply": ""
+  }
+}
