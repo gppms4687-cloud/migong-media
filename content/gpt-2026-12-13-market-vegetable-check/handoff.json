@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-13-market-vegetable-check",
+  "mode": "scheduled",
+  "approved_at": "2026-12-13T20:11:33.854651+09:00",
+  "slot": "2026-12-13 21:00",
+  "source_request_sha256": "ce144b6af5da1a9dd2be1e67dfc72dda2fb3269e2f0627a1839779618448774a",
+  "topics": [
+    "당근은 색과 단단함부터",
+    "적양배추는 들어 보세요",
+    "주키니는 작을 때 부드러워요",
+    "가지는 꼭지도 살펴요",
+    "양송이는 보송한 걸로"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "32c6c0e09eefbed568c50b04668c5038e0e5139e49d3fcf9140e601e11196eca",
+    "out/slide_02.jpg": "af1488431d80298033a925f9716ecd7f82bbc3d2008a873214f545fe98ecdf5d",
+    "out/slide_03.jpg": "a463d40b9ebb62daf00133b042c83ef531966125f10feb12ec09f83fac2e2ee0",
+    "out/slide_04.jpg": "a280641d5d1fa1f5d509754b18e62d4c2ccd2cc8e60fb32e2dc7e8770bc6e98a",
+    "out/slide_05.jpg": "8d07ae2e2a34783cc8b8726302a8ad44b78d33f0fad511634f0aa0c284fcabb7",
+    "out/caption.txt": "865366994b50e67997151075746720cd9dcf859c19ed435bc46f3fac94ad8441",
+    "out/reel.mp4": "07d84017f618af67dfa69baff6ad7fa4b55697fc2ef2529c843f5d54f998ba85",
+    "out/threads_01.jpg": "3431ae75b9ff2e2614fc10fe217f6d246274b5d1a8ad3fc19f81dd23111c05f3",
+    "post.json": "5c8f522bcc4d12f2f27f2a94c04821166f454ee8196f094bb78c5e8f17f65816"
+  }
+}

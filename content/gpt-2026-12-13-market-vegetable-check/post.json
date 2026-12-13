@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-13 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "주황빛 통당근의 옆면"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "잎맥이 드러난 보라색 적양배추"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "짙은 초록색 주키니 한 개"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "길고 가느다란 보라색 가지와 꼭지"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "연갈색 양송이의 둥근 갓과 짧은 자루"
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "아이 반찬거리, 같은 크기라면 뭘 담을까요? 🥕",
+    "summary": "적양배추는 잎이 촘촘하고 묵직한 것, 볶음용 주키니는 작고 단단한 것이 좋아요. 양송이는 보송한 걸 골라 집에서 종이봉투에 넣어 냉장해요.",
+    "cta": "👉 다음 장보기에 쓰도록 저장해요",
+    "hashtags": [
+      "#장보기",
+      "#반찬거리",
+      "#채소고르기",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-13-market-vegetable-check",
+    "mode": "scheduled"
+  },
+  "editorial_category": "유아식",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "갈색 양송이 한 개를 갓 아래쪽에서 본 모습과 옆에 자루를 확대한 사진.",
+    "product_verified": false,
+    "body": "양송이 사 온 날, 봉투를 꽉 닫아 두세요?\n물기가 차기 쉬워서 종이봉투처럼 바람이 통하는 용기에 넣어 냉장하면 좋아요.\n씻는 건 볶음팬 꺼낼 때 해도 되겠어요 🍄",
+    "reply": ""
+  }
+}
