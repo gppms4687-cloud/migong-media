@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-13 13:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "파란 하늘을 가로질러 흰 실처럼 휘어진 여러 갈래의 권운."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "나무 위 푸른 하늘에 작은 흰 구름 알갱이가 빽빽하게 모여 있다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "푸른 하늘 한가운데 윗면이 볼록하고 밑면이 납작한 흰 적운."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "어두운 언덕 위로 회색 층운이 낮고 넓게 펼쳐져 있다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "검은 나무 너머로 짙은 구름 기둥과 밝은 가장자리가 솟아 있다."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "하늘을 볼까요? 🍀",
+    "summary": "산책길에 아이가 고른 구름 하나를 같이 봐요. ☁️ 깃털처럼 가는 선, 작은 물결, 솜뭉치의 납작한 밑면까지. 비 오는 날에는 창가에서 사진 속 구름과 비교해 봐요.",
+    "cta": "👉 다음 산책을 위해 저장해요",
+    "hashtags": [
+      "#아이와산책",
+      "#구름관찰",
+      "#무료나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-13-cloud-walk",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "위에는 푸른 하늘에 떠 있는 흰 뭉게구름 전체, 아래에는 평평해 보이는 구름 밑면을 확대한 사진.",
+    "product_verified": false,
+    "body": "뭉게구름 그릴 때 아래도 동글동글하게 그리세요? ☁️\n사진을 보니 위는 빵처럼 부풀었는데 밑에는 반듯한 선이 보여요.\n다음 산책에선 아이랑 구름 바닥부터 찾아보려고요.",
+    "reply": ""
+  }
+}
