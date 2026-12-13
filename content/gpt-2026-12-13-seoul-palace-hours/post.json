@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-13 17:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "경복궁 돌담 앞, 높은 받침대 위에 앉은 돌짐승의 옆모습."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "창덕궁의 초록 창살과 붉은 기둥이 있는 전각 옆길. 낮은 돌담 너머로 나무가 보인다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "덕수궁 돌마당 건너 나무 사이로 보이는 전각의 정면과 돌계단."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "눈이 얇게 덮인 잔디밭 옆 산책로 너머로 보이는 창경궁 대온실의 유리 벽과 지붕."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "경희궁의 넓은 돌마당과 정면의 전각, 양쪽으로 길게 이어진 회랑."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "낮잠 깨고 가면 궁궐 문이 열려 있을까요? ✨",
+    "summary": "12월 일반 관람 기준이에요. 경복궁은 오후 4시, 창덕궁 전각은 4시 반에 입장이 끝나요. 덕수궁과 창경궁은 저녁 8시까지 들어갈 수 있지만, 창경궁 대온실 안은 2월 28일까지 오후 5시 반에 닫아요. 경희궁은 보호자까지 무료예요. 🏯\n경복궁은 화요일, 나머지 네 곳은 월요일이 정기 휴일이에요. 궁능유적본부 관할 4개 궁은 정기 휴일이 공휴일과 겹치면 다음 첫 비공휴일에 쉬어요. 무료 대상은 증빙을 챙기고 방문일 공지도 확인해 주세요.",
+    "cta": "👉 다음 궁궐 나들이를 위해 저장해요",
+    "hashtags": [
+      "#아이와서울",
+      "#서울궁궐",
+      "#주말나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-13-seoul-palace-hours",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "위에는 경희궁 흥화문과 문 앞 화분이, 아래에는 전각 안의 어좌와 뒤쪽 병풍이 보인다.",
+    "product_verified": false,
+    "body": "아이랑 궁궐 한 바퀴만 돌고 싶은데 어른 표도 사야 하나요? 🏯\n경희궁은 보호자도 무료예요. 오후 6시에 닫고 월요일엔 쉬어요.\n간식은 궁 밖에서 먹고 들어가면 되겠어요.",
+    "reply": ""
+  }
+}

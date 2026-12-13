@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-13-seoul-palace-hours",
+  "mode": "scheduled",
+  "approved_at": "2026-12-13T16:14:59.960027+09:00",
+  "slot": "2026-12-13 17:00",
+  "source_request_sha256": "6f219009644d5af688382584c2ac84fe79cf8d532890f99cf971db1f3bf5fd6c",
+  "topics": [
+    "경복궁은 오후 4시까지 입장",
+    "창덕궁은 전각과 후원을 따로",
+    "덕수궁은 저녁 산책도 가능해요",
+    "창경궁 대온실은 오후 5시 반까지",
+    "경희궁은 어른도 아이도 무료"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "a405bfb2b2aa39a391315a77f373adeb0b22c1e77006c80110a99397c034a2b2",
+    "out/slide_02.jpg": "3f52f27f970f2fb81ddd29a001175b125e7e0fccf0a95098122868ca7dc2b6e4",
+    "out/slide_03.jpg": "8ec1f5dbf922e9488fa59fe6799268a3b8878f1515fc069611d12695a6bf2270",
+    "out/slide_04.jpg": "6302818311c19678a0da1a50aa7b7102d2fd25ae5539dbdc8ce3a1ce718f34e6",
+    "out/slide_05.jpg": "983f42ca51cfbde1cdd04613bdbceb8504f15edf0c94390a9eeacd64398fe51b",
+    "out/caption.txt": "b68e27473fcbb16d6cab3dbe58f3a78a992800e711eadc059072c81c29bcfe5e",
+    "out/reel.mp4": "94aa78cdd5f4ee125f198cb87e3900ec75e5683955129d8f3aef4ef569fcb45d",
+    "out/threads_01.jpg": "bcc0b61ae5cccc0adc2c133a1207944bc79d16f73fc13db392bb238f86240194",
+    "post.json": "e76bd219aa577a40a830259cf3ace54a92ea48127d349176824107e0e224e174"
+  }
+}
