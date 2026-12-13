@@ -280,6 +280,8 @@
   },
   "gpt-2026-12-14-fruit-ripeness": {
     "_ig_carousel_container": "18083002064460288",
-    "_ig_carousel_publish_pending": "18083002064460288"
+    "ig_carousel": "18078056846505690",
+    "_ig_reel_container": "18083002199460288",
+    "_ig_reel_publish_pending": "18083002199460288"
   }
 }
