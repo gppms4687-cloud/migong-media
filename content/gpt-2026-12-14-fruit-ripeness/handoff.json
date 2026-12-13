@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-14-fruit-ripeness",
+  "mode": "scheduled",
+  "approved_at": "2026-12-14T00:07:21.632047+09:00",
+  "slot": "2026-12-14 01:00",
+  "source_request_sha256": "6c9c596cb1f0296a8858edd051a763df6be66c85239b9ea440813d3b06c9b0c0",
+  "topics": [
+    "딸기는 끝까지 빨간 걸로",
+    "체리는 노란빛도 괜찮아요",
+    "블랙베리는 팩 바닥도 봐요",
+    "복숭아는 멍부터 확인해요",
+    "자두는 손끝으로 살짝"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "6da6188af2975771d80d3f5b96ccebeccdd65a661e0bd9d47ae2b4eaf9e83edc",
+    "out/slide_02.jpg": "783b2d3cc57aadae76ee2fd350d42e781fa00817afa6f4ecaa00e6b9f55b3c07",
+    "out/slide_03.jpg": "632c8adfe51e835a624212ca9676b5ebcda0e8894c351d0d3a0eaa199a6d52c5",
+    "out/slide_04.jpg": "b076591449a02d29a3f9b884e7b56ae82dfd502b3329c07cc3c5e9eb89bd4631",
+    "out/slide_05.jpg": "940857ae38bcc209840f6aad7b915cee9e7a674ed2bfb250c2a7918aef09bc63",
+    "out/caption.txt": "ab856caa97a18b76c16cbe3bda19006353a3491395482d7cadfc2539517bfe08",
+    "out/reel.mp4": "3cbdd6f7f09ca69f1ea68a92c53c0e9889e1fbbea1065011157dc0dd41d69953",
+    "out/threads_01.jpg": "c606314ec30d17b17315a7238659e3e7e7a0a0215a7e301b023277cf51104b14",
+    "post.json": "54d5baf2b241f4b087448f60d5eca123b28022a8dbb01e3de0c6a1776b685127"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-14 01:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "빨간 딸기 표면에 노란 씨가 촘촘히 박혀 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "크림색 바탕에 붉은 반점이 번진 레이니어 체리예요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "짙은 빛의 블랙베리에 둥근 알갱이가 모여 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "복숭아 옆면에 넓고 어두운 손상 부위가 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "짙은 남보라색 자두의 긴 타원형 옆면이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "딸기는 클수록 더 달까요? 🫧",
+    "summary": "작은 딸기도 달 수 있어요 🍓 크기보다 끝까지 고르게 빨갛고 단단한지 살펴보세요. 체리는 노란 바탕에 붉은빛이 도는 품종도 있어요. 블랙베리는 팩 바닥, 복숭아는 멍, 자두는 탄력을 보면 고르기 한결 쉬워요.",
+    "cta": "👉 과일 고를 때 보도록 저장해요",
+    "hashtags": [
+      "#과일고르는법",
+      "#아이간식",
+      "#과일장보기",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-14-fruit-ripeness",
+    "mode": "scheduled"
+  },
+  "editorial_category": "생활정보",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "왼쪽은 짙은 빨간 체리, 오른쪽은 노란 바탕에 붉은빛이 도는 레이니어 체리로, 두 과일의 껍질 색이 나란히 보여요.",
+    "product_verified": false,
+    "body": "체리는 꼭 짙은 빨강이어야 잘 익은 걸까요? 🍒\n단맛이 나는 체리 중에는 노란 바탕에 붉은빛이 도는 품종도 있어요.\n집에 두어도 더 익지 않으니, 고를 때 통통하고 윤기가 나는지 봐요.",
+    "reply": ""
+  }
+}
