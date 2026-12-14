@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-14-seoul-park-walks",
+  "mode": "scheduled",
+  "approved_at": "2026-12-14T16:03:09.132950+09:00",
+  "slot": "2026-12-14 17:00",
+  "source_request_sha256": "8a228a1d21b58925599441d3d9437bd112f5bb8b826d5390d570d623cf6257ff",
+  "topics": [
+    "선유도공원, 기저귀 갈 곳은 어디?",
+    "서울숲, 겨울엔 어디까지 걸을까?",
+    "경의선숲길, 한 구간만 걸어요",
+    "북서울꿈의숲, 연못에서 쉬어요",
+    "올림픽공원, 나홀로나무 찾기"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "605b6cec522c52359033bd240731a259a57d798bea50c891c7d84801c608242e",
+    "out/slide_02.jpg": "b059230395e099b937438e3fb2d49d82f2eba1c2e965ac68af7ef76b63d58b12",
+    "out/slide_03.jpg": "31004b7edb5731e1d606f0f4393aff089fcd2c7ce075879a6b11f7f1fd400a1d",
+    "out/slide_04.jpg": "d46e469bb096d80ad6eedfa69b0b28571dbf52dca61795491b9a1d19925b6f95",
+    "out/slide_05.jpg": "b0147327a9b3364822076a14763ebf3652a96c66df8eee25c2a5339220a525ad",
+    "out/caption.txt": "53dc9d31a3d66601b440e92af86177513b000dc5480ebd34bbc7ef49761fd588",
+    "out/reel.mp4": "3fd39dec65c42dd26d61d89fef22267749381d7049658e55eccb431bd24921d1",
+    "out/threads_01.jpg": "fbdb0aded0eb9c529354e1903fbaaa3d81a44ea947ac7d0b4aaf5d0db082f763",
+    "post.json": "606b4ad11af07fc2950ecb701ca6c58a97721ded54c432749b15464b2ef36051"
+  }
+}

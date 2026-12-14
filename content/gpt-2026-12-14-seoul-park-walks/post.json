@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-14 17:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "선유도공원에서 초록 나무 사이로 난 나무 데크와 난간이 보여요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "가로등 불빛 아래 서울숲의 곧은 나무와 벤치가 줄지어 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "보도 옆 갈색 표지판에 경의선숲길이라는 글자가 새겨져 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "북서울꿈의숲의 회색 아트센터 앞에 넓은 광장과 초록 언덕이 보여요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "올림픽공원 잔디 언덕에 짙은 초록 나무 한 그루가 서 있어요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "아이랑 공원 갈 때, 돌아올 길부터 보세요? 🌿",
+    "summary": "선유도는 수유실이 오후 6시에 닫혀요. 서울숲 곤충식물원은 겨울엔 오후 3시 반까지 입장하고 월요일엔 쉬어요.\n경의선숲길은 돌아갈 역을 먼저 고르고, 북서울꿈의숲은 월영지 옆에서 한 번 쉬어가요. 올림픽공원 나홀로나무는 안내도 6경이에요.\n서울관광재단의 계절별 자료사진을 사용했어요(공공누리 제1유형).",
+    "cta": "👉 아이랑 갈 공원을 골라 저장해 두세요",
+    "hashtags": [
+      "#아이랑가볼만한곳",
+      "#서울공원",
+      "#가족나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-14-seoul-park-walks",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "올림픽공원 잔디 언덕의 나홀로나무가 나무 액자 안에 보이고, 아래에는 나무줄기와 가지를 확대한 사진이 있어요.",
+    "product_verified": false,
+    "body": "넓은 올림픽공원에서 나무 한 그루, 어떻게 찾을까요? 🌳\n공원 안내도에서 6경을 찾으면 거기가 나홀로나무예요.\n차로 가는 날엔 서2문 쪽을 찍어 두면 되겠어요.\n아이랑 걷는 날엔 이런 단서 하나가 반갑죠.",
+    "reply": ""
+  }
+}
