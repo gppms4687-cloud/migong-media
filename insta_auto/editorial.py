@@ -31,13 +31,32 @@ def check_prices(plan, day):
         need(day - timedelta(days=1) <= date.fromisoformat(x["checked"]) <= day, "가격 확인일 확인")
 
 
+def check_photo_policy(plan):
+    """An actual product match is a separate decision from permission to reuse."""
+    if plan.get("photo_policy") != "actual_product":
+        need(plan.get("rights") is True, "검수 미완료 rights")
+        return
+    need("rights" in plan and plan["rights"] is None, "상품 사진 재사용 권한은 미확인으로 기록")
+    photos = plan.get("photos")
+    need(isinstance(photos, list) and len(photos) == 5, "각 카드의 상품 사진 기록 필요")
+    for photo in photos:
+        need(isinstance(photo, dict), "상품 사진 기록 확인")
+        source = urlsplit(str(photo.get("source_url", "")))
+        need(source.scheme == "https" and source.hostname, "상품 사진 원문 확인")
+        need(isinstance(photo.get("product_id"), str) and photo["product_id"].strip()
+             and photo.get("product_match") is True, "상품과 사진 일치 확인")
+        need(photo.get("commercial_use") is None and photo.get("license") is None
+             and photo.get("people_allowed") is False, "상품 사진을 허가 확인으로 표시할 수 없음")
+
+
 def review(plan, caption, links, day):
     from insta_auto import privacy
     need(plan["category"] in WEIGHTS, "카테고리 확인")
     privacy.check_text(caption)
     if plan["category"] == "생활정보":
         check_prices(plan, day)
-    for key in ("parent_relevance", "cute_design", "readability", "rights", "motion",
+    check_photo_policy(plan)
+    for key in ("parent_relevance", "cute_design", "readability", "motion",
                 "subtitle_sync", "facts", "single_cta"):
         need(plan.get(key) is True, f"검수 미완료 {key}")
     if plan.get("event_end"):
