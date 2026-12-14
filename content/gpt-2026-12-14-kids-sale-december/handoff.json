@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-14-kids-sale-december",
+  "mode": "immediate",
+  "approved_at": "2026-12-14T16:19:22.696327+09:00",
+  "slot": "2026-12-14 09:00",
+  "source_request_sha256": "13e56351582fae13cf5ed177272cce8b09c6f900abb1ea85a38ddd3c8a2854da",
+  "topics": [
+    "이케아 우주비행사 곰 인형",
+    "이랜드몰 압소바 삐우 오가닉 7부내의",
+    "레고 공식몰 레고 생일 숫자",
+    "이마트몰 뽀로로 달려라 공룡탐험대 2",
+    "SSF샵 세인트제임스 봉봉 쁘띠 맨투맨"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "3c539095effe39bb47310e00fed39833b5c87edf874fcc9cfeb218e733db52f7",
+    "out/slide_02.jpg": "b7657a8bfd99af60ae5da55be1759ad79f03034c0999c4cdd440b5b4c793526f",
+    "out/slide_03.jpg": "08102c0ae95ec445b6bb2722ba48fad7a9dae3306323cbc96d1b88bb36c5c75b",
+    "out/slide_04.jpg": "3ed388cad058f54fb28db7d66298fcb961aba90e2786d74711ca04f98bbc0429",
+    "out/slide_05.jpg": "6a24daac8b327ede8cc41e5e12bf3ac26786c09667547dafa45b989e8dff917d",
+    "out/caption.txt": "5e8886742145c1bee876041e47678df181e4a19abd4a42161d8469db809e560e",
+    "out/reel.mp4": "1b168ccc46e9e95fff3f228ea212b2ddcb1ee916590f5b5c9ec525327db942a2",
+    "post.json": "20b21f6f23313ee5371d2dbde095768162f2b79979104954c4ebacf749673158"
+  }
+}
