@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-16-hotel-baby-bed",
+  "mode": "scheduled",
+  "approved_at": "2026-12-15T21:08:34.726898+09:00",
+  "slot": "2026-12-16 17:00",
+  "source_request_sha256": "9dd81ad62be146c7fbcb9f8f9b8e098a911770c0e4284ca62bfebdab176d5049",
+  "topics": [
+    "엔포드호텔",
+    "노보텔 앰배서더 서울 동대문",
+    "포시즌스 호텔 서울",
+    "거제삼성호텔",
+    "라한셀렉트 경주"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "6d3696b068c1abc7e5e23b6f42a6eb1ee79a56245e75256bfc6817083e972190",
+    "out/slide_02.jpg": "a79d12e4d32225302a448452804a03acc1a013b1f739d5b3808942c0426cda55",
+    "out/slide_03.jpg": "499547196455ce83d0c37006f7a302bcb67a2dadc7474958cbf7796797a08f8b",
+    "out/slide_04.jpg": "f2678d44da93ac6d98a96cde343726dd5a983444cef2a2bedd2372a8060182a4",
+    "out/slide_05.jpg": "fe07b09d4ce8702ad7530bb730dd8663b56dc8af5cf68330129d14c385ff8996",
+    "out/caption.txt": "d5043f250f4b1bad8a4b77ba5b8300dfa6a6809609315742384f0a065942033e",
+    "out/reel.mp4": "fe87a5dfd6904b55b056400ab159612024f921b22873436284bb82110dc088ad",
+    "out/threads_01.jpg": "82d22540e5f695d2ebe598ac0306138744ab5439d4e16eb928411d6b9ba7c1b4",
+    "post.json": "64b210fa222118f598a956f53eb0ddeef30aa13f44598acdbb0eba32c7047d27"
+  }
+}
