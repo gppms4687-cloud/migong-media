@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-16-suwon-indoor-family-guide",
+  "mode": "scheduled",
+  "approved_at": "2026-12-16T00:11:25.628737+09:00",
+  "slot": "2026-12-16 14:00",
+  "source_request_sha256": "51e8265f551d61e5e553745e09d3eda3976b2172908613805bbad871a8cde0cf",
+  "topics": [
+    "수원 별마당, 책장 사이 산책",
+    "광교 수족관, 유모차로 한 바퀴",
+    "용인 어린이박물관, 회차 고르기",
+    "수원 농업관, 땅을 가는 도구",
+    "수원화성, 성벽의 비밀 찾기"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "adb104bbef2dda1f8d92ed8e5d49bdebe8db5b32cf3629f752cb253fb78a3e70",
+    "out/slide_02.jpg": "87f80bcd9ac8ef782680362747fc6f88bd3800a6cea95d5d5fe0ff08915f7102",
+    "out/slide_03.jpg": "6020acaf9dee99bec8b8786e8581cf687f18610197446315ef302850045ef0c1",
+    "out/slide_04.jpg": "cc8cf4fe60b4641c6e149227bac7d676955d0b3e57610341ef08e81fc88e315c",
+    "out/slide_05.jpg": "d4a143f463577f3e62ab0ec2708578370c41a557c14d605bc65bc228d10e9c00",
+    "out/caption.txt": "da83b45664e1446da5046c1c2cfda174acc720bfb0e73ec4472810f2e1b55cf0",
+    "out/reel.mp4": "4e845181f16d15807587a961382d071773e48f13b15d923b8370ddb4b1f5d8b3",
+    "out/threads_01.jpg": "e0f54aaae3b1025d79505c4ae8fb9ebba78983b444d6eee0dee0539c78c81b8a",
+    "post.json": "045b2e87180d9e4535426ba265e92910283c55b010a93b30c6943b91b008c69e"
+  }
+}

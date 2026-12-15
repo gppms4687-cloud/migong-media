@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-16 14:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "별마당도서관 내부의 층층이 이어지는 책장과 천장 장식."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "아쿠아플라넷 광교 자료 사진에 보이는 수조 속 물고기."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "노란 외벽에 경기도어린이박물관 이름과 로고가 붙어 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "농업관 실내에 옛 갈이 농기구가 전시되어 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "넓은 광장 건너편에 수원화성박물관의 원통형 지붕과 유리 출입구가 보여요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "낮잠이 길어진 날, 수원·용인에서 어디 갈까요? 🌿",
+    "summary": "수원 별마당도서관은 밤 열 시까지 열어요. 광교 수족관은 유모차로 들어갈 수 있고, 용인 경기도어린이박물관은 오전과 오후 회차를 나눠요. 도구와 모형을 좋아한다면 수원의 농업관이나 화성축성실도 들러 보세요.",
+    "cta": "👉 다음 나들이에 보게 저장해요",
+    "hashtags": [
+      "#수원아이랑",
+      "#용인아이랑",
+      "#실내나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-16-suwon-indoor-family-guide",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "농업관에 전시된 갈이 농기구를 위쪽에는 전경으로, 아래쪽에는 도구 몸통과 손잡이를 가까이에서 보여주는 사진으로 배치했어요.",
+    "product_verified": false,
+    "body": "밥 먹다가 “쌀은 어디서 와?” 하고 물어본 적 있나요? 🌾\n수원 국립농업박물관에는 옛날에 땅을 갈던 도구가 있어요.\n아이 눈엔 저게 뭘로 보일지 궁금해요.",
+    "reply": ""
+  }
+}
