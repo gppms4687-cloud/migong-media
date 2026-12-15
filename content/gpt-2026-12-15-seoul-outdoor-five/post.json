@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-15 13:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "기와지붕과 흰 담장이 이어지는 북촌의 골목길."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "은빛 곡면 벽 사이로 파란 하늘이 보이는 DDP 외관."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "색색의 등이 걸려 있고 가게 간판이 보이는 이태원 골목."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "초록 나무가 덮인 남산 능선 위로 서울타워가 솟아 있다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "산을 배경으로 푸른 기와와 단청이 보이는 경복궁 궁문."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "오늘 아이랑 서울 어디를 걸을까요? 🌿",
+    "summary": "북촌 골목은 방문 시간이 있고, DDP는 지하철에서 광장까지 이어져요. 이태원에서는 색색의 간판 찾기, 남산에서는 타워 올려다보기! 경복궁은 오늘 쉬니 다음 개방일에 만나요. 📚",
+    "cta": "👉 아이와 걷고 싶은 곳을 저장해 두세요",
+    "hashtags": [
+      "#서울아이랑",
+      "#서울산책",
+      "#아이와나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-15-seoul-outdoor-five",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "나뭇가지 사이로 남산서울타워가 보이고, 어두운 하늘을 배경으로 전망층과 안테나에 조명이 켜져 있어요.",
+    "product_verified": false,
+    "body": "남산 가면 꼭 전망대까지 올라가야 할까요? 🗼\n남산 순환버스에서 내려 타워 아래 팔각정 광장까지만 걸어도 돼요.\n아이랑은 타워 꼭대기 찾아보기만 해도 한참 놀겠어요.",
+    "reply": ""
+  }
+}

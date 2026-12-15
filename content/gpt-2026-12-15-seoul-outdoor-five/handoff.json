@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-15-seoul-outdoor-five",
+  "mode": "scheduled",
+  "approved_at": "2026-12-15T12:11:19.742153+09:00",
+  "slot": "2026-12-15 13:00",
+  "source_request_sha256": "98f10768786ff622fbc1782d29141313121fba225040a29798e9b09e7c88f2d7",
+  "topics": [
+    "북촌은 낮에 걸어요",
+    "DDP는 광장부터",
+    "이태원은 간판 찾기",
+    "남산은 타워 아래까지",
+    "경복궁은 쉬는 날부터"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "ac5debc3e424fb8da02cfdcaede1065605b9f0c003ff13b873f92faf57568e69",
+    "out/slide_02.jpg": "5191a37c5c48a728817f8f22a3c94c9d67d2895075fac03a322c7403ce37927e",
+    "out/slide_03.jpg": "f40666d0ee79bc32191483f8107e967b65e197d2451f7f7585eb3ae94ec29525",
+    "out/slide_04.jpg": "54ac920fce71b449ddb849fef4886396db53e242b71fe812fa02d47bb48e11d7",
+    "out/slide_05.jpg": "06c7b45bb763c694254fd5fa0f6740315b42be06b6241f18f2bb6ea1c673e12b",
+    "out/caption.txt": "748e69b961e3ad23ca7979249f66fef135e6aaf13a7619bfa2213eb0d907219f",
+    "out/reel.mp4": "783440ea9c2f882ed1c0b43255ffbca413f2a3fdb7b053aeff9b3ff73cbf8501",
+    "out/threads_01.jpg": "db06ccc554af06cb447a66f1df1c63980d77aae85eadc8db9d33b1096813d1ec",
+    "post.json": "814361e4db48a8eb5bfec54c3697a393227514e3d3e9f90ad4661d97153f0102"
+  }
+}
