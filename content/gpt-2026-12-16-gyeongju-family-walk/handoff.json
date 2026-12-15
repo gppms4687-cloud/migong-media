@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-16-gyeongju-family-walk",
+  "mode": "scheduled",
+  "approved_at": "2026-12-15T21:08:33.928825+09:00",
+  "slot": "2026-12-16 21:00",
+  "source_request_sha256": "253e3e5b967e44fc31bb62535fd15f7bee2198f4f4a9769e21b3bcd3cc149c3c",
+  "topics": [
+    "첨성대에서 돌탑 올려다보기",
+    "계림 돌담 따라 숲 걷기",
+    "월정교를 건너 문루 보기",
+    "황룡사역사문화관 실내 관람",
+    "교촌마을에서 한옥 마당 보기"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "45862866f6961a8e8eb751c976b5be68450438147a4b2e8f22dbbc591837aa8d",
+    "out/slide_02.jpg": "8791caa3f17d64d18c588a02a275c7ba4954b67ad99e6eaad6cb09392bca2048",
+    "out/slide_03.jpg": "fcdf0e9f9d2cedecdc86f200ac429351f26311714fe06d8379c94aab5a592541",
+    "out/slide_04.jpg": "90b90ad396ce9006782d03ac5218ee912eee03be815142bbf4312daf38196da0",
+    "out/slide_05.jpg": "41201dad23d46b1e0f8fafa804337cd73e184300787d23671fc987aa6087fe23",
+    "out/caption.txt": "bb53ba4ad276ad9192cbd92b248b880ba938bc3be535bd6756f1c02486501a7e",
+    "out/reel.mp4": "881430324fea13619c41b16d16358dfb1c8643fb30aa237c23540b3eef1d49be",
+    "out/threads_01.jpg": "42e60717a37e53fce840fac426e2a1d1b995b3819b988d342312ea3840922a54",
+    "post.json": "accc3df5d828353c2fc15dc1fc7f46cd50eac781ca08ee14c44c932cddde40f1"
+  }
+}

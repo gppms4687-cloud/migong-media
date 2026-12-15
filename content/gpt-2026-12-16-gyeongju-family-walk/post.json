@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-16 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "푸른 하늘을 배경으로 첨성대의 돌단과 네모난 창이 보여요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "큰 나무 그늘 아래 돌담과 기와문이 이어지는 계림."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "남천을 건너는 긴 월정교 다리와 양 끝의 문루."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "황룡사역사문화관의 유리 외벽과 기와지붕이 이어지는 건물 전경."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "교촌마을 최부자댁 안채의 기와와 마당 장독대, 벽돌 굴뚝."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "경주에서 아이랑 어디를 걸을까요? 🌿",
+    "summary": "첨성대와 계림, 월정교는 무료로 걸을 수 있고 황룡사역사문화관은 추운 날 실내로 들르기 좋아요. 교촌마을까지 한옥 마당을 천천히 봐요. 2026.12.15 경주시 문화관광 안내 기준이에요 🙏\n댓글에 '경주'라고 남겨 주세요 💬 여러분은 어디부터 가보실래요? 🥰",
+    "cta": "👉 경주 나들이 전에 저장해 주세요",
+    "hashtags": [
+      "#경주여행",
+      "#아이와경주",
+      "#경주나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-16-gyeongju-family-walk",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "첨성대와 계림 사진이 나란히 있는 이미지.",
+    "product_verified": false,
+    "body": "경주에서 아이랑 걸을 곳, 무료인 곳이 많아요 🌿\n첨성대는 동절기에도 밤 9시까지, 월정교는 밤 10시까지 봐요.\n추운 날엔 황룡사역사문화관 실내 한 곳을 끼워 넣으면 좋아요.\n여러분은 경주 어디부터 가세요?",
+    "reply": ""
+  }
+}
