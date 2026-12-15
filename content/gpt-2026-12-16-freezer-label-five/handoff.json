@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-16-freezer-label-five",
+  "mode": "scheduled",
+  "approved_at": "2026-12-15T21:08:33.243280+09:00",
+  "slot": "2026-12-16 11:00",
+  "source_request_sha256": "2e8b8c371013606c7f615629eb689cf36fed17f0d7c22b0208007e2138d687a8",
+  "topics": [
+    "라벨 네 칸으로 적어요",
+    "한 번 먹을 만큼 나눠요",
+    "보관 기간도 같이 적어요",
+    "해동은 냉장실·전자레인지",
+    "냉장은 5℃ 이하로 짧게"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "5adc5103a18ea9d9c498d701718e82d61ce6885b084c327f2374a6e1b567307e",
+    "out/slide_02.jpg": "210a59feb7eea8f3c5a752bd480c50c953cd72b7558c5e1a2298f82789e7e419",
+    "out/slide_03.jpg": "47b61e883d403f7babc2132daf23d569a5eb36fe577a39cd21dd4e126621a33b",
+    "out/slide_04.jpg": "fad1e29e13886c69dca5bd59146d38b17e1cda72701eb8ce9c33d0c5c167e0af",
+    "out/slide_05.jpg": "70c74841b2bdd1eb34b561385a2975f9c3304e82d6f6fc84618ba09d932dcb48",
+    "out/caption.txt": "b461ac81eee2fd8900c58dad87c032b3a33f642b60158e94946c24b4ad067c7b",
+    "out/reel.mp4": "00d83120744d9186b49f6c5af6420cbf2cc227f934aa366d8772eed6b9c11622",
+    "out/threads_01.jpg": "d80641623c233bc70fd5f3bfb5ba34a96bb52f1390f28677c94c0a41b40b0c1c",
+    "post.json": "265d88aa2213826291e4efbec8fe67b93c7182473ac923ef348610866f45a1d8"
+  }
+}
