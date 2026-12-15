@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-16-busan-indoor-course",
+  "mode": "scheduled",
+  "approved_at": "2026-12-15T21:08:32.337359+09:00",
+  "slot": "2026-12-17 04:00",
+  "source_request_sha256": "2270587d3a9b3877ad7c8f4e9a1af8772e61d3505ba2c2cdab122bb9ed047335",
+  "topics": [
+    "국립해양박물관",
+    "국립부산과학관",
+    "씨라이프 부산아쿠아리움",
+    "부산박물관",
+    "부산해양자연사박물관"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "c9c6e0770c0bf500cfeae6cfde1b942190a829c50102ba8c0fdf2e1e34862835",
+    "out/slide_02.jpg": "abece2ff92a996a1c87a2398fe149ad3883f66707e4483e32d2c4c1284aad275",
+    "out/slide_03.jpg": "6c553cff6ff795d6f79cec3f565ba23c4bea73e35c2ffe6038de1c597c0cad52",
+    "out/slide_04.jpg": "fd6e2bf8c40ede78cce491792cc94e8c292bee9c18309cc2837b332afd1118d8",
+    "out/slide_05.jpg": "2c64466721ddacdae777a16c6566f575e0cf3a89ca28a720075ebff2fb486f88",
+    "out/caption.txt": "2a792c88ed94d108a0751fe74c13b20f02d68374a018f89fb98d201dc39ca946",
+    "out/reel.mp4": "81b299c4f682c97da76880cc7a6c4d72eee86cef5520015c54d1cb8424eb00c0",
+    "out/threads_01.jpg": "6930bb8132644348807779b9a7f238b13cbfdcdf22803609898e8797d173390d",
+    "post.json": "33728b0a49bc96ac8fc0caa4253fb4599eb35a4bb4f36367821c696064e9c5b8"
+  }
+}
