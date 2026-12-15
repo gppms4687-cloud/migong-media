@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-15-seoul-library-baby",
+  "mode": "scheduled",
+  "approved_at": "2026-12-14T22:02:30.364729+09:00",
+  "slot": "2026-12-16 04:00",
+  "source_request_sha256": "cf535ba92200f424d8ad3c28eae49ed4689c1451d2377e1db1e61e1e226ea9aa",
+  "topics": [
+    "서울도서관 (중구)",
+    "강동도서관 (강동구)",
+    "강남도서관 (강남구)",
+    "송파위례도서관 (송파구)",
+    "용두어린이영어도서관"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "8921aa2a87bd1904345fc72b83722f2fe8aeb2e0bba39df8837751a40419b061",
+    "out/slide_02.jpg": "d2e6e1e62d61824a6b322eb7f68c820be620ecbcc76a72834380f444dc70396f",
+    "out/slide_03.jpg": "b086923b312af0c4cbb0d9f70ae4e6a9715946eaa565516a641e64bab2bb1a96",
+    "out/slide_04.jpg": "43920eac80022f115efa3600eb5020fd72686119f6776a65459e6e20b8ec01ca",
+    "out/slide_05.jpg": "fbda60e380622fcd0f6a3f73b302480f0a5de8d731245fb0054c465e295bdcb9",
+    "out/caption.txt": "ee71de4f151e108dbd8bf2dbcb03a09bb3dfc32b61fbdc0769eba2da5589b140",
+    "out/reel.mp4": "e73f4ce2b493154f889105c9e09aa53eb387dc8e313bed38f7378af6aa5d55bb",
+    "out/threads_01.jpg": "685464a59ace8c7809ffe30213e90b8b6c01f91dfab782061243d013addabc8d",
+    "post.json": "da6041f03a3c12543bf9bb20844518a2b00023dd379c96d6f02da84ef365ab95"
+  }
+}

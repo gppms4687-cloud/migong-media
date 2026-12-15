@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-16 04:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "서울도서관, 아기랑 가기 좋은 서울 도서관"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "강동도서관, 어린이실과 수유실 있는 서울 도서관"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "강남도서관, 어린이실 있는 서울 도서관"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "송파위례도서관, 어린이자료실 있는 서울 도서관"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "용두어린이영어도서관, 유아열람실 있는 서울 도서관"
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "조용한 도서관, 아기랑 가도 될까요? 🧸",
+    "summary": "어린이실·어린이코너가 있는 서울 도서관 5곳이에요 📚\n🏛️ 서울도서관 · 수유실 1층, 월요일 휴관\n🌿 강동도서관 · 어린이실+수유실\n📖 강남도서관 · 어린이실, 수유실 미확인\n🧸 송파위례도서관 · 어린이자료실 18시까지\n🔤 용두어린이영어도서관 · 유아열람실, 금요일 휴관\n운영시간은 2026.12.14 공식 안내 기준이에요. 수유실 미확인인 곳은 가기 전에 전화로 확인해 주세요 🙏\n댓글에 '도서관'이라고 남겨 주세요 💬 여러분 동네 도서관은 어디예요? 🥰",
+    "cta": "👉 주말에 꺼내보게 저장해 주세요",
+    "hashtags": [
+      "#아기랑도서관",
+      "#서울도서관",
+      "#어린이실",
+      "#수유실",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-15-seoul-library-baby",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "서울도서관 전경과 강동도서관 건물 사진이 나란히 있는 이미지.",
+    "product_verified": false,
+    "body": "도서관에 아기랑 가면 눈치 보일까 걱정되죠? 📚\n어린이실이 따로 있는 서울 도서관 5곳을 모아봤어요.\n수유실까지 확인된 곳은 두 곳이라, 나머지는 미확인으로 솔직하게 적었어요 🧸\n여러분은 도서관 나들이 해보셨어요?",
+    "reply": ""
+  }
+}
