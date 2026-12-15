@@ -70,7 +70,10 @@ def check_window(mode, approved_at, slot, now):
     if mode == "immediate":
         require(now - approved_at <= timedelta(hours=24), "Immediate approval expired; ask owner again")
     elif mode == "scheduled":
-        require(slot >= approved_at.replace(second=0, microsecond=0), "Scheduled slot precedes approval")
+        if slot.date().isoformat() < C.SEVEN_SLOT_START:
+            require(slot >= approved_at.replace(second=0, microsecond=0), "Scheduled slot precedes approval")
+        else:
+            require(approved_at < slot + timedelta(hours=3), "Approval after the publication window")
         require(now < slot + timedelta(hours=3), "Scheduled approval expired; ask owner again")
     else:
         raise ValueError("Unknown approval mode")
@@ -163,9 +166,9 @@ def validate_source(src, now):
     if mode == "immediate":
         require(slot_text is None, "Immediate request must not carry a scheduled slot")
         # Legacy post.json validator requires a valid slot, but handoff immediate is never selected by due.
-        slot_text = a.strftime("%Y-%m-%d") + " 09:00"
+        slot_text = a.strftime("%Y-%m-%d") + " 01:00"
     slot = pipeline.slot_time({"slot": slot_text})
-    require(slot.strftime("%H:%M") in C.UPLOAD_SLOTS_KST, "New approvals must use a blog slot")
+    require(slot.strftime("%H:%M") in C.upload_slots_for(slot.date().isoformat()), "Use an Instagram publication slot")
     check_window(mode, a, slot, now)
     links = q.get("affiliate_links", [])
     require(isinstance(links, list) and all(isinstance(x, str) and
@@ -313,7 +316,7 @@ def verify(folder, now, check_expiry=True):
             and not p.get("story", {}).get("enabled") and p["slot"] == m["slot"], "Unsafe or inconsistent publication settings")
     require(("threads_companion" in p) == (THREAD_IMAGE in assets), "Threads manifest mismatch")
     if "threads_companion" in p:
-        require(m["mode"] in {"scheduled", "immediate"} and m["slot"][11:] in C.UPLOAD_SLOTS_KST,
+        require(m["mode"] in {"scheduled", "immediate"} and m["slot"][11:] in C.upload_slots_for(m["slot"][:10]),
                 "Invalid companion mode or slot")
         check_companion(p["threads_companion"], folder / "out" / THREAD_IMAGE,
                         {m["sha256"]["out/" + x] for x in CARDS}, p["coupang"]["enabled"])
@@ -516,29 +519,33 @@ def main():
         folders = [folder]
     else:
         folders = sorted(x.parent for x in (C.ROOT / "content").glob("gpt-*/handoff.json"))
+    due_count = 0
     failed = 0
     for folder in folders:
         try:
             marker = read_json(folder / MARKER)
-            if args.cmd == "changes" and marker["mode"] != "immediate":
+            if args.cmd == "due" and marker["mode"] != "scheduled":
                 continue
-            if args.cmd == "due":
-                if marker["mode"] != "scheduled":
-                    continue
+            if args.cmd in {"due", "changes"} and marker["mode"] == "scheduled":
                 t = pipeline.slot_time(pipeline.load_post(folder))
                 if not t <= now < t + timedelta(hours=3):
                     continue
+                due_count += 1
             # Only an explicitly dispatched folder or a manual rerun of a single
             # originating push may reconcile. Scheduled runs never retry partial work.
-            explicit = (args.cmd == "one" or (args.cmd == "changes" and len(folders) == 1
+            explicit = (args.cmd == "one" or (args.cmd == "changes" and marker["mode"] == "immediate" and len(folders) == 1
                         and int(os.environ.get("GITHUB_RUN_ATTEMPT", "1")) > 1))
-            publish(folder, args.live, now, allow_scheduled=args.cmd in {"due", "one"}, allow_reel_recovery=explicit)
+            publish(folder, args.live, now, allow_scheduled=True, allow_reel_recovery=explicit)
         except Exception as e:
             # Don't print request URLs, credentials, or private file content.
             print(f"{folder.name}: held ({type(e).__name__})")
             if isinstance(e, ValueError):
                 print(str(e))
             failed += 1
+    if (args.cmd == "due" and os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+            and now.date().isoformat() >= C.SEVEN_SLOT_START and due_count == 0):
+        print("No received approval in the current publication window; check the source bridge.")
+        return 1
     return int(bool(failed))
 
 

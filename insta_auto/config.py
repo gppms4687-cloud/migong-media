@@ -20,7 +20,15 @@ ROOT = Path(__file__).resolve().parent.parent
 KST = ZoneInfo("Asia/Seoul")
 
 # ── 운영 규칙 (프로젝트 메모리 기준) ─────────────────────────────
-UPLOAD_SLOTS_KST = ["09:00", "13:00", "17:00", "21:00", "01:00"]
+SEVEN_SLOT_START = "2026-12-16"
+UPLOAD_SLOTS_KST = ("01:00", "04:00", "08:00", "11:00", "14:00", "17:00", "21:00")
+PREVIOUS_UPLOAD_SLOTS_KST = ("01:00", "09:00", "13:00", "17:00", "21:00")
+
+
+def upload_slots_for(day):
+    return UPLOAD_SLOTS_KST if day >= SEVEN_SLOT_START else PREVIOUS_UPLOAD_SLOTS_KST
+
+
 LEGACY_SLOTS_KST = ("07:30", "10:30", "13:30", "16:30", "19:30")
 CAROUSEL_SIZE = (1080, 1350)  # 4:5 매거진형 피드
 FEED_SIZES = {(1080, 1080), (1080, 1350)}  # 게시 허용: 정사각형·4:5 둘 다

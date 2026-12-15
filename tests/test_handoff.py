@@ -257,3 +257,20 @@ def test_new_bundle_requires_review_and_motion(bundle):
         H.stage(src,root,now)
     with pytest.raises(ValueError,match="4:5"):
         H.editorial.audit(src)
+
+
+def test_seven_publication_slots_and_same_slot_repair():
+    day = "2026-12-16"
+    slots = ("01:00", "04:00", "08:00", "11:00", "14:00", "17:00", "21:00")
+    assert tuple(C.upload_slots_for(day)) == slots
+    for hour in slots:
+        assert pipeline.slot_time({"slot": f"{day} {hour}"}).strftime("%H:%M") == hour
+    assert pipeline.slot_time({"slot": "2026-12-15 13:00"}).hour == 13
+    with pytest.raises(ValueError):
+        pipeline.slot_time({"slot": f"{day} 13:00"})
+    slot = pipeline.slot_time({"slot": f"{day} 11:00"})
+    repaired = slot + timedelta(minutes=20)
+    H.check_window("scheduled", repaired, slot, repaired)
+    closed = slot + timedelta(hours=3)
+    with pytest.raises(ValueError):
+        H.check_window("scheduled", closed, slot, closed)
