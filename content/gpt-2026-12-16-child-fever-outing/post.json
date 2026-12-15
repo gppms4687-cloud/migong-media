@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-17 01:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "전자 체온계 실사진"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "노트에 메모하는 손 실사진, 얼굴 없음"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "물 한 잔 실사진"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "지도 앱이 켜진 스마트폰을 든 손 실사진, 얼굴 없음"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "119 구급차 실사진, 얼굴 식별 불가"
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "외출 중 아이 열나면, 이 5가지부터 챙겨요 🌡️",
+    "summary": "당황하지 않게 미리 챙겨 두면 좋은 것들이에요 🧸\n🌡️ 체온계 · 부위마다 기준이 달라요\n📝 해열제 용량 메모 · 체중 기준으로 적어 둬요\n💧 수분 · 조금씩 자주 챙겨요\n📱 병원 찾는 법 · 야간·휴일 진료처를 저장해요\n🚑 응급 신호 · 이럴 땐 119·응급실로 가요\n2026.12.15 질병관리청 국가건강정보포털 안내 기준이에요 🙏 일반 정보라 아이 상태가 걱정되면 의료진과 상담해 주세요.\n댓글에 '열'이라고 남겨 주세요 💬 여러분은 외출 가방에 뭐부터 넣으세요? 🥰",
+    "cta": "👉 외출 전에 저장해 주세요",
+    "hashtags": [
+      "#아이열",
+      "#소아발열",
+      "#해열제",
+      "#달빛어린이병원",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-16-child-fever-outing",
+    "mode": "scheduled"
+  },
+  "editorial_category": "안전건강",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "전자 체온계와 노트에 메모하는 손 사진이 나란히 있는 이미지.",
+    "product_verified": false,
+    "body": "외출 중 아이가 열나면 머릿속이 하얘지죠? 🌡️\n체온계, 용량 메모, 수분, 병원 찾기, 응급 신호 5가지를 모아봤어요.\n숫자보다 아이 컨디션이 더 중요하다는 점도 함께 적었어요 🧸\n여러분은 외출 가방에 뭐 챙기세요?",
+    "reply": ""
+  }
+}

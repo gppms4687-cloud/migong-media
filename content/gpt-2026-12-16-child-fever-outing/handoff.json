@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-16-child-fever-outing",
+  "mode": "scheduled",
+  "approved_at": "2026-12-15T21:08:46.649466+09:00",
+  "slot": "2026-12-17 01:00",
+  "source_request_sha256": "fcc887a47db5972aed8495f96ce7dd15111b760e502c89d9d39de4b5ad95d76d",
+  "topics": [
+    "체온계 챙기기",
+    "해열제 용량 메모",
+    "수분 조금씩 자주",
+    "병원 찾는 법 저장",
+    "응급 신호 알아두기"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "b02032d1d48e5acf8d93e5e9d16ce2d04a85d3c064a39b31130b88fba3fd5c33",
+    "out/slide_02.jpg": "45e8be9b2a4826c8278a87ccd92b0814770c5590754383d84139d0c8d7a7b3d8",
+    "out/slide_03.jpg": "6a3a0985a59ab0eef007cf8e17afa4448031b7e5b77e76c1195d9f0d0e8efd14",
+    "out/slide_04.jpg": "aef6641a357e1bdb72703f5e1171d782fb6f47eb821191b4e6ad893abb1519ff",
+    "out/slide_05.jpg": "0569d5f1a925a3e5f90181155ee3ccada43900008defdd1421585d47dd7c4868",
+    "out/caption.txt": "79ff47a703b024f894280ae3e46f694d74437564c6c877b484787b52ed49c0f7",
+    "out/reel.mp4": "f0123f895ce63a5dc5038ecfc354c76c784465499f4f496fc3feff17ec9a4af8",
+    "out/threads_01.jpg": "811f75d4e17d37d0f56f7457be7dd9ed429a141d9ba70c6e3392a8ca4807f14c",
+    "post.json": "41da8086906b6e7ca4da1ced86ee36331646f3d1e782602af44fa0d215d96303"
+  }
+}
