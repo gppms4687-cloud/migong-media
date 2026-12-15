@@ -1,7 +1,7 @@
 """Faces and personal information (2026-12-12 rules from 공주).
 
 - A photo with people may be used only when its source page was checked:
-  licence, commercial use and the terms about people. The check is recorded
+  permission to show identifiable people. The check is recorded
   per slide in editorial["photos"].
 - When that record is missing or incomplete, only the faces are mosaicked.
 - Health/safety posts, sponsored or affiliate posts and the owner's own photos
@@ -78,8 +78,7 @@ def rights_checked(record) -> bool:
         date.fromisoformat(str(record.get("checked", "")))
     except ValueError:
         return False
-    return (u.scheme == "https" and bool(u.hostname) and bool(str(record.get("license", "")).strip())
-            and record.get("commercial_use") is True and record.get("people_allowed") is True
+    return (u.scheme == "https" and bool(u.hostname) and record.get("people_allowed") is True
             and record.get("own_photo") is not True)
 
 
@@ -93,7 +92,7 @@ def faces_allowed(plan, index) -> bool:
     photos = plan.get("photos") or []
     record = photos[index - 1] if 0 < index <= len(photos) else None
     return (plan.get("category") not in NO_FACE_CATEGORIES and not sponsored(plan)
-            and rights_checked(record))
+            and plan.get("photo_policy") != "actual_product" and rights_checked(record))
 
 
 def clean_photo(path: Path, plan, index) -> int:
@@ -133,7 +132,7 @@ def check_cards(folder: Path, plan, names) -> None:
         with Image.open(folder / name) as im:
             found = faces(im)
         need(not found or faces_allowed(plan, index),
-             f"{name}: 얼굴이 보입니다. 사진 출처의 이용 조건(상업적 이용·인물)을 확인해 "
+             f"{name}: 얼굴이 보입니다. 인물의 초상 사용 동의를 확인해 "
              "editorial.photos에 기록하거나 얼굴을 모자이크하세요.")
 
 

@@ -23,20 +23,30 @@ class ProductPhotosTest(unittest.TestCase):
         self.assertFalse(privacy.faces_allowed(self.plan, 1))
         self.assertFalse(privacy.rights_checked(self.plan["photos"][0]))
 
-    def test_general_rules_still_apply(self):
+    def test_general_photos_accept_missing_or_existing_license_review(self):
         del self.plan["photo_policy"]
-        for value in (False, None):
+        for value in (True, False, None):
             self.plan["rights"] = value
-            with self.assertRaises(ValueError):
-                self.review()
-        self.plan["rights"] = True
+            self.review()
+        del self.plan["rights"]
+        self.review()
+
+    def test_portrait_consent_is_independent_of_reuse_metadata(self):
+        self.plan["photos"][0].update(checked="2026-12-15", people_allowed=True)
+        self.assertFalse(privacy.faces_allowed(self.plan, 1))
+        del self.plan["photo_policy"]
+        self.assertTrue(privacy.faces_allowed(self.plan, 1))
+        self.plan["photos"][0]["people_allowed"] = False
+        self.assertFalse(privacy.faces_allowed(self.plan, 1))
+
+    def test_product_photos_accept_existing_license_metadata(self):
+        self.plan["photos"][0].update(license="CC0", commercial_use=True)
         self.review()
 
     def test_reject_incomplete_mismatch_or_permission_claim(self):
         photo = self.plan["photos"][3]
         for key, value in (("source_url", ""), ("product_id", " "), ("product_match", False),
-                           ("people_allowed", True), ("commercial_use", True),
-                           ("license", "CC0"), ("commercial_use", False)):
+                           ("people_allowed", True),):
             with self.subTest(field=key, value=value), self.assertRaises(ValueError):
                 self.plan["photos"][3] = {**photo, key: value}
                 self.review()

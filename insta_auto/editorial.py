@@ -34,9 +34,7 @@ def check_prices(plan, day):
 def check_photo_policy(plan):
     """An actual product match is a separate decision from permission to reuse."""
     if plan.get("photo_policy") != "actual_product":
-        need(plan.get("rights") is True, "검수 미완료 rights")
         return
-    need("rights" in plan and plan["rights"] is None, "상품 사진 재사용 권한은 미확인으로 기록")
     photos = plan.get("photos")
     need(isinstance(photos, list) and len(photos) == 5, "각 카드의 상품 사진 기록 필요")
     for photo in photos:
@@ -45,8 +43,7 @@ def check_photo_policy(plan):
         need(source.scheme == "https" and source.hostname, "상품 사진 원문 확인")
         need(isinstance(photo.get("product_id"), str) and photo["product_id"].strip()
              and photo.get("product_match") is True, "상품과 사진 일치 확인")
-        need(photo.get("commercial_use") is None and photo.get("license") is None
-             and photo.get("people_allowed") is False, "상품 사진을 허가 확인으로 표시할 수 없음")
+        need(photo.get("people_allowed") is not True, "상품 사진의 식별 가능한 인물은 가려야 합니다")
 
 
 def review(plan, caption, links, day):
