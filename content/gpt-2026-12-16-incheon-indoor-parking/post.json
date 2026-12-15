@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-16 01:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "국립세계문자박물관, 인천 실내 나들이"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "부평역사박물관, 인천 실내 나들이"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "소래역사관, 인천 실내 나들이"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "인천광역시립박물관, 인천 실내 나들이"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "인천아트플랫폼, 인천 실내 나들이"
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "인천 실내 나들이, 주차부터 확인해요 🌼",
+    "summary": "주차·수유실을 함께 본 인천 실내 5곳이에요 🚗\n🔤 국립세계문자박물관 · 무료, 수유실 1층\n🏛️ 부평역사박물관 · 무료 주차, 수유실 있음\n🚂 소래역사관 · 어른 500원, 수유실 있음\n🌿 인천광역시립박물관 · 무료, 주차 무료\n🎨 인천아트플랫폼 · 무료, 수유실 있음\n2026.12.14 공식 안내 기준이고, 미확인 항목은 카드에 표시했어요 🙏\n댓글에 '인천'이라고 남겨 주세요 💬 여러분은 어디부터 가보실래요? 🥰",
+    "cta": "👉 인천 나들이 전에 저장해 주세요",
+    "hashtags": [
+      "#인천나들이",
+      "#아기랑인천",
+      "#실내나들이",
+      "#수유실",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-16-incheon-indoor-parking",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "국립세계문자박물관과 부평역사박물관 사진이 나란히 있는 이미지.",
+    "product_verified": false,
+    "body": "인천 실내 나들이, 주차랑 수유실이 제일 걱정이죠? 🚗\n무료인 곳이 네 곳이라 부담이 덜한 5곳으로 모아봤어요.\n미확인인 주차요금·수유실은 카드에 솔직하게 적었어요 🧸\n여러분은 인천 어디 자주 가세요?",
+    "reply": ""
+  }
+}

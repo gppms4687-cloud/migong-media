@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-16-incheon-indoor-parking",
+  "mode": "scheduled",
+  "approved_at": "2026-12-14T22:02:31.214651+09:00",
+  "slot": "2026-12-16 01:00",
+  "source_request_sha256": "818c1ef71723a4f9022acc5abc97ecff7511db92c4bae421163482a98af7f690",
+  "topics": [
+    "국립세계문자박물관",
+    "부평역사박물관",
+    "소래역사관",
+    "인천광역시립박물관",
+    "인천아트플랫폼"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "3645ebe5535114a8a25b5a09bd6e9957db94a92f5dc0e55a0710f2ed88fae64a",
+    "out/slide_02.jpg": "2367cb1c964794196defe28b17c181f4d71386c1023dda514b96cb4ab08fa2af",
+    "out/slide_03.jpg": "25d6c2b49b4cc7ce2995b30c8c558b689731673f9e2504713b24a006c308178a",
+    "out/slide_04.jpg": "cacdce9de9282f58a9e44e672d2141652e811d365019dfda175420b32dae5452",
+    "out/slide_05.jpg": "b2beb649e5d95ff170a945c57c5a45ebf1b28b0dda2edd603b7c009886d8c2bc",
+    "out/caption.txt": "fe073d79103b9cb9e66a52e73d74217f2e47d02127010ab5d1493da0c4f78351",
+    "out/reel.mp4": "d957db797c7784a4c71f3b2afc617b15d95ef7bd816cd20d48445bb2207d2012",
+    "out/threads_01.jpg": "8e40c62c8406c14563219fb8e9039a45167012d88c569cd6819cde0398f1733d",
+    "post.json": "f2d7c1f4d4a38709853f4586e1ba7f1eff086d89d00132446237794573322d66"
+  }
+}
