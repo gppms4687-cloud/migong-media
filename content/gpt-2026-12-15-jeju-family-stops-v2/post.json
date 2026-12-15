@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-15 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "국립제주박물관 정문의 둥근 차양 아래로 유리 출입문이 보여요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "에코랜드 호숫가 나무와 잔디 너머로 물줄기가 솟아요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "유리 출입문 위 회색 벽에 아쿠아플라넷 제주 로고가 보여요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "제주항공우주박물관의 밝은 항공홀에 여러 실물 비행기가 전시돼 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "서귀포 감귤박물관 유리온실 아래 나무들이 빼곡히 자라고 있어요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "제주에서 아이가 낮잠을 자고 나면 어디 들를까요? ☁️",
+    "summary": "제주시에서는 어린이박물관, 동쪽에서는 숲 기차나 수족관, 서쪽에서는 실물 비행기를 만날 수 있어요. 서귀포에서는 온실 속 감귤나무를 보며 걸어 보세요. 다섯 곳을 하루에 돌기보다 숙소에서 가까운 한 곳을 골라요. 🍊",
+    "cta": "👉 숙소에서 가까운 한 곳을 저장해 두세요",
+    "hashtags": [
+      "#아이와제주",
+      "#제주가족여행",
+      "#아이와나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-15-jeju-family-stops-v2",
+    "mode": "scheduled"
+  },
+  "editorial_category": "여행",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "위에는 둥근 차양이 있는 국립제주박물관 정문, 아래에는 나무와 분수가 보이는 에코랜드 호숫가가 있어요.",
+    "product_verified": false,
+    "body": "제주에서 낮잠 깨고 한 곳만 들른다면 어디가 좋을까요? 🍊\n국립제주박물관 어린이박물관은 9시 반부터 예약 없이 들어가요.\n주 대상은 6~10세라 동생과 가면 보호자가 곁에서 같이 봐요.",
+    "reply": ""
+  }
+}

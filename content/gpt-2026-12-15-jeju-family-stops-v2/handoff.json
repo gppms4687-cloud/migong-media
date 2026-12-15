@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-15-jeju-family-stops-v2",
+  "mode": "scheduled",
+  "approved_at": "2026-12-15T20:08:16.043002+09:00",
+  "slot": "2026-12-15 21:00",
+  "source_request_sha256": "d3fb2b482819854b74188c7f185b48c829e08b08396396740bc910b63dd32920",
+  "topics": [
+    "국립제주박물관 어린이박물관",
+    "에코랜드 테마파크",
+    "아쿠아플라넷 제주",
+    "제주항공우주박물관",
+    "감귤박물관"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "b90961b8c0392f46ed8366593cb2a61366fb1e8b948debf45f41d0b8c7aca075",
+    "out/slide_02.jpg": "312ed133c4f93f37d59bf58c9dba9c1e074fef34f78c7e37d8781b47a0105660",
+    "out/slide_03.jpg": "c30d12dced300865e5b3512ce4bc7731bf6ebea86d31d4d3435ffac6aa25d7dc",
+    "out/slide_04.jpg": "e77e8ff5eecd22674b398e106457d33d43c7b1fea9018bb9b9bd662ea76f9674",
+    "out/slide_05.jpg": "dfec115d65e34983a532a7ff528df07098b44723f415e221fc9952f5be262bb2",
+    "out/caption.txt": "b1bd6a40617f79a9fc683cf77819c7e0d9114d04b14239e7c5c45dcee8d15e7f",
+    "out/reel.mp4": "7a6c65be3aa5ae14d0a57bd4ce639ca356757fea6c017491678060c5bc01e647",
+    "out/threads_01.jpg": "245cf301a429994da4e8bfdbbc51902f216ad7f37304ead93582677476402c95",
+    "post.json": "ba084f51e9b224058dcd9df211f58b08b1ded268d9dde492018260b2e5cf04ad"
+  }
+}
