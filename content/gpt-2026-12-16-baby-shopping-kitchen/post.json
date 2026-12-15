@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-16 08:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "노점 바구니에 초록색 채소와 둥근 뿌리채소가 담겨 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "매장 진열대에 여러 종류의 과일과 채소가 층층이 놓여 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "문이 열린 냉장고 선반에 용기와 식재료가 놓여 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "투명한 그릇에 성에가 낀 노란 망고 조각이 담겨 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "나무 조리대 위 전자레인지의 문과 오른쪽 조작부가 보여요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "반찬 재료, 장 보자마자 뭘 먼저 정리하세요? 🧸",
+    "summary": "채소는 멍과 상처를 살피고 생고기는 마지막에 담아요. 집에 오면 냉장식품부터 정리하고, 냉동할 재료는 한 번 쓸 양씩 나눠요. 고기를 전자레인지로 해동했다면 곧바로 익혀 주세요.",
+    "cta": "👉 다음 장날에 보게 저장해요",
+    "hashtags": [
+      "#유아식",
+      "#반찬준비",
+      "#식재료보관",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-16-baby-shopping-kitchen",
+    "mode": "scheduled"
+  },
+  "editorial_category": "유아식",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "전자레인지 앞면 아래로 손잡이 옆의 조절 다이얼을 확대해 놓은 사진이에요.",
+    "product_verified": false,
+    "body": "저녁 반찬용 고기, 냉장실로 옮겨 두는 걸 깜빡한 날 있죠?\n급해서 전자레인지로 녹였다면 바로 꺼내 익혀요.\n그래서 해동 버튼 누르기 전에 팬부터 꺼내 두면 편해요.",
+    "reply": ""
+  }
+}

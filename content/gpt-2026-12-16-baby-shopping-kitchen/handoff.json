@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-16-baby-shopping-kitchen",
+  "mode": "scheduled",
+  "approved_at": "2026-12-16T00:08:03.916587+09:00",
+  "slot": "2026-12-16 08:00",
+  "source_request_sha256": "ed3786da29e8c5ac056eb85aedcc2628728c22e04af64d3d6e0c0c53119506cd",
+  "topics": [
+    "채소는 상처부터 살펴요",
+    "장바구니에 담는 순서",
+    "집에 오면 냉장고부터",
+    "냉동은 쓸 만큼 나눠요",
+    "해동 버튼 다음은 조리예요"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "942ecfc64024c5abbaa37be34c1af2d0f28ad5861e3d5e422587d4e1875d717b",
+    "out/slide_02.jpg": "bf9404959f454fc16be29170727533654c06cbd4d04c6d3d9762975b495297c6",
+    "out/slide_03.jpg": "4cdddb3bed24d93130c4c305d220a25fde6326f50b761ef65355a9174e0ed34f",
+    "out/slide_04.jpg": "5a01ef5b13b8f9c8331edcf7a9358de9f99509154c28321775c88ab7bc9255b3",
+    "out/slide_05.jpg": "3806b7ae8432adc747d7d9bde9b5e3135081a06d177a732fd7c063d0a4d8df92",
+    "out/caption.txt": "6060dfca4faf8e7f226257316b03d01fc2d7d8f312239a8427d770acc950ec5d",
+    "out/reel.mp4": "b8eec9681d119cf21509e09f343536ec9c52b9c95cd8a262a43a276c09978d16",
+    "out/threads_01.jpg": "4acb928136d26cbc841735e582723509b88a56e477be2af06bae44ab10b20903",
+    "post.json": "4c3a591f4cb455732268292a041909b2280e85c503f0d39cb0a1268a0f7b06fd"
+  }
+}
