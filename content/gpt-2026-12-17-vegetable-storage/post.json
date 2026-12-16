@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-17 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "상추 사진, 채소 냉장 보관"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "대파 사진, 채소 냉장 보관"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "당근 사진, 채소 냉장 보관"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "감자 사진, 채소 실온 보관"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "양파 사진, 채소 실온 보관"
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "장 본 채소, 다 냉장고에 넣으면 안 돼요 🥬",
+    "summary": "칸만 나눠도 덜 버려요 🧺\n🥬 상추·잎채소는 냉장 채소칸에 3~5일\n🧅 대파류는 냉장, 쪽파 기준 7~10일\n🥕 당근은 씻지 말고 냉장 2주 안팎\n🥔 감자는 냉장고 밖 서늘하고 어두운 곳에\n🧄 양파는 통째로 서늘·건조한 곳, 자르면 냉장\n2026.12.16 공식 안내 기준이고, 미확인 항목은 카드에 표시했어요 🙏\n여러분은 어떤 채소를 제일 자주 버리게 되세요? 🥰",
+    "cta": "👉 장 보기 전에 저장해 주세요",
+    "hashtags": [
+      "#채소보관법",
+      "#냉장고정리",
+      "#장보기",
+      "#살림팁",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-17-vegetable-storage",
+    "mode": "scheduled"
+  },
+  "editorial_category": "생활정보",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "상추와 대파 사진이 나란히 있는 이미지.",
+    "product_verified": false,
+    "body": "장 본 채소, 전부 냉장고에 넣고 계세요? 🥬\n상추·대파·당근은 냉장, 감자·통양파는 서늘하고 어두운 곳이 맞아요.\n채소는 신문지에 싸지 말라는 식품안전나라 안내도 있어요 🧸\n여러분은 어떤 채소가 제일 빨리 무르세요?",
+    "reply": ""
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-17-vegetable-storage",
+  "mode": "scheduled",
+  "approved_at": "2026-12-16T21:02:20.168948+09:00",
+  "slot": "2026-12-17 21:00",
+  "source_request_sha256": "f22e4b0225355f873385d596889872ab33aec1db4d5f87778c9d063d936f9709",
+  "topics": [
+    "상추·잎채소는 채소칸",
+    "대파류는 냉장실로",
+    "당근은 씻지 말고 냉장",
+    "감자는 냉장고 밖에",
+    "양파는 통째로 실온"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "c979299ed68c0fbb01ff264ffa60cd750a8017cb05321c11c21e972c865beceb",
+    "out/slide_02.jpg": "1697c2251faaf40a17021d0441cdb58b8153dbfe83ee463aab25eeb76a0ccca2",
+    "out/slide_03.jpg": "356fd65cbacf04b3253f256f7cb90496474d829c1689af691e47b0f7222594e7",
+    "out/slide_04.jpg": "9d4d6bb61959b31b73c80bb2510675e19f182744aa0018e8f2d8f5480a63df92",
+    "out/slide_05.jpg": "682cbffa50d47cc2fa325216755ca548645c1e77da811d7634600db6e5095845",
+    "out/caption.txt": "de88513bb050e72d12b38656ca66783e59fea79a2f9c202cd12c84819cbbd52d",
+    "out/reel.mp4": "b80d787181793f6d8ff888a7e45bc8323d5e28ae105d86170f84d3fb8f1f6a4c",
+    "out/threads_01.jpg": "30e7d1aa80693e36a1514855c39f936bae81b8cd30f7f7f3b88ea217ca207868",
+    "post.json": "8c5c561b3f9edd15ed3229687f6c473aaf06e2cf364c61ca62381e57fb1600c5"
+  }
+}
