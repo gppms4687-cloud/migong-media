@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-17-baby-passport-name",
+  "mode": "scheduled",
+  "approved_at": "2026-12-16T21:02:18.442933+09:00",
+  "slot": "2026-12-17 17:00",
+  "source_request_sha256": "82f27ce45a7b61950abd159e5db8cd2714cd9a2197f9daa277c953d0bdae15cd",
+  "topics": [
+    "영문 이름은 음역으로",
+    "가족과 성 철자 맞춰요",
+    "항공권은 여권 그대로",
+    "미성년 서류 챙겨요",
+    "사진·기간 확인해요"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "6060450a9cc8e94dece3f8b6023c2dc5861eb838aa255ff6be6fb8b0d2d6ff37",
+    "out/slide_02.jpg": "37008392f333da397b44d0b26e82e7b723b394cdb8b2f49db532e57ae0461eb7",
+    "out/slide_03.jpg": "f546bef2b08c22c2cb7af47363d17a643b3dbdec2e9efd9509a4692e3969b7fe",
+    "out/slide_04.jpg": "8a7cab69e876c6f7f327795d7ec625e625a8318aee4f99aa6f0c5e75556f5b62",
+    "out/slide_05.jpg": "be99aa06c03da3787a6bb8931f460b62ec06ae38d79bee4750b6666a6f61fcb4",
+    "out/caption.txt": "0b312c42a9cf5ba21f721cd8044bdb50ec64f09dc9ec8cd9ee9a7a7d51115ebc",
+    "out/reel.mp4": "420673527db05159fc6beabf4a0ed4e28bb686e4eaa4ae97ff04bc54a7407228",
+    "out/threads_01.jpg": "b858a9fb1ebeffb24c06268b61ec261ba817122ea43ed68311b53f11fc56b5a9",
+    "post.json": "e30abbb70f40f82d9ee40f2e72d95281813f009735179214dfa68749cb43710e"
+  }
+}
