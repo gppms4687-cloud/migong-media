@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-17 11:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "푸른빛 중심 주위에 휜 밝은 선과 주황빛 가닥이 보이는 게성운."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "흰 별들이 빽빽한 둥근 중심을 이루고 가장자리로 갈수록 성기는 M2."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "어두운 바탕에 작은 주황빛 별과 더 밝은 청백색 별이 흩어진 M7."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "보랏빛과 주황빛 배경 앞으로 검은 먼지 기둥이 솟은 독수리성운."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "누런 별빛 사이로 갈색 먼지 띠가 뻗어 있는 안드로메다은하 원반의 일부."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "별이 모이면 솜뭉치처럼 보일까요? 🌿",
+    "summary": "집에서 아이랑 NASA의 ‘허블 메시에 목록(Hubble’s Messier Catalog)’을 열어 보세요. 무료로 보는 실제 우주 사진이에요. 게성운에선 물결을, 독수리성운에선 탑을 찾아요. M2와 M7을 나란히 보면 별이 모인 모양도 달라요. 마지막은 안드로메다의 어두운 먼지 길이에요.",
+    "cta": "👉 다음 별놀이를 위해 저장해요",
+    "hashtags": [
+      "#아이랑우주",
+      "#허블우주망원경",
+      "#온라인나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-17-hubble-messier-family",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "위에는 안드로메다은하 원반의 갈색 먼지 띠, 아래에는 노란빛으로 빛나는 중심부의 별도 허블 관측 사진.",
+    "product_verified": false,
+    "body": "별빛 사이에 난 저 까만 길, 뭐처럼 보여요?\n안드로메다은하의 먼지가 뒤쪽 별빛을 가려서 생긴 줄이래요.\n같은 은하인데 중심만 가까이 보니 보드라운 불빛 같아요 ✨",
+    "reply": ""
+  }
+}

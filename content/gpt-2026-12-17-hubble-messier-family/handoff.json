@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-17-hubble-messier-family",
+  "mode": "scheduled",
+  "approved_at": "2026-12-16T13:15:43.926525+09:00",
+  "slot": "2026-12-17 11:00",
+  "source_request_sha256": "aaa4204cc36a728b1865279e68e25167edf4185d27ae1f9b76f5158e89be9ed5",
+  "topics": [
+    "게성운 속 물결 찾기",
+    "별이 모여 공처럼 보이는 M2",
+    "M7에서 다른 빛깔 짝짓기",
+    "독수리성운에서 탑 찾기",
+    "안드로메다의 먼지 길"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "672315b61321f06fd3a39a34aafe3a4c4743e18e7bd4bf696a690bfa6d3053b8",
+    "out/slide_02.jpg": "6666ccb7c5cbf566398fcbe2d1d7dc4a32294422e735051cf899140ae41ffa47",
+    "out/slide_03.jpg": "3fc07654ffe338d670168f12004fed1e2346a8ec18398d0776bf82bfa880cd4b",
+    "out/slide_04.jpg": "ca3abcb065c1109b842cd5724c0f762cd66f32b1d0ad39b516efb986afa71f05",
+    "out/slide_05.jpg": "4cab7b5d68db2860f6b844ee1fa60df1dfe7d8c74faa6e1bcab6b79ce925b2be",
+    "out/caption.txt": "325629af7347e0b49a21713c7fb530cedc7ce1e6758c08e24995fe38895a010f",
+    "out/reel.mp4": "9ce7d5946936ddc4a8ac0181940ad97e9d97d62fcd78a978b040818790fdf1ca",
+    "out/threads_01.jpg": "f6b058c3d4ba02d37d27728bc617a92d6ba155f58a444368db69a977bf47604c",
+    "post.json": "0a202c4eb577ecb99f91b90eb7718ee0f7f8f15142490c4d6dfa24178d973aec"
+  }
+}
