@@ -91,7 +91,7 @@ def review(plan, caption, links, day):
 
 
 def card_photo(path):
-    # Interior of the studio card's 950 x 450 photo at (65, 362).
+    # Inside the studio card's 952 x 664 photo at (64, 128) (2026-12-16 style).
     # Exclude rounded corners, captions, badges and the shared card frame.
     with Image.open(path) as card:
         need(card.size == (1080, 1350), f"카드 규격 확인: {path.name}")

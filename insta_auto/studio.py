@@ -1,7 +1,10 @@
-"""B-minimal 4:5 cards and 9:16 scene renderer (2026-12-12). No network calls.
+"""Photo play cards and 9:16 scene renderer (2026-12-16). No network calls.
 
-White background, large real photo, clean small text, sage accent
-(#5A826E), hairlines (#E6E6E6) — matching draft 1 reel v3-minimal.
+공주 선택(2026-12-16, Gamma 시안 '이 스타일로 가기'): 카테고리 색 바탕 위에
+밝은 카드 패널, 위쪽에 둥근 실사 사진과 훅 스티커, 아래에 굵은 제목,
+라벨이 굵은 정보 줄, 팁 상자, 출처·날짜와 계정명을 둔다.
+사진 영역은 (64,128)~(1016,792)로, editorial.card_photo 검사 영역
+(100,390)~(980,780)을 완전히 덮는다.
 """
 import subprocess
 from tempfile import TemporaryDirectory
@@ -11,52 +14,98 @@ from PIL import Image, ImageDraw, ImageOps
 from .render import fit_text
 from .editorial import need
 
-INK, CREAM, BUTTER, GREEN = "#202226", "#ffffff", "#5a826e", "#eef3f0"
-GREY, SAGE, HAIR = "#787c80", "#5a826e", "#e6e6e6"
+INK, GREY, PANEL, WHITE = "#1b1b27", "#6b6e80", "#f9f9ff", "#ffffff"
+# 카테고리별 바탕색. 시안: 나들이 파랑(미술관), 생활정보 빨강(호텔 케이크).
+THEME = {
+    "나들이": "#5c73e6",
+    "여행": "#1f9e95",
+    "생활정보": "#d8434a",
+    "여행·생활용품": "#ee8a2f",
+    "혜택": "#e2558f",
+    "안전건강": "#3b8c5c",
+}
+DEFAULT = "#5c73e6"
+# 이전 이름을 쓰는 코드와의 호환
+SAGE, HAIR = DEFAULT, "#e3e6f5"
 
 
-def words(d, box, text, size, minimum=32, lines=1, color=INK):
+def theme(post):
+    return THEME.get((post.get("editorial") or {}).get("category"), DEFAULT)
+
+
+def tint(color, amount):
+    """color를 흰색 쪽으로 섞는다(amount 0~1, 1이면 원색)."""
+    c = tuple(int(color[i:i+2], 16) for i in (1, 3, 5))
+    return tuple(round(255 - (255 - v) * amount) for v in c)
+
+
+def words(d, box, text, size, minimum=32, lines=1, color=INK, bold=True, anchor="lm"):
     x,y,w,h = box
-    rows, face, step = fit_text(d, text, w, h, size, minimum)
+    rows, face, step = fit_text(d, text, w, h, size, minimum, bold=bold)
     need(text.strip() and len(rows) <= lines and len(rows)*step <= h and
          all(d.textlength(row, font=face) <= w for row in rows), "문구 길이 조정 필요 " + text)
     for i,row in enumerate(rows):
-        d.text((x, y+(h-len(rows)*step)//2+i*step+step//2), row, font=face, fill=color, anchor="lm")
+        yy = y+(h-len(rows)*step)//2+i*step+step//2
+        if anchor == "rm":
+            d.text((x+w, yy), row, font=face, fill=color, anchor="rm")
+        elif anchor == "c":
+            d.text((x+w//2, yy), row, font=face, fill=color, anchor="mm")
+        else:
+            d.text((x, yy), row, font=face, fill=color, anchor="lm")
+    return max(d.textlength(r, font=face) for r in rows)
 
 
-def flower(d,x,y):
-    # B 미니멀: 여백에만 두는 작은 세이지 점 하나
-    d.ellipse((x-7,y-7,x+7,y+7), SAGE)
+def flower(d,x,y,color=DEFAULT):
+    d.ellipse((x-7,y-7,x+7,y+7), color)
+
+
+def rounded(im, size, radius):
+    mask = Image.new("L", size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0,0,size[0]-1,size[1]-1), radius, 255)
+    return mask
 
 
 def card(post, folder, i):
     s = post["slides"][i-1]
-    im = Image.new("RGB",(1080,1350),CREAM)
+    accent = theme(post)
+    im = Image.new("RGB",(1080,1350),accent)
     d = ImageDraw.Draw(im)
-    # 상단: 작은 묶음명(세이지) + 번호(회색) + 얇은 구분선
-    words(d,(65,48,760,52),post["series"],32,26,color=SAGE)
-    words(d,(880,48,135,52),f"{i:02} / 05",30,24,color=GREY)
-    d.line((65,116,1015,116),fill=HAIR,width=2)
-    # 제목·훅: 작고 정돈되게, 왼쪽 정렬
-    words(d,(65,132,950,104),s["heading"],58,40)
-    words(d,(65,244,950,58),s["hook"],34,28,color=GREY)
-    # 큰 실제 사진
-    photo = ImageOps.fit(Image.open(folder/s["image"]).convert("RGB"),(950,520))
-    im.paste(photo,(65,322))
-    d.line((65,842,1015,842),fill=HAIR,width=2)
-    # 정보: 둥근 칸 대신 키(세이지 작은 글씨)/값 텍스트와 구분선
+    d.rounded_rectangle((36,36,1043,1313), 44, PANEL)
+    # 상단: 묶음명(카테고리 색) + 번호 알약
+    words(d,(64,60,760,52),post["series"],32,24,color=accent)
+    d.rounded_rectangle((878,62,1016,110), 24, accent)
+    words(d,(878,62,138,48),f"{i:02}/05",28,22,color=WHITE,anchor="c")
+    # 큰 실사 사진(둥근 모서리)
+    box = (952, 664)
+    photo = ImageOps.fit(Image.open(folder/s["image"]).convert("RGB"), box, Image.LANCZOS)
+    im.paste(photo, (64,128), rounded(im, box, 32))
+    # 훅 스티커: 사진 왼쪽 위(검사 영역 밖)
+    rows, face, _ = fit_text(d, s["hook"], 760, 48, 30, 24)
+    text_w = int(max(d.textlength(r, font=face) for r in rows)) + 4
+    need(len(rows) == 1 and text_w <= 760, "문구 길이 조정 필요 " + s["hook"])
+    d.rounded_rectangle((88,154,88+text_w+52,210), 28, WHITE, outline=accent, width=3)
+    words(d,(114,158,text_w,48),s["hook"],30,24,color=accent)
+    # 제목
+    words(d,(64,806,952,104),s["heading"],56,40,lines=2)
+    # 정보 줄: 점 + 굵은 라벨(카테고리 색) + 값
     need(3 <= len(s["facts"]) <= 4, "정보칸 3~4개")
-    for j,(key,value) in enumerate(s["facts"]):
-        x,y = 65+j%2*483,858+j//2*108
-        width = 950 if j==2 and len(s["facts"])==3 else 466
-        words(d,(x,y,width-17,40),key,27,24,color=SAGE)
-        words(d,(x,y+40,width-17,56),value,36,28)
-    d.line((65,1086,1015,1086),fill=HAIR,width=2)
-    words(d,(65,1098,950,64),s["tip"],34,27,color=SAGE)
-    words(d,(65,1174,950,44),s["credit"],24,20,color=GREY)
-    words(d,(65,1240,440,52),"@migongmom_on_the_road",28,23,color=GREY)
+    y = 920
+    step = 58 if len(s["facts"]) == 4 else 70
+    for key,value in s["facts"]:
+        d.ellipse((66,y+step//2-6,78,y+step//2+6), accent)
+        words(d,(94,y+4,210,step-8),key,32,24,color=accent)
+        words(d,(316,y+4,700,step-8),value,34,26,bold=False)
+        y += step
+    # 팁 상자
+    d.rounded_rectangle((64,1158,1016,1220), 20, tint(accent, 0.14))
+    d.rounded_rectangle((80,1170,154,1208), 19, accent)
+    words(d,(80,1170,74,38),"TIP",22,18,color=WHITE,anchor="c")
+    words(d,(170,1162,830,54),s["tip"],30,24)
+    # 출처·날짜, 계정명, 마지막 장 저장 권유
+    words(d,(64,1228,952,32),s["credit"],22,18,color=GREY,bold=False)
+    words(d,(64,1262,440,40),"@migongmom_on_the_road",26,22,color=GREY)
     if i == 5:
-        words(d,(516,1240,499,52),post["card_cta"],32,25,color=SAGE)
+        words(d,(516,1262,500,40),post["card_cta"],28,22,color=accent,anchor="rm")
     return im
 
 def reel(post, folder, target):
@@ -73,17 +122,18 @@ def reel(post, folder, target):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         for n,(i,label,s) in enumerate(scenes):
-            # B 미니멀: 흰 바탕 + 큰 사진 창(투명) + 아래 정돈된 자막
-            layer = Image.new("RGBA",(1080,1920),(255,255,255,255))
+            # 포토 플레이: 카테고리 색 띠 + 큰 사진 창(투명) + 아래 밝은 패널 자막
+            accent = theme(post)
+            layer = Image.new("RGBA",(1080,1920),accent)
             d = ImageDraw.Draw(layer)
             d.rectangle((0,300,1080,1240),(0,0,0,0))
-            words(d,(72,120,800,60),post["series"],36,28,color=SAGE)
-            flower(d,980,150)
-            d.line((72,210,1008,210),fill=HAIR,width=2)
-            badge = "궁금해요" if not i else ("기억해요" if i==6 else f"{i:02} / 05")
-            words(d,(72,1290,700,58),badge,36,28,color=SAGE)
-            words(d,(72,1360,936,190),label,62,42,2)
-            d.line((72,1590,200,1590),fill=SAGE,width=6)
+            d.rounded_rectangle((0,1210,1079,1919),48,PANEL)
+            words(d,(72,120,800,60),post["series"],38,28,color=WHITE)
+            badge = "궁금해요" if not i else ("기억해요" if i==6 else f"{i:02}/05")
+            d.rounded_rectangle((72,1282,292,1342),30,accent)
+            words(d,(72,1282,220,60),badge,32,24,color=WHITE,anchor="c")
+            words(d,(72,1370,936,190),label,62,42,2)
+            d.rounded_rectangle((72,1586,200,1596),5,accent)
             words(d,(72,1640,700,52),"@migongmom_on_the_road",30,24,color=GREY)
             layer.save(root/"layer.png")
             frames = seconds*30
