@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-17-seoul-short-walk",
+  "mode": "scheduled",
+  "approved_at": "2026-12-16T10:06:22.663677+09:00",
+  "slot": "2026-12-17 08:00",
+  "source_request_sha256": "f9a1f3d44ac9f3e53e26bddc515ab1c61cec04cb6bd70116182868b4509a40b4",
+  "topics": [
+    "공예박물관 안내동부터",
+    "운현궁 쉼터에서 한숨 돌려요",
+    "시청 전망대는 전용 승강기로",
+    "서울광장은 위에서 보고 걸어요",
+    "남산에선 한국숲정원 한 곳만"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "a2aa435c7cb2c4fda046a179f2f3c0d7de7100463143f6f9b478ecdda1a31aff",
+    "out/slide_02.jpg": "cbe6454f8c36e66bc12f6026c06e09d6e35d48d6415b3a439d8be342fc8d6026",
+    "out/slide_03.jpg": "e4e2615a69bb0e825da15d2d6d3aec74150160be306085ad46099e204525bc79",
+    "out/slide_04.jpg": "6f69e7beaf45728530bf8d7cad9e5244dcda73807ac23f32af5f4c407ae4bd35",
+    "out/slide_05.jpg": "9f7254c5da42c28de84da027756125aa78778befd0ac88ce63de6371a0317284",
+    "out/caption.txt": "a4b66ddce8eea527bb86030f2fadccde2666f9a40e17e41f1136da3ee6438fe5",
+    "out/reel.mp4": "291ec5c58930ce5692f0cba86d0a82c3e145ec824c84b7d0850f5d3aa807d3f9",
+    "out/threads_01.jpg": "f726b1050683674d678a01fbff319a62f97ad611aea6ae90df3762b500ba69e6",
+    "post.json": "45f000645819adbd6fa5e4e9d836a5840fd474e8d8f3823a3fd2270f49581080"
+  }
+}
