@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-17 14:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "온실 천장 아래로 보행 다리가 나무 사이를 가로지른다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "길게 이어진 나무 책장에 식물 책이 꽂혀 있고 앞에는 화분이 있다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "낮은 의자와 작은 책장이 초록색 바닥 가장자리에 놓여 있다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "씨앗도서관 입구에서 흰색과 주황색 꽃 모양의 대형 전시물이 벽을 따라 늘어서 있다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "호수 가장자리의 징검돌 옆으로 나무 데크 산책길이 이어진다."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "서울식물원, 온실 다음엔 어디로 갈까요? 🌼",
+    "summary": "높은 곳이 좋으면 스카이워크, 궁금한 식물이 있으면 2층 서가로 가요. 1층에서는 책을 펼치며 쉬거나 씨앗을 구경할 수 있어요. 바깥바람이 반가운 날은 호수원 산책길로 이어 가요. 사진은 2023년 3월 서울시 기록이에요.",
+    "cta": "👉 아이가 가고 싶은 공간을 저장해 두세요.",
+    "hashtags": [
+      "#서울식물원",
+      "#아이와나들이",
+      "#씨앗도서관",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-17-seoul-botanic-family-spaces",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "서울식물원 유리 온실 앞 분홍색과 보라색 곰 조형물의 전체 모습. 아래에는 곰의 앞발과 온실 유리 격자를 확대한 모습이 있다.",
+    "product_verified": false,
+    "body": "저 커다란 곰 두 마리, 유리 온실 안에 뭐가 있나 들여다보는 것 같지 않아요?\n서울식물원 기록 사진에 남은 온실 바깥 풍경이에요. 안쪽 스카이워크에선 나무 꼭대기를 가까이 볼 수 있대요.\n아이 눈엔 나무랑 곰 중에 뭐가 먼저 보일까요 🌿",
+    "reply": ""
+  }
+}

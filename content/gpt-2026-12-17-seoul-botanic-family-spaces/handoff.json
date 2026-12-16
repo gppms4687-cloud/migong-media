@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-17-seoul-botanic-family-spaces",
+  "mode": "scheduled",
+  "approved_at": "2026-12-16T16:13:46.014848+09:00",
+  "slot": "2026-12-17 14:00",
+  "source_request_sha256": "9c6c38196bba93d48eb6613a3aeab519f0f16bcda3ed7a102fe6f9e14b1c26a6",
+  "topics": [
+    "나무 꼭대기 높이에서 보는 온실",
+    "식물 이름이 궁금하면 2층 서가로",
+    "책 한 권만 펼치는 1층 쉼터",
+    "책 대신 씨앗을 만나는 도서관",
+    "유모차로는 호숫가 산책길을 따라요"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "f5433bfd59ee6e360478929455499f35b82f210bd80e23609d605cefc2933b91",
+    "out/slide_02.jpg": "1b9002d04d6e76cf29e3214b45a61193b4cfacf41b1aa6968dda256f4dde0c2f",
+    "out/slide_03.jpg": "f3c41c56bd1627763acef61666047664d32b44d3f22f7ad553c38c87cf3d63be",
+    "out/slide_04.jpg": "20c22a922d6b4ce06ebb4044fc27c8cf24ec870cd2beefcce7dc9212a31f97ba",
+    "out/slide_05.jpg": "1040c23531fa4f7921c32cdeddfcb47b5f5e7f40760736a9d81a6e6ccad4b3dc",
+    "out/caption.txt": "3af1cb8de0a25fd2df8637bc31c94e0cb12995f3ecaa791424d9c073d35a45fe",
+    "out/reel.mp4": "f234abeb4e7787a2284c5eec8bbb0d34bdd969e15cdd972b0a3cd3b3e0ccf585",
+    "out/threads_01.jpg": "30fe26cc16a0a684ade14ab5735780640f3949b26e3507ec5daacdeb0a89aa85",
+    "post.json": "401802cfe550ade9dec2f00d7aa1601025b539b36cd8e88d6811323eed3b9340"
+  }
+}
