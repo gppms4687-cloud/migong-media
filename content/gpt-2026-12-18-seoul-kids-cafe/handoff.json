@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-18-seoul-kids-cafe",
+  "mode": "scheduled",
+  "approved_at": "2026-12-17T12:49:17.517067+09:00",
+  "slot": "2026-12-18 01:00",
+  "source_request_sha256": "16f814c36a461cdfed17bb379c5de96e3d5272ce9ca17962653bd097d123e8e8",
+  "topics": [
+    "기본 요금은 회차당이에요",
+    "예약은 화요일에 열려요",
+    "연령은 지점마다 달라요",
+    "전액 감면 대상이 있어요",
+    "KT 할인과 놀이돌봄"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "b79ba17394189b019f7069674aa433e35c9c098f5c413456779bf1cc6349b299",
+    "out/slide_02.jpg": "1b49434c38f803b20c2925aa657d80ec64a2ae40a8a37f42ca0c57dfdf361306",
+    "out/slide_03.jpg": "078c8171dbbfec3b90a84b86732bb8d267b6124d1188d2fbd1bc8b2fce69ea33",
+    "out/slide_04.jpg": "85166871348c0fd6457af45128c39e6d9f22f24d2261240818a6ae985d34001f",
+    "out/slide_05.jpg": "3089c9ae9eca594d32cf74a2c68108ba4e11f25bcd5d9845808f25da3dc0db9a",
+    "out/caption.txt": "30474249f6e509edf373898edcaf0e9033e224b0ce3f524cfbb0e1a3b2fdf688",
+    "out/reel.mp4": "5ff51edc4fac7e3c635d98c50895290d8e7dc990f83d7ab78372d1e22f883c43",
+    "out/threads_01.jpg": "fada24ae2c025f8a5561c808c47be2ec1809c79a12dc9469b6b4e2d120507a4b",
+    "post.json": "fb44f0b37dcbf3baca0d038e874c503ce3610a45b08838d484b30ba643013e51"
+  }
+}

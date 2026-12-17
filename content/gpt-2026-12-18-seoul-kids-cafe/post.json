@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-18 01:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "실내 놀이공간 예시 사진, 서울형 키즈카페"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "실내 놀이시설 예시 사진, 서울형 키즈카페 예약"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "놀이시설 예시 사진, 서울형 키즈카페 연령"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "놀이터 예시 사진, 서울형 키즈카페 감면"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "놀이 구조물 예시 사진, 서울형 키즈카페 할인"
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "서울형 키즈카페, 얼마인지 아세요? 🧸",
+    "summary": "아동 2,000원에 보호자 1,000원, 회차당 요금이에요 🎈\n💰 기본 요금 · 아동 2,000원·보호자 1,000원\n🗓️ 예약 · 우리동네키움포털, 화요일 오픈 예시\n👶 연령 · 지점마다 달라 출생연도 확인\n🎫 전액 감면 · 다둥이 행복카드 가정 등\n📱 KT 할인 · 총 이용료 20% 예시\n2026.12.16 서울시 공식 안내 기준이고, 지점별 차이는 카드에 표시했어요 🙏\n여러분은 어느 지점 자주 가세요? 🥰",
+    "cta": "👉 예약 전에 저장해 주세요",
+    "hashtags": [
+      "#서울형키즈카페",
+      "#아기랑서울",
+      "#실내놀이",
+      "#키즈카페",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-18-seoul-kids-cafe",
+    "mode": "scheduled"
+  },
+  "editorial_category": "생활정보",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "실내 놀이공간 예시 사진이 나란히 있는 이미지.",
+    "product_verified": false,
+    "body": "서울형 키즈카페 요금, 1시간 단위가 아니에요 🧸\n아동 2,000원·보호자 1,000원 회차당이고, 연령과 예약 오픈은 지점마다 달라요.\n다둥이 카드 가정은 전액 감면 대상 예시에 있어요 🎫\n여러분은 예약 성공 잘 하세요?",
+    "reply": ""
+  }
+}
