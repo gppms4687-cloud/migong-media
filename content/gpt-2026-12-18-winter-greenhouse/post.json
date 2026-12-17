@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-18 04:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "서울식물원 온실, 겨울 식물원"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "온실 예시 사진, 창경궁 대온실 방문 정보"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "온실 예시 사진, 국립세종수목원 방문 정보"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "온실 예시 사진, 한택식물원 방문 정보"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "온실 예시 사진, 여미지식물원 방문 정보"
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "추운 날엔 따뜻한 온실로 가요 🌿",
+    "summary": "겨울 온실 5곳, 입장 마감과 유모차까지 봤어요 🧸\n🌴 서울식물원 · 동절기 16시 입장 마감\n🏯 창경궁 대온실 · 대인 1,000원, 유모차 미확인\n🌺 국립세종수목원 · 성인 5,000원\n🌵 한택식물원 · 연중무휴 안내\n🌸 여미지식물원 · 연중무휴, 유모차 대여 안내\n2026.12.16 공식·공공 안내 기준이고, 미확인 항목은 카드에 표시했어요 🙏\n여러분은 겨울에 어디 자주 가세요? 🥰",
+    "cta": "👉 겨울 나들이 전에 저장해 주세요",
+    "hashtags": [
+      "#겨울나들이",
+      "#식물원",
+      "#온실",
+      "#아기랑나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-18-winter-greenhouse",
+    "mode": "scheduled"
+  },
+  "editorial_category": "여행",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "서울식물원 온실과 온실 예시 사진이 나란히 있는 이미지.",
+    "product_verified": false,
+    "body": "추운 날 아기랑 갈 따뜻한 온실 5곳 모아봤어요 🌿\n서울식물원과 국립세종수목원은 겨울에 16시 입장 마감이에요.\n유모차 미확인인 곳은 카드에 솔직하게 적었어요 🧸\n여러분은 겨울 나들이 어디로 가세요?",
+    "reply": ""
+  }
+}

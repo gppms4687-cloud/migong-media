@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-18-winter-greenhouse",
+  "mode": "scheduled",
+  "approved_at": "2026-12-17T12:49:21.333629+09:00",
+  "slot": "2026-12-18 04:00",
+  "source_request_sha256": "b6bbcbae5e791653af813e6df01ff953cb693d5d9ebb7eacfe816f6dea268678",
+  "topics": [
+    "서울식물원 온실",
+    "창경궁 대온실",
+    "국립세종수목원 온실",
+    "한택식물원 온실",
+    "여미지식물원 온실"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "0eb45ac3d161b645c52ff78ecc31d8868c373b62f750d005862fb1a729d0d41f",
+    "out/slide_02.jpg": "a67af5641304d06b3a41805e357e4a6d0a0074290cdf5d9afdf990e0daaf8294",
+    "out/slide_03.jpg": "b2c4fb5695d711aa5a6bc2e30f90cdcf65cbc17eb80e15ffa0dab48f5b8388b9",
+    "out/slide_04.jpg": "4c4db347307b31490301f9ea4542db6eefa32511359b103453c574508e325ce4",
+    "out/slide_05.jpg": "ca487822f6ff4a1f563dd53c7b5439bf44993ec6701cfae5585b117229345d77",
+    "out/caption.txt": "db543a78be86676118d9cc07d375b372af5c990a737e9b67a72248c77b7ab6ab",
+    "out/reel.mp4": "34b54f934bcd5ef9528166f40f36b9d3cfb0a48a3f8bd39166f2a1f807174d21",
+    "out/threads_01.jpg": "0cad6ae03d52c75ac59d61aac6ac85ceedddd45a4c33610bef413a83e0fdc0dc",
+    "post.json": "85c1eed2bc78689b7917f91eee8d6df0bd9ded0b8db80ff5c1021fddbb8b2378"
+  }
+}
