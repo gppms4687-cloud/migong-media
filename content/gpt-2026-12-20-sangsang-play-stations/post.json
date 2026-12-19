@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-20 08:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "아이의 손이 곡선 모양 판 위의 작은 무늬 조각에 닿아 있다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "아이들과 보호자가 벽에 장식된 작품과 아래 전시대를 들여다본다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "넓은 벽에 색색의 세계지도가 비치고 가족이 앞쪽 화면을 본다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "아이들이 전시대 앞에서 벽에 비친 색과 그림자를 본다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "전시장 입구 벽에 쏴아 물놀이 글씨와 물방울 그림이 있다."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "아이 손이 먼저 가는 전시는 어디일까요? ✨",
+    "summary": "무늬 조각을 돌리고 지도 화면을 누르고, 그림자 극장에선 두 손을 펼쳐 봐요. 물놀이까지 할 날은 여벌 옷 한 벌도 가방에 쏙 넣어요. 사진은 서울시의 2026년 1월 현장 기록이에요.",
+    "cta": "👉 아이와 해 보고 싶은 놀이를 저장해 두세요.",
+    "hashtags": [
+      "#서울상상나라",
+      "#아이와나들이",
+      "#어린이박물관",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-20-sangsang-play-stations",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "위에는 서울상상나라 물놀이 전시에서 영상 벽을 향한 물총과 수조가 보이고 아래에는 분사기 손잡이와 물줄기가 확대돼 있어요.",
+    "product_verified": false,
+    "body": "물놀이하러 갔는데 종이도 없이 그림을 그린다고요?\n서울상상나라에선 물총을 쏘면 화면에 그림이 나타나요.\n방수 가운은 따로 제공하지 않아서 여벌 상의 하나 챙기면 마음이 편하겠어요 💧",
+    "reply": ""
+  }
+}

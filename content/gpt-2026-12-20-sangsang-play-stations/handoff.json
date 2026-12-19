@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-20-sangsang-play-stations",
+  "mode": "scheduled",
+  "approved_at": "2026-12-20T07:08:29.118642+09:00",
+  "slot": "2026-12-20 08:00",
+  "source_request_sha256": "723e2ce19f569d1ce585e429329ffcd2d716208426c4238426efc1508cf93b24",
+  "topics": [
+    "무늬 조각으로 선을 이어요",
+    "마차에서 재료를 찾아요",
+    "세계지도를 톡 눌러요",
+    "손 모양이 그림자가 돼요",
+    "물놀이 전엔 소매부터 걷어요"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "751aadf25fc104218d12c1482039706ff2134974577712732edb9a43972e71ce",
+    "out/slide_02.jpg": "308a67f9184881f3d44d7edac156ef9f80ce62e99b552674b33c05ca6abcf6ec",
+    "out/slide_03.jpg": "3d03b23084051ec6082c16473eb027c15a0f1406be3780d2eb906c944bc0661d",
+    "out/slide_04.jpg": "c5c1990fc0dc5af18e48202a778bb30bdd208be5f3cda6dc871013224b21b6f7",
+    "out/slide_05.jpg": "895be0e74e340c7644f9d1f4bf07d20f76d5cc1cd28c9c5d3cc26d693324d1f0",
+    "out/caption.txt": "a963a3e65542fee85d462b8e0d9451bc1cae2274c90e88693b37d1e0ab3a5f82",
+    "out/reel.mp4": "0f168896d7b74bf25365f75f020a8fa7af545c07ce4c232369e3a6efc44f435b",
+    "out/threads_01.jpg": "33dd422de4fc2797e8e426e6d7494de377c9b543d8731539a1e5615b031bb3ba",
+    "post.json": "8a4e78719842db556bde5d172c1d0e19f0b9e6888ab0f55f736390cb89b7738b"
+  }
+}
