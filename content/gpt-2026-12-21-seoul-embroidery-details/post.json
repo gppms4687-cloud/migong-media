@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-21 04:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "붉은 굴레 양쪽에서 연두색과 남색 띠가 내려오고 끝에는 붉은 장식이 달려 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "푸른 테두리의 병풍 여러 폭에 꽃 핀 나무와 새가 수놓여 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "둥근 부채 옆에 붉은 고리와 매듭, 긴 술이 놓여 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "연두색 테두리 안에 작은 글씨가 줄지어 있고 오른쪽 폭에는 큰 붉은 글씨가 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "갈대 사이에 앉은 기러기와 날개를 펴고 나는 기러기가 병풍을 가로질러 이어져요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "아이 눈에는 자수 병풍에서 뭐가 먼저 보일까요? 🪡",
+    "summary": "서울공예박물관 온라인 전시 사진 다섯 장으로 집에서 무늬 찾기를 해요. 새를 좋아하면 꽃과 기러기를, 글자에 관심이 많으면 글씨로 가득한 병풍을 같이 들여다봐요. 🌿",
+    "cta": "👉 아이와 한 작품씩 볼 때 꺼내게 저장해요.",
+    "hashtags": [
+      "#서울공예박물관",
+      "#아이와미술감상",
+      "#자수병풍",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-21-seoul-embroidery-details",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "서울공예박물관 자수 구운몽도 병풍. 위에는 열 폭이 이어진 전체 모습, 아래에는 산과 지붕이 수놓인 가운데 부분이 크게 보여요.",
+    "product_verified": false,
+    "body": "병풍 사진을 확대하면 뭐가 보일까요?\n서울공예박물관 구운몽도에는 알록달록한 산 아래 지붕도 숨어 있어요.\n아이랑 지붕 하나씩 찾으며 보는 재미가 있겠어요 🌿",
+    "reply": ""
+  }
+}

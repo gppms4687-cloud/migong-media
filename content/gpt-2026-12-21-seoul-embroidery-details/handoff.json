@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-21-seoul-embroidery-details",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T00:07:30.780772+09:00",
+  "slot": "2026-12-21 04:00",
+  "source_request_sha256": "408c7175f7bee0d825a7e8e6072ff0c23917434ce1d85dbe51efe59703b5c9ea",
+  "topics": [
+    "굴레 양쪽에 색띠가 쏙",
+    "꽃 사이에 새가 숨어요",
+    "부채 옆에 붉은 술이 길게",
+    "글씨도 실로 놓았어요",
+    "기러기는 어디로 날까요?"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "d6e34528134f902a4a6a8255999a8f79a9ea00fd832b44757d7ab0fae0a78acf",
+    "out/slide_02.jpg": "7e086a826d2f621d98fcc2a23193f8b9a029a5a9c0335420015477910483ce9d",
+    "out/slide_03.jpg": "4ea062ef1603cbd6abb7f697eb5e1c808f9ea8c887df36ba5351b26acbbe055c",
+    "out/slide_04.jpg": "ae1d7f2f91c26a8b314ff03e0447323fd6eec9f1e0443bdc1e186c99ab4d4c0f",
+    "out/slide_05.jpg": "748dfd75aa344ada8f837340c726ab8c8938539fd7f727c28f427deacf6ad9c4",
+    "out/caption.txt": "c1ab958de33f6f8e09def0e5eeb3ac6c382948db1c01835465b7465aba866acd",
+    "out/reel.mp4": "f13812ee852ae2aeb1d62b78ce77b12cbe0d08cc1f19468d624dfc04e601944e",
+    "out/threads_01.jpg": "11becd7c4cfe46c256a4c3b3f07070754f3bca127a3e488488d206852b13bb53",
+    "post.json": "0c5c9937acb7df7aa217b1c92885f1cc690cf0f6d3762bd412041f7ee35c62ee"
+  }
+}
