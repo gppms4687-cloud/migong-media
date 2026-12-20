@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-20-sewer-museum-family",
+  "mode": "scheduled",
+  "approved_at": "2026-12-20T10:02:08.072765+09:00",
+  "slot": "2026-12-20 11:00",
+  "source_request_sha256": "453bcc4840f802b04f9933f60862898629ff9145ea0bb3ddd96aa799af34b3a4",
+  "topics": [
+    "장한평역에서 서문으로",
+    "1층은 하수의 길부터",
+    "2층은 어린이 눈높이로",
+    "3층에선 천장을 봐요",
+    "옥상에서 물길을 찾아요"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "a8204beed665cdb055ab3c9b3f4a2bf37a0df3b723a16adcb2965f19c1437cb5",
+    "out/slide_02.jpg": "d8fc3a35d65d9af0ea38039c3ef5d5e43a9a7d79d1f05a5db8764517dea4ddff",
+    "out/slide_03.jpg": "62e4e4a73a478028b062bd837b97ae8c1b1c87b472aed8ad91a40b41ee6301ea",
+    "out/slide_04.jpg": "a7d1398acc7a53adb208ed2b4a4c0324648d46129ded0b5430c72896e1a2103b",
+    "out/slide_05.jpg": "eb31d54c0a196ef71a4690dc0c60e5006921f9439cf7d934432917dbebce72ff",
+    "out/caption.txt": "80f406ffc61de15500b6f005507b2ec5f8778fd0d3a951f0031cf12377e5c975",
+    "out/reel.mp4": "bb741cf34f4c000aff667c356b9ec7cee996f79022713b75d641aac44d20512d",
+    "out/threads_01.jpg": "f6cc87b5f6e76ebb69b226cc9ac8e362d50e252f8ab285ca06480283ac874f91",
+    "post.json": "ff283ec3759929d6da691ff0b3370fb7b28f738dc383f7f580f88176a5545429"
+  }
+}
