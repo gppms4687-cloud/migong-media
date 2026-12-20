@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-21 01:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "유리 외벽에 보라매안전체험관 이름이 보이고 앞쪽으로 진입로가 이어져요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "붉은 벽 앞 흰 접수대와 바닥의 대기선이 보여요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "체험실 유리창 옆에 둥근 화면이 있고, 창 안으로 실내 세트가 보여요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "체험장 벽에 침수 공간과 비바람 등 체험 장면을 소개하는 안내판이 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "버스를 본뜬 체험실 안에서 앞유리와 양옆 창, 천장 조명이 보여요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "아이와 안전체험, 어떤 코스를 예약할까요? 🌼",
+    "summary": "보라매안전체험관 재난체험은 초등학생 이상이 대상이고 어린이는 보호자와 함께해요. 지진과 풍수해는 자연재난 코스, 버스 화재는 교통 상황을 다루는 체험이에요. 한 번에 모두 도는 일정은 아니어서 원하는 코스를 골라야 해요. 12월 21일 월요일은 휴관이에요.",
+    "cta": "👉 아이와 예약할 때 보게 저장해요.",
+    "hashtags": [
+      "#보라매안전체험관",
+      "#가족안전체험",
+      "#초등체험",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-21-boramae-family-safety",
+    "mode": "scheduled"
+  },
+  "editorial_category": "안전건강",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "위에는 어린이가 입은 검정 가슴장화의 몸통과 다리 부분, 아래에는 체험장 옷걸이에 걸린 하늘색 우비가 보여요.",
+    "product_verified": false,
+    "body": "안전체험 가는데 여벌옷까지 챙긴다고요?\n보라매 풍수해 체험에선 장화 달린 옷을 입고 비바람을 만나기도 해요.\n아이 옷 챙길 때 엄마 양말도 한 켤레 슬쩍 🧦",
+    "reply": ""
+  }
+}

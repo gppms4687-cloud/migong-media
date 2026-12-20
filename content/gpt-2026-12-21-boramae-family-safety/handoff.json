@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-21-boramae-family-safety",
+  "mode": "scheduled",
+  "approved_at": "2026-12-20T20:07:38.302572+09:00",
+  "slot": "2026-12-21 01:00",
+  "source_request_sha256": "22ee771affdb8e5d0ed1e6b9fc7b9b992f3f27fc09d92c7935877c4dbc46f13f",
+  "topics": [
+    "월요일엔 체험관이 쉬어요",
+    "재난체험은 예약부터",
+    "지진은 실내 세트에서",
+    "풍수해 코스는 옷 준비도",
+    "버스 안에서도 화재 체험"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "29cbac5c271e37b9cb9ee4bbe641532c1a5e0ceb37dbb7eb47666accf47c6aa4",
+    "out/slide_02.jpg": "be46c5dbeb1d86f300408d730a51722dc36984710be8658ea499d3ec30314c5b",
+    "out/slide_03.jpg": "ed6dd8a2f2598f8217be046c99693489d45fd2a64ac8183d3f11d957b3d5d8d0",
+    "out/slide_04.jpg": "799c270207227071ca1278d76d596ad3121ab6867b41c67b2c96f3494bbee5a0",
+    "out/slide_05.jpg": "1d397a98acf4286361ef42293fcbb1a4df2ea8673a1ac2b369f3053c125802e0",
+    "out/caption.txt": "8791dcbf677ae9c9c96aeaf319507da6bb8eec2deb363d7f16e801b595b5c710",
+    "out/reel.mp4": "631c88f2f5b64fbb9813364e56080d75accdc9589087ca6b5c367e15b98696f4",
+    "out/threads_01.jpg": "113d6cd9545f55c0dc309fa4ff524ca79e57e02d837835d8d55f5ba3cc5f3845",
+    "post.json": "e2b51c5cf70efdc6cde53c848f90b5e3f409a3653e62c7379fac3d3799073529"
+  }
+}
