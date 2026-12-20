@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-20-seoul-folk-music-route-v2",
+  "mode": "scheduled",
+  "approved_at": "2026-12-20T16:10:54.571057+09:00",
+  "slot": "2026-12-20 17:00",
+  "source_request_sha256": "90896c3ffd0b3e2fbce5cfc9476b884b1207b13ea6cf332d6ce3a03ed256d84f",
+  "topics": [
+    "돈화문 맞은편 한옥으로",
+    "상설전시는 지하 1층으로",
+    "놀이 노래는 귀로 들어요",
+    "영상은 지하 2층에서",
+    "기획전은 옆 별채로"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "965467e13ad1fe6c096c28b71b4c3318009d10856b26567c66e73920f4ce3756",
+    "out/slide_02.jpg": "e57dfce53f3c6ddb82c3c958cf38c41dc18c795f080c1c65bf52acc2b9826379",
+    "out/slide_03.jpg": "931ec89c0bdb7ad4c5f4001fb9327c5890379f73b7d1a36facc9e73bf01f53ce",
+    "out/slide_04.jpg": "ae3f3a13306c0ca16989edf7903d4c333576e2945b8263b5cec876052e5a61a4",
+    "out/slide_05.jpg": "7508f33ac4827e0722e7743fc2a861bbbd7a1efa77abd3c7bf97ed89dc37521f",
+    "out/caption.txt": "5b57dd3103e6cb4b9ccddbdefb819c95786fb9630e6a9b8d1bc5fe76f0546753",
+    "out/reel.mp4": "cfc45dc5c1cb19dccb81e08d4768ae78d1d8d02a7dde4205b8300376e49b84f9",
+    "out/threads_01.jpg": "e8de9de733d1a570a5ad605da2b5b04c62f8623072c4cd3e3e0b584d36dbd814",
+    "post.json": "1cdf1afc188332ebeac4406e19741c1e0e1a8bca62b65d193d525cdf121a0518"
+  }
+}

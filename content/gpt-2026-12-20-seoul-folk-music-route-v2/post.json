@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-20 17:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "눈 덮인 화단 뒤로 서울우리소리박물관 글자와 한옥 입구가 보여요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "낮은 전시대와 둥근 청음 장치가 있는 상설전시실이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "벽면의 둥근 전시 장치 옆에 손으로 들 수 있는 수화기가 걸려 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "어두운 영상감상실에 푹신한 좌석들이 큰 화면을 향해 놓여 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "기와 처마 아래 별채 입구에 기획전시실 방향 표지가 서 있어요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "아이랑 민요를 처음 들으러 간다면 어디부터 가볼까요? 🍀",
+    "summary": "창덕궁 돈화문 맞은편 서울우리소리박물관은 무료예요. 지하 1층에서 놀이 노래를 듣고, 지하 2층에선 앉아서 영상을 볼 수 있어요. 기획전시실은 본관 옆 별채에 있어요. 12월 21일 월요일은 휴관이에요. 다음 관람일은 22일 화요일이고, 오전 9시부터 오후 6시까지 열어요(입장 마감 오후 5시 30분).",
+    "cta": "👉 다음 종로 나들이 때 보게 저장해요.",
+    "hashtags": [
+      "#서울우리소리박물관",
+      "#무료나들이",
+      "#아이와종로",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-20-seoul-folk-music-route-v2",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "위에는 나무 기둥과 기와 처마가 보이는 서울우리소리박물관 한옥 입구, 아래에는 벽에 걸린 청음용 수화기와 작은 화면들이 있어요.",
+    "product_verified": false,
+    "body": "아이랑 한옥에 들어갔는데 벽에 수화기가 걸려 있다면요?\n서울우리소리박물관에선 그걸 귀에 대고 민요를 들어요.\n널 뛰는 소리라니, 엄마도 옆에서 한 번 들어보고 싶어요.",
+    "reply": ""
+  }
+}
