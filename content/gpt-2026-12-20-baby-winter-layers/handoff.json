@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-20-baby-winter-layers",
+  "mode": "scheduled",
+  "approved_at": "2026-12-19T20:43:00.380676+09:00",
+  "slot": "2026-12-20 21:00",
+  "source_request_sha256": "bea90ed6cde29cc79768ca14ed5d60e057bd00ff9f3dcbe051e628ced6d397b6",
+  "topics": [
+    "어른보다 한 겹 더",
+    "모자·장갑·신발 덮기",
+    "목 뒤로 과열 확인",
+    "실내에선 모자 벗기기",
+    "카시트 패딩 주의"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "ce12f872baa52d48560278c8fe24c238eb7a33b1ff6bc52828e0019bb79fb19a",
+    "out/slide_02.jpg": "fe1306da567b980f82a51cb25cfc9bed59f60793e3348241ecd1cd756c0bf334",
+    "out/slide_03.jpg": "f11ff4be9ee31d25d29f07f51676afe186a4dc97d4f9c7b96859cdab5a0e7eb3",
+    "out/slide_04.jpg": "2d227941c0de15b9e2aa784973ec8c768cd724776144e1ecc5f0d72d18be42f6",
+    "out/slide_05.jpg": "1f7b3bdef10b543fc7149b7da582820f0efdccbeee6bbf785e47669919748a87",
+    "out/caption.txt": "05800a893dbff844915b9ba00ae4e32070f58f625c0c84431bac9db0f89a2afc",
+    "out/reel.mp4": "2714ed159eee1a27314a69449e213c6937fb41e1742faa960062f9049f08e924",
+    "out/threads_01.jpg": "4e068a61e5d68c4475de85ede73f47e72b0e9fa0af5468b3b7f8cdbccc858ccb",
+    "post.json": "e3b58acc6ee5b79f856025fb75aaabe9d913d85708fc49d62c0b3efe53be1db6"
+  }
+}
