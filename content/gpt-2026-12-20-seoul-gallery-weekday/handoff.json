@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-20-seoul-gallery-weekday",
+  "mode": "scheduled",
+  "approved_at": "2026-12-20T13:06:58.884209+09:00",
+  "slot": "2026-12-20 14:00",
+  "source_request_sha256": "fc15485277fb16f0877a3590e74ef23d61b6650d53c64ff45055142499aa8945",
+  "topics": [
+    "시청 지하에서 잠깐 쉬어요",
+    "간식 이야기는 분홍 실험실에서",
+    "쌓기 좋아하면 큰 블록부터",
+    "작아진 서울에서 우리 동네 찾기",
+    "발밑 한강버스 따라가기"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "f3c92e5673dce54f94441fa2025284b4262d9be6760ce57d4426435fc2106f29",
+    "out/slide_02.jpg": "e6458bbd513a5b560fe6777b0f5299951fc2ed151f270fc5b3dab2afeb146541",
+    "out/slide_03.jpg": "7e74a6481287d15262624f9945e01074c91a877c921e73e039061e08abb12ec7",
+    "out/slide_04.jpg": "a60a4c1ef83e22be1f251cac6a3e90e552901cc31b2e160d5711d92e499e0b78",
+    "out/slide_05.jpg": "c3ee8e3e13a1b646e5f696736404560b5eeb866dd792f126833a201351c88fd3",
+    "out/caption.txt": "776d5f238e9ea0e2bc4c1a7d7c1a94f7a88cc33f64588c03ef26c4c0863889d8",
+    "out/reel.mp4": "a6a7de07d84461c741287be5a4ab072f3c14266be3c5f09a3c445b5e1be530da",
+    "out/threads_01.jpg": "94a7cb597f56ae17abc1d6f3130d99db1c009573d006e13319808e035ed6c15f",
+    "post.json": "6d4bd77c21fa19e580810976b3784469392cdd7f26d24b818eb261a046d50cb5"
+  }
+}

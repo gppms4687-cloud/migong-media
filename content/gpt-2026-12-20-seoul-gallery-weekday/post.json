@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-20 14:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "낮은 탁자와 의자가 놓인 라운지에 가족들이 쉬고 있다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "분홍색 체험 부스 안에 어린이용 탁자와 의자가 있다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "아이들 앞에 노랑·분홍 대형 블록이 쌓여 있다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "불빛이 켜진 도시 모형 사이로 푸른 강이 구불구불 이어진다."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "두 아이가 빛으로 비친 바닥 지도 위에 서 있다."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "서울시청 지하에 아이가 쉬어 갈 곳이 있을까요? ✨",
+    "summary": "평일에 서울갤러리로 간다면 키즈라운지부터 찾아보세요. 9월 현장 사진에는 식습관 체험과 커다란 블록이 담겼어요. 내친구서울 1관에는 서울 전체를 줄인 모형과 바닥에 펼쳐지는 한강도 있어요. 체험 구성은 방문 전에 확인해 주세요.",
+    "cta": "👉 다음 평일 나들이를 위해 저장해요.",
+    "hashtags": [
+      "#서울갤러리",
+      "#서울시청",
+      "#무료나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-20-seoul-gallery-weekday",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "위에는 로봇카페 주문 화면과 카운터 전체, 아래에는 유리 안쪽의 로봇 팔과 음료 수령구가 보인다.",
+    "product_verified": false,
+    "body": "시청 지하에서 잠깐 쉬려는데 커피 내리는 건 로봇?\n서울갤러리 지하 1층엔 로봇카페도 있어요.\n전시 보고 나오는 길에 아이 눈은 저쪽으로 갈 듯 ☕",
+    "reply": ""
+  }
+}
