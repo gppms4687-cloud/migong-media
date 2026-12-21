@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-23-winter-library-moya-raon",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T18:26:07.794539+09:00",
+  "slot": "2026-12-23 17:00",
+  "source_request_sha256": "7b9788189b3c67bb14e192c1de9254ff7d0c9b2fc4cfa89b749fca31b924ebf9",
+  "topics": [
+    "방학엔 도서관 나들이",
+    "어린이작업실 '모야'",
+    "반포도서관 정보",
+    "일원라온영어도서관",
+    "일원라온 이용 정보"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "2c13ee02e50f4483b4fec732662f20576a5c2a3d68f60c45648a3a0a41c0d032",
+    "out/slide_02.jpg": "cc1c38cf00b6720726f420a852e7c5f4b96e126e5a2aa22d373ca95d81cc24fe",
+    "out/slide_03.jpg": "f30b72c97a59412fb96ac2c7d09fa1f09ba11ee0685958cebc2459956d016756",
+    "out/slide_04.jpg": "2784a7e83f035ebbaa57c2d2e49a595910bd7c84bc8615be8c9c950b99df13c8",
+    "out/slide_05.jpg": "f65aa563a2ef5aa5c208582eb12f27f2530690b4eea4398e0ca8505fa36cfbb9",
+    "out/caption.txt": "5d255630c5eab165a3089036edbf0977090adf30d1762449a76646e15f0e07b0",
+    "out/reel.mp4": "0a0b6dcc6bf65d4d16d6ec362a13eac71e2bfa97d1a877bda94a568a71810a06",
+    "out/threads_01.jpg": "6315de7d65638a09d66f772148c4bd4d418df41857ba9723a978c00f2f0a2d8f",
+    "post.json": "103ade32e56229666c33b85409b7c1e86c6705c92fbd6ffb472b4c2d58d793c3"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-23 17:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "알록달록한 어린이 책이 낮은 책장에 꽂혀 있어요(소개 도서관 아님)."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "둥근 기둥 옆에 책장과 녹색 의자가 있는 어린이 자료실이에요(소개 도서관 아님)."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "알록달록한 어린이도서관 건물 외관이에요(소개 도서관 아님)."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "붉은 벽돌 어린이도서관 건물 입구예요(소개 도서관 아님)."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "현수막이 걸린 구립도서관 입구 계단이에요(소개 도서관 아님)."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "방학엔 도서관에서 만들고 읽어요 📚",
+    "summary": "추운 날 아이랑 오래 머물기 좋은 구립도서관 두 곳이에요 📚\n✂️ 서초구립 반포도서관 어린이작업실 '모야'에선 재료로 직접 만들기를 무료로 해요\n🕘 방학 중엔 11:00·14:00·16:00 회차, 당일 오전 9시부터 누리집 선착순 예약이에요\n📖 강남구립 일원라온영어도서관에선 영어 원서를 무료로 읽고 빌려요\n🎬 원어민 영어 독서 프로그램과 애니메이션 상영 '라온시네마'도 있어요\n🚫 두 곳 모두 월요일 휴관, 반포도서관은 12월 25일·1월 1일도 쉬어요\n회차·프로그램은 도서관 누리집에서 꼭 확인해 주세요. 2026.12.18 서울시 기사 기준이에요 🙏",
+    "cta": "👉 방학 계획 세울 때 꺼내 보게 저장해 두세요",
+    "hashtags": [
+      "#겨울방학",
+      "#도서관나들이",
+      "#반포도서관",
+      "#일원라온영어도서관",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-23-winter-library-moya-raon",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "어린이 자료실 책장 사진과 벽돌 어린이도서관 건물 사진이 나란히 있는 이미지예요.",
+    "product_verified": false,
+    "body": "방학에 아이랑 갈 무료 도서관 두 곳이에요 📚\n반포도서관 어린이작업실 '모야'는 만들기 체험을 무료로 해요. 방학 중 11:00·14:00·16:00 회차이고, 당일 오전 9시부터 선착순 예약이에요.\n일원라온영어도서관은 영어 원서를 무료로 읽고 빌릴 수 있어요.\n두 곳 모두 월요일은 쉬어요.",
+    "reply": ""
+  }
+}
