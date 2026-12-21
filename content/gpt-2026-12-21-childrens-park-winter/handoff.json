@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-21-childrens-park-winter",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T13:35:20.731197+09:00",
+  "slot": "2026-12-21 14:00",
+  "source_request_sha256": "0b2e96cae2cc13d68996af42fed08bdd9ff76d388c33f5fb1d23f458b522d576",
+  "topics": [
+    "입장료 없는 공원이에요",
+    "동물원은 10시~5시",
+    "추운 날 쉬는 동물",
+    "먹이는 주지 않아요",
+    "지하철로 가면 편해요"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "87018b0e156c77bc8219354401a0f62fb3266001f82c35f9973e4078fdf34fc8",
+    "out/slide_02.jpg": "9c03db3675669a2bf9132004d43f1e086c66ee7183a080172fd0528588cb66db",
+    "out/slide_03.jpg": "f95839a379489ccf2c2da71c417237453a838c5fa1051d250d57a7845fefd2ca",
+    "out/slide_04.jpg": "480d931c25e946da6684511fd086738b67c41c0a04e5e80b909a9adfa68e04f8",
+    "out/slide_05.jpg": "ded78ce6919341e691458895c0a024a8b29d9b3b2fa81efb83f0862dfc1ae1d1",
+    "out/caption.txt": "39238aed9486b606e3b2d620fc336a8923d544620dc7258c000df81954905ac4",
+    "out/reel.mp4": "6144426aac3a21fdb31ba8a5ed3372288d70a46474a3014002bc8a76c77bbb54",
+    "out/threads_01.jpg": "86b5009d262d94475589c627ffa2b82a79803bce88867c21bde4e5753054110a",
+    "post.json": "28224e8bca6ed02c87b59f3aa8e160913c0b7da37f4911e5317992ca3c7b3adb"
+  }
+}
