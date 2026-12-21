@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-21-seoul-water-museum",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T11:54:50.920231+09:00",
+  "slot": "2026-12-21 17:00",
+  "source_request_sha256": "e7517610c50f6f7c2861c87d47ea327ef28087afcbb667f83593cc01dde3fa89",
+  "topics": [
+    "월요일만 쉬어요",
+    "서울숲역에서 걸어서 300m",
+    "유모차는 빌릴 수 있어요",
+    "해설은 40분, 예약만",
+    "여과지 안을 걸어 봐요"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "6117f4c94f342bac021408e5f5748811e71d37553b7edfc7a61a925f362c28b7",
+    "out/slide_02.jpg": "ec476cd64e860be8a2df8a5157fd5aa58ea113bae5d76d54469408fc960b8416",
+    "out/slide_03.jpg": "bcd8eb0916a947804709bdd2b52bbfd532b7b31b46f9dac004715ebae61dc469",
+    "out/slide_04.jpg": "a23a4982086599974a643dc7ca7fadb58aadc640954e64007cd4081239042f74",
+    "out/slide_05.jpg": "71221f23a5fda2921d757042a8454ef5139bae084fb639b59c1dc141980217cf",
+    "out/caption.txt": "d388d5cab8a2b161c192b3fa34fbb84c9588c1477179cc2b55584c2cfc8c33d3",
+    "out/reel.mp4": "b4492481e42a92a0b81c0b4eae16c3fd88ae84158c65521dd4b5b78808a79848",
+    "out/threads_01.jpg": "1a039f539bd55e88278b07062633f9afbe3baf5992d2b52eebe4a9b2200de19b",
+    "post.json": "7cc4e17212bb84b7aa4bd307b2ff605d73e0a9940d0b363ce06fd441404baaaa"
+  }
+}

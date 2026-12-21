@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-21 17:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "붉은 벽돌 벽과 돌 현관, 아치형 창이 있는 수도박물관 본관 건물이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "잔디로 덮인 완속여과지 마당 위로 파란 하늘과 아파트가 보여요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "주황색 벽을 따라 물 이야기 전시 패널과 체험 화면이 이어진 물과환경전시관 내부예요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "나무 지붕 아래 커다란 옛 펌프와 100년의 역사 전시 패널이 놓인 본관 내부예요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "둥근 아치 기둥이 줄지어 선 어둑한 완속여과지 내부를 조명이 비춰요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "수돗물은 어디서 올까요? 아이랑 서울숲 옆 수도박물관에 가 봐요 💧",
+    "summary": "1908년에 지은 붉은 벽돌 본관과 옛 여과지가 그대로 남아 있는 무료 박물관이에요 🏛️\n🕘 09:00~18:00 · 매주 월요일 휴관\n🚇 서울숲역 3번 출구에서 걸어서 300m\n🍼 유모차는 물과환경전시관 안내데스크에서 빌려요\n🎧 전시해설 40분은 사전 예약, 그냥 가도 QR 해설이 있어요\n🧺 도시락은 야외 휴식공간에서 먹을 수 있어요\n운영 정보는 2026.12.21 서울아리수본부 안내 기준이에요. 가기 전에 한 번 더 확인해 주세요 🙏",
+    "cta": "👉 서울숲 나들이 전에 꺼내 보게 저장해 주세요",
+    "hashtags": [
+      "#수도박물관",
+      "#서울숲나들이",
+      "#아이랑나들이",
+      "#무료박물관",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-21-seoul-water-museum",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "잔디 언덕 아래 여과지 입구와 잔디밭에 놓인 커다란 옛 펌프 사진이 나란히 있는 이미지예요.",
+    "product_verified": false,
+    "body": "서울숲 옆에 1908년 정수장이 남아 있는 거 아셨어요? 💧\n수도박물관은 무료이고 월요일만 쉬어요.\n잔디 아래 옛 여과지 안까지 걸어 들어가 볼 수 있대요.\n서울숲 갈 때 아이랑 같이 들러 볼 만한 곳이에요 🌳",
+    "reply": ""
+  }
+}
