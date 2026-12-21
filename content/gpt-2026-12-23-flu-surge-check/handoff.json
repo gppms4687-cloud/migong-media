@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-23-flu-surge-check",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T16:38:02.323065+09:00",
+  "slot": "2026-12-23 04:00",
+  "source_request_sha256": "72cd1dde2c1f69f385c722dc251d2d11a3139a6186f4b44e00f9ee24a0360f01",
+  "topics": [
+    "독감, 7주째 늘고 있어요",
+    "7~12세가 가장 많아요",
+    "입원환자 7년 만에 최다",
+    "아직이면 지금 접종해요",
+    "생활 속 예방수칙"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "74e9df64e3b1c6dd7144fc19a83051ab15b2949b028a9797983fcfce1a19dae9",
+    "out/slide_02.jpg": "8682c5d9cdb99e2e1e693b787dedc6a076c51e83690dd198f47ace6d216f8eec",
+    "out/slide_03.jpg": "c4ab47b248a15fb7c9d7af1cb09aaa19794b46f7a2e73d587dc97dc4c200fce2",
+    "out/slide_04.jpg": "147c26fce98db26f071aae605112ee7963a21eedfef51f2b5e370703edbdc569",
+    "out/slide_05.jpg": "ec1f839cae6d16cc66dfe85cf37443159edd404000b566490ec2e8c93ead7f9d",
+    "out/caption.txt": "65d4c12e5c295a7efdca7f6af6654ddd027633ea9643e1f0c1eb98594c57b5c9",
+    "out/reel.mp4": "f492b56b4dcca1301f232d9990ca6307921685b315fae5c9cc2796d4efe57b3b",
+    "out/threads_01.jpg": "4de3eb4070ee37d0f4e0fae7d09ad01634ba519bee326fbeeff66d3f9e15e716",
+    "post.json": "97d02fa302c0ecd6ee8a2a3d94eceed26b1852cf0b5a7142d237e67e59ba5259"
+  }
+}
