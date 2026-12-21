@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-22-seoul-plaza-rink-tips",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T16:02:12.460960+09:00",
+  "slot": "2026-12-22 21:00",
+  "source_request_sha256": "f30cab4dae8c31c0bc1238f11bf5bcc30817919db1ecf3a904c6f066459cbe5e",
+  "topics": [
+    "1시간 1,000원이에요",
+    "예약은 매주 월요일 10시",
+    "아이 이용 조건 확인",
+    "요일별 운영 시간",
+    "안 타도 즐길 거리"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "620ec10b0677de00ef8e34b7d1beb7b15a67830ba79d52984d0096a5380d3715",
+    "out/slide_02.jpg": "7164d75b5cd57c8208380166262d7c1e08311fbb20f176cb4861a4b19016b7cc",
+    "out/slide_03.jpg": "5e626ab0ecd0a434f7fc6cccabe8f4067a95203b8fb20583676b1b55c94d4b31",
+    "out/slide_04.jpg": "92ddf4a77266ecea96e9c87681e8b22e28aeac014011bd7e338c117d3cab63d2",
+    "out/slide_05.jpg": "3845c3304d7cd22801aeacfba00c154c0cfe55e0c526e505ca5d4474d68ebb80",
+    "out/caption.txt": "348bcc3c9ce8a9836e5c2a04bb5a399caadd0c75175bec1d16942b1c4c5c15a1",
+    "out/reel.mp4": "8f1945e632c323c7b216065545f40688758b5dd30457bfa1df9053e35ee9e380",
+    "out/threads_01.jpg": "3bcc45157df698f8845e79d0105df2a7e639d07bb5b164fdd6715140a91a478a",
+    "post.json": "36800684ddde1b85ab809f40d38ab4dd956e8da8634f68857762cc5db1b9950e"
+  }
+}

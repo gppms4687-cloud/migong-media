@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-22 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "서울광장 스케이트장에서 헬멧을 쓴 아이들과 시민들이 스케이트를 타고 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "높은 빌딩 사이 서울광장 빙판 위에서 많은 사람이 스케이트를 타요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "햇살이 비치는 빙판에서 아이들이 줄지어 스케이트를 타고 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "옛 서울시청 건물 앞 빙판에서 사람들이 스케이트를 타요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "잔디가 깔린 서울광장과 뒤편 서울시청 건물을 위에서 내려다본 모습이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "아이랑 서울광장 스케이트장 가 볼까요? ⛸️",
+    "summary": "12월 18일 문을 연 서울광장 스케이트장, 가기 전에 이것만 챙겨요 ⛸️\n💰 1인 1시간 1,000원이고 스케이트화·헬멧·무릎보호대 대여가 포함돼요\n📅 예약은 매주 월요일 오전 10시에 다음 주 이용분이 열려요(네이버 예약)\n👧 2020년생 이전 출생부터 탈 수 있고 스케이트화는 180mm부터 빌려요\n🌙 일~목 21:30, 금·토는 다음 날 0시 30분까지 운영해요\n🍓 딸기 아이스마켓·카페·굿즈샵은 이용권 없이도 들를 수 있어요\n2027년 2월 9일까지 운영해요. 서울시 내 손안에 서울 2026.12.16 기사 기준이에요 🙏",
+    "cta": "👉 주말 나들이 전에 꺼내 보게 저장해 주세요",
+    "hashtags": [
+      "#서울광장스케이트장",
+      "#아이랑나들이",
+      "#겨울방학나들이",
+      "#서울나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-22-seoul-plaza-rink-tips",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "빌딩 사이 서울광장 빙판에서 사람들이 스케이트를 타는 사진과 잔디가 깔린 서울광장과 시청 건물 사진이 나란히 있는 이미지예요.",
+    "product_verified": false,
+    "body": "서울광장 스케이트장, 아이랑 가기 전에 체크해요 ⛸️\n1인 1시간 1,000원에 스케이트화·헬멧·무릎보호대 대여까지 포함이에요.\n예약은 매주 월요일 오전 10시에 다음 주 이용분이 열려요.\n2020년생 이전 출생부터 탈 수 있고 스케이트화는 180mm부터 빌릴 수 있어요.",
+    "reply": ""
+  }
+}
