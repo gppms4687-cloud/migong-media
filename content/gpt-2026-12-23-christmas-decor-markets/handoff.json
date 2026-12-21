@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-23-christmas-decor-markets",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T16:50:28.982995+09:00",
+  "slot": "2026-12-23 08:00",
+  "source_request_sha256": "af65a16d3b8a9aaa7978880e6e9f9e2f86e8ab1f6e44f4f5e90a391e98580658",
+  "topics": [
+    "성탄 소품, 여기서 골라요",
+    "남대문 대도꽃종합상가",
+    "남대문 대도종합상가",
+    "고속터미널 화훼상가",
+    "성탄절엔 일찍 가요"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "558a141fdfbff1d7530ed7f27fb6dc6c7ccbd5543a72210f32e9cfac681f0b3e",
+    "out/slide_02.jpg": "68409f81920d38d8e8a130c692a21494bcdd0fe1bab73364c64b15c3820518e3",
+    "out/slide_03.jpg": "c0e3dd0c18dfb75bf9e1bb5b4be3eab2a3e558fd332e2c2e1a65cd7732804a0c",
+    "out/slide_04.jpg": "f9612e972569abad05ce0f996ba14b6c01ed2366487c79807883144649713215",
+    "out/slide_05.jpg": "f6be88b0607018a30ce8dc7db0fe0dc45425f3fbaaa8632262bc2c8ed83d81de",
+    "out/caption.txt": "02d427e948eaae6d6cf6556117f7dab44a97a68c15cf26e0362fa02fba38cfea",
+    "out/reel.mp4": "ce82f08fa10111a5ca45df7d50ee694cfdc3f4dcebf0882249a62f04605966d9",
+    "out/threads_01.jpg": "6dd17e083ac329c1ac785b666817008b3044fbaf26a757035da7b6a96dad9e84",
+    "post.json": "f805ab4a5ea4ea0b433bacff6405af8bf84a38e8b44f83cf10d5a50710117ac7"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-23 08:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "크리스마스 불빛 앞에 트리와 집이 들어 있는 스노우볼이 놓여 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "빨간색과 흰색 포인세티아가 가득 모여 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "아치형 건물 앞에 커다란 호두까기인형 장식과 선물상자 조형물이 서 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "벽돌집 문 위에 크리스마스 리스가 걸려 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "빨간 벨벳과 금색 줄무늬 리본으로 꾸민 리스 장식을 가까이 찍었어요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "성탄 장식, 아직 못 사셨나요? 🎄",
+    "summary": "서울에서 크리스마스 소품을 한곳에서 고를 수 있는 상가 3곳이에요 🎄\n🌺 남대문 대도꽃종합상가(E동) 3층: 회현역 5번 출구, 월~토 05:30~17:00\n🔮 남대문 대도종합상가(D동) 2층: 06:00~17:00, 스노우볼·랜턴이 많아요\n🎁 고속터미널 경부선터미널 3층 조화상가: 월~토 00:00~18:00\n⏰ 공휴일엔 남대문 E동 14시, 터미널 조화상가 12시까지예요\n🚫 E동과 터미널 상가는 일요일에 쉬어요\n도매와 소매를 같이 하는 점포가 있어 낱개 구매가 되는지 먼저 물어봐요. 서울시 내 손안에 서울 기사 기준이에요 🙏",
+    "cta": "👉 장식 사러 가기 전에 꺼내 보게 저장해 주세요",
+    "hashtags": [
+      "#크리스마스소품",
+      "#크리스마스장식",
+      "#남대문시장",
+      "#고속터미널꽃시장",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-23-christmas-decor-markets",
+    "mode": "scheduled"
+  },
+  "editorial_category": "여행·생활용품",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "크리스마스 불빛 앞 스노우볼 사진과 빨간 벨벳 리본 리스 장식 사진이 나란히 있는 이미지예요.",
+    "product_verified": false,
+    "body": "성탄 장식을 아직 못 샀다면 서울 소품 상가 3곳을 기억해요 🎄\n남대문 대도꽃종합상가(E동) 3층은 월~토 05:30~17:00, 대도종합상가(D동) 2층은 06:00~17:00이에요.\n고속터미널 경부선터미널 3층 조화상가는 월~토 18시까지예요.\n성탄절(공휴일)엔 E동 14시, 터미널 조화상가 12시까지라 일찍 가요.",
+    "reply": ""
+  }
+}
