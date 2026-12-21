@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-23-seohae-geumbit-train",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T18:04:46.688287+09:00",
+  "slot": "2026-12-23 14:00",
+  "source_request_sha256": "b577ea1768347e0452cb6a4993c2ce154cb3be45bbb938ce93e2e0f70ab93339",
+  "topics": [
+    "서해금빛열차 타 볼까요",
+    "가는 길 시간표",
+    "5호차 온돌마루실",
+    "객실 구성 한눈에",
+    "돌아오는 시간표"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "54a010441f2469115d7a8dbaeb2cbb84f176b5138cd576d2fe78441afd7b176d",
+    "out/slide_02.jpg": "201ae869e47b128270c6c1941a8c484f6d1eaee5c2f3f9d3e077e4b3d0646070",
+    "out/slide_03.jpg": "596e94fd1500d24454ec5002a6d67b0bd5ba54093800b47120084836b606bab2",
+    "out/slide_04.jpg": "afa493b93b97902f9e90e45bebd6376e99d95f44d502eb11de1d7866b78f664d",
+    "out/slide_05.jpg": "6c6666cf29d5ea40df100c73718e19a7383c7b6ca7686365995f20a6fc9539ff",
+    "out/caption.txt": "20c1a5c4225bf59d933f1269589e0fc6dcea101dd45378b4bc3a272707681f06",
+    "out/reel.mp4": "d6ccdd5eff85ad7213200a228216c612745e516f65d508c36b8233f3b795201a",
+    "out/threads_01.jpg": "18ebc7f11e32e4cfd94ce58a1a58d936b11d6e0931217e7286f60618734863cd",
+    "post.json": "cdf5d40dc6a9bcfba4173ce081a86858e5d0ebf27def5251cd01971e602416ed"
+  }
+}
