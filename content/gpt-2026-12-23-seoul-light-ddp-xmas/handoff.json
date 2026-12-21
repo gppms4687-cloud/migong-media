@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-23-seoul-light-ddp-xmas",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T18:57:53.579391+09:00",
+  "slot": "2026-12-23 21:00",
+  "source_request_sha256": "8e83279a907aec3f2300cb1a3e3e78dcde20bfc8c5b457013203029dc0a3ca25",
+  "topics": [
+    "서울라이트DDP 겨울",
+    "상영 시간 체크",
+    "크리스마스 특별 영상",
+    "31일 카운트다운",
+    "포토존·기념품"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "6ea0673863299fbc13c91a5a96321d6b3c6969671ba234c59aa86b5c063a3431",
+    "out/slide_02.jpg": "53d686d5c799e915e6fb654c4f2a775ff4babe5e37988e95449433e02218e39d",
+    "out/slide_03.jpg": "d329bb545cdb28a55c60b77df10fde5bf4916dfefbcd0627a957e22b5db2712c",
+    "out/slide_04.jpg": "caff93bd09c928664ad177b034cd2f3e8265eec4045fd3a39b2fca3f958aed09",
+    "out/slide_05.jpg": "613e0e60a2590a257b5500bdcf413763af93e9082562084909abcbacdf83dc05",
+    "out/caption.txt": "f81f8ac80cb34860348aee536d7f2645d3a6ca7c6806e8c03b43b0d927661ec3",
+    "out/reel.mp4": "60cdcd2dea565e74c807448d7d8195f44d208c63a16dcfb8f17a493beabf7037",
+    "out/threads_01.jpg": "c59423d48d30d19c27c1427b8ebdfedca8e5991aed90bc3f1d7f89390cdc6277",
+    "post.json": "1fb2ac0504f73fba6f36b14d461753777ade0692d53cd77b51fdfec5e8ce890f"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-23 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "밤에 은빛 곡선 건물 동대문디자인플라자에 조명이 켜져 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "곡선으로 이어진 동대문디자인플라자 외관이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "밤 조명을 받은 은빛 DDP 건물 곡면이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "밤에 창마다 불이 켜진 DDP 건물 곡면이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "DDP 잔디밭에 하얀 LED 장미가 가득 불을 밝히고 있어요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "크리스마스엔 밤 11시까지 켜져요 🎁",
+    "summary": "DDP 222m 외벽이 미디어아트 무대가 되는 '서울라이트DDP 2026 겨울'이 31일까지 열려요 🎁\n🕕 일~목 18:00~22:00, 금·토와 24·25일은 23:00까지예요\n🎄 24·25일엔 카카오프렌즈 '라춘복즈 퍼포먼스' 영상을 추가 상영해요\n🎆 31일 23시~새해 1시엔 카운트다운 '2027 First Light'와 자정 불꽃쇼가 있어요\n📸 어울림광장·디자인거리엔 해치·카카오프렌즈 포토존이 있어요\n🧾 DDP 인근 상점 2만원 이상 영수증을 내면 기념품을 줘요(소진 시 종료)\n현장엔 한파쉼터도 운영해요. 서울시 2026.12.15 발표 기준이에요 🙏",
+    "cta": "👉 크리스마스 밤 나들이 갈 가족에게 공유해 주세요",
+    "hashtags": [
+      "#서울라이트DDP",
+      "#DDP",
+      "#크리스마스나들이",
+      "#겨울밤나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-23-seoul-light-ddp-xmas",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "밤에 조명이 켜진 동대문디자인플라자 건물 사진과 LED 장미 정원 사진이 나란히 있는 이미지예요.",
+    "product_verified": false,
+    "body": "크리스마스 밤엔 DDP가 11시까지 빛나요 🎁\n서울라이트DDP 2026 겨울은 31일까지, 일~목 18~22시, 금·토와 24·25일은 23시까지예요.\n24·25일엔 카카오프렌즈 '라춘복즈 퍼포먼스' 영상이 추가돼요.\n31일엔 23시부터 카운트다운과 자정 불꽃쇼가 있어요.",
+    "reply": ""
+  }
+}
