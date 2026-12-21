@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-23-donghae-santa-train",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T16:22:06.973848+09:00",
+  "slot": "2026-12-23 01:00",
+  "source_request_sha256": "85473143ed39d8f623d092f13ce965f05b44e57b167a1a57cab4d8bf55364101",
+  "topics": [
+    "동해산타열차 알아봐요",
+    "가는 열차 2502",
+    "돌아오는 열차 2503",
+    "아이랑은 3호차 가족실",
+    "카페칸·전망석도 있어요"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "cf05afa9a19f2a203a3edb7b767cb7bb224c4d9b09bd0a01b1b4869d78e50071",
+    "out/slide_02.jpg": "7a48e99a6704035550dee43d0af7a0694f415ea84e52aba1579411ce4afaa41c",
+    "out/slide_03.jpg": "327ddb8d9ec106ba5cf806a23f0cb85e58b503a52f7e5027759ceddc8d9de517",
+    "out/slide_04.jpg": "e85bfc935c4d643655ba8958b584ee81c4be7f1d55b68774b1f588297a81b51d",
+    "out/slide_05.jpg": "e26afc5807341f836d5e8cbfcc4f9a175ce844d2ce2968fab1c277f9d7f7339b",
+    "out/caption.txt": "62f2ed095594fe40043e49a0f44147a3d215fd938bdf90128427e4f56ea95609",
+    "out/reel.mp4": "23b206110e286f56e497d1f87a48a2e8f3f1d0bb20eb5d4e3f22e4d2282dc124",
+    "out/threads_01.jpg": "15827e28ef5fcfcd8d20444553676600ce66a59e468d8b06417a5a5015a12b15",
+    "post.json": "fe5b03de07d249ed6d4baf9d8a9747df31f86ed465a6105631a303c3306c7b96"
+  }
+}
