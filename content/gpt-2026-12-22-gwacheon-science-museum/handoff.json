@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-22-gwacheon-science-museum",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T13:58:54.644306+09:00",
+  "slot": "2026-12-22 01:00",
+  "source_request_sha256": "142d1141549e53e78794398798050c45d85d4e91c7cadeb2e233192592611cec",
+  "topics": [
+    "월요일은 쉬어요",
+    "7세 미만은 무료예요",
+    "천체투영관은 표가 따로",
+    "마지막 수요일은 반값",
+    "대공원역 6번 출구 앞이에요"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "73c03688c34ecb3e836d5f535efa1e318acec4f8b24252e55fff6d91142357f8",
+    "out/slide_02.jpg": "33b591ef87a9d736a796e23a883ed2917109d4e3241fc69e8cfffddc0a30a6fb",
+    "out/slide_03.jpg": "3adc2a2cc5275441da6dcf0456603b8f2c205230c2095a406ac1006bc5defd3b",
+    "out/slide_04.jpg": "1bf70e9a13763124df1bd150515b41dae2c54ea2f3ad34c5ec20d7d733f2ccf2",
+    "out/slide_05.jpg": "1207377bc1c4da0b201b4ddb4ffd55a9015abc8019760525edb968db61e7c3c6",
+    "out/caption.txt": "4bd2aecf32d987b0cc1e91b17f75f3af466ec8b27c0acca1dad3dbc82c153f9c",
+    "out/reel.mp4": "ead84eb2958692775884953ab5d45c1e5ecdfe5eb083b06df0e28553e2848ed0",
+    "out/threads_01.jpg": "838d9d0af7a1bb3ca3d8c8def53164c0737b521cf75cacc38f0859b77a0e4fa9",
+    "post.json": "e71ac6664e3ac2e8c6b07fc64ee881affc1c173c8dc8fa4bb848c3efd71b2ced"
+  }
+}

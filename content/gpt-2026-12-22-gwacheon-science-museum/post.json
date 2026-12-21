@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-22 01:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "국립과천과학관 이름이 붙은 유리 지붕 입구 건물이 저녁 조명에 빛나요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "과학관 건물 옆으로 가로등이 켜진 넓은 산책길이 이어져요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "둥근 돔 건물과 원통형 전시관이 있는 과학관 앞 풍경이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "하얀 천막 구조물과 조명이 켜진 과학관 앞 광장이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "저녁 하늘 아래 큰 종이 걸린 정자 모양 조형물이 있어요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "겨울방학에 과천과학관 갈 계획 있나요? 🔭",
+    "summary": "실내에서 하루 보내기 좋은 국립과천과학관, 가기 전에 알아 두면 좋은 것만 모았어요 🔭\n🕤 화~일 09:30~17:30 · 발권 마감 16:30 · 월요일 휴관\n🎫 상설전시 어른 4,000원 · 7~19세 2,000원 · 7세 미만 무료\n🌌 천체투영관은 2,000원 따로, 36개월 미만은 못 들어가요\n💸 매월 마지막 수요일은 개인 요금 50% 할인이에요(12월은 30일)\n🚇 4호선 대공원역 6번 출구 바로 앞이에요\n운영 정보는 2026.12.21 국립과천과학관 누리집 안내 기준이에요. 가기 전에 한 번 더 확인해 주세요 🙏",
+    "cta": "👉 방학 나들이 전에 꺼내 보게 저장해 주세요",
+    "hashtags": [
+      "#국립과천과학관",
+      "#아이랑과학관",
+      "#겨울방학나들이",
+      "#실내나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-22-gwacheon-science-museum",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "국립과천과학관 유리 지붕 입구와 둥근 돔 건물 사진이 나란히 있는 이미지예요.",
+    "product_verified": false,
+    "body": "과천과학관, 7세 미만은 상설전시가 무료예요 🔭\n월요일은 쉬고 화~일 9시 반부터 5시 반까지 열어요.\n천체투영관은 표가 따로고 36개월 미만은 못 들어가요.\n매월 마지막 수요일(12월은 30일)엔 개인 요금이 반값이에요 🚇",
+    "reply": ""
+  }
+}
