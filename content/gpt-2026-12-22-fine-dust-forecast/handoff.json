@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-22-fine-dust-forecast",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T15:53:29.140470+09:00",
+  "slot": "2026-12-22 17:00",
+  "source_request_sha256": "5daeccda1d6c7f0e6208f54d66382dfaca78f9b20c9381cb409c693cadd44194",
+  "topics": [
+    "예보는 전날 오후 5시",
+    "예보 등급은 4단계",
+    "예보 본 날 응급 이용↓",
+    "예보의 효과가 컸어요",
+    "나쁨 예보면 이렇게"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "dd078a39f9401c44f2e2ef0a4aa2b85448b477d1b0226a7593bc98c2bd75dffe",
+    "out/slide_02.jpg": "e55ccf26d497d87e7ac77bcc716b820edd48c55fc9fbf3a93dc108dea59adbc5",
+    "out/slide_03.jpg": "33948ff7fc1c656af32794dd6b100da78781651c75217b6bda0347012d94f27b",
+    "out/slide_04.jpg": "607736efe33fe19dc4e1551843e7c7d2333e48bf4234483289419ed2d443e008",
+    "out/slide_05.jpg": "c8506e27cc5473460ea4095862a14c0524ca71a2e113958344c35bd4e0fbe068",
+    "out/caption.txt": "d3482259ad75903b504c5e45ad5064a77f778634b463a7943b6160f0eb33dc56",
+    "out/reel.mp4": "3eefe1bafe3c08ebb8fde78f94e6b15506e2b3065fc395632cb6ad3cb35990fe",
+    "out/threads_01.jpg": "c6d5a7c69f2f9bfa3de1715dbfb6288f49835134d3b467fcc5db91279c66da91",
+    "post.json": "84ec85e2ed21395eac30a08e2c79a23fe48478b204e45e3045193e6bbeadef88"
+  }
+}

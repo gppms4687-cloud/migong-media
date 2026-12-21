@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-22 17:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "남산에서 내려다본 서울 도심이 뿌연 먼지에 가려 흐릿해요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "위성에서 본 한반도와 중국 북부 위로 회색 연무가 넓게 덮여 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "위성에서 본 한반도 주변 바다 위로 누런 먼지가 퍼져 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "맑은 파란 하늘 아래 발전소 굴뚝에서 하얀 연기가 피어올라요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "뿌연 하늘에 해가 주황빛으로 흐릿하게 보이고 아래로 주택 지붕이 보여요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "내일 아이랑 나들이 계획 있으세요? 🌫️",
+    "summary": "질병관리청이 미세먼지 예보를 확인하는 습관이 건강을 지킨다는 연구 결과를 냈어요 😷\n🕔 다음 날 미세먼지 예보는 전날 오후 5시에 나와요\n📊 등급은 좋음·보통·나쁨·매우 나쁨 4단계예요\n🏥 실제 농도가 비슷해도 고농도 예보가 있던 날은 응급의료 이용이 2% 낮았어요(40세 이상 성인 분석)\n💰 예보 덕분에 줄어든 응급의료비는 연 약 1,000억 원으로 추정돼요\n🚶 나쁨 예보가 나오면 실외활동을 조절해요\n2026.12.22 질병관리청 보도자료 기준이에요 🙏",
+    "cta": "👉 나들이 전에 꺼내 보게 저장해 주세요",
+    "hashtags": [
+      "#미세먼지",
+      "#미세먼지예보",
+      "#아이랑나들이",
+      "#육아정보",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-22-fine-dust-forecast",
+    "mode": "scheduled"
+  },
+  "editorial_category": "안전건강",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "뿌연 먼지에 가려진 서울 도심 사진과 뿌연 하늘에 해가 흐릿하게 보이는 사진이 나란히 있는 이미지예요.",
+    "product_verified": false,
+    "body": "내일 아이랑 나들이 간다면 오늘 오후 5시 미세먼지 예보부터 확인해요 😷\n질병관리청 연구에서 실제 농도가 비슷해도 고농도 예보가 있던 날은 응급의료 이용이 2% 낮았대요.\n예보 덕분에 줄어든 응급의료비는 연 약 1,000억 원으로 추정됐어요.\n나쁨 예보가 나오면 실외활동을 조절해요.",
+    "reply": ""
+  }
+}
