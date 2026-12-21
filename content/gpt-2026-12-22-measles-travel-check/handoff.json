@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-22-measles-travel-check",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T15:29:03.096407+09:00",
+  "slot": "2026-12-22 11:00",
+  "source_request_sha256": "f15bcc1ec9735384ac5bb8a379b161c29cf1a98a39e828818e97c929398fcf40",
+  "topics": [
+    "해외 홍역이 크게 늘었어요",
+    "출국 전 접종 기록 확인",
+    "12개월 미만은 특히 조심",
+    "이런 증상이면 홍역 의심",
+    "귀국 후 3주는 지켜봐요"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "aed007e0cb25842417c2aaf1f7a7c5e501e2617abaac21c5cd71b08be84bc950",
+    "out/slide_02.jpg": "cadd59758036aa1eeab1ef6e710e95c202c0a7b9999ac8ac5d7bbe7af9ec3978",
+    "out/slide_03.jpg": "cfdb1900580c80222ac7770b5100025abfc10f8e8ec32b28ebe164649c3ab48a",
+    "out/slide_04.jpg": "b2de5fccc12588c4d0d1369726eff7d1784eac9a003b85e59409da2c668e5bbf",
+    "out/slide_05.jpg": "5b5e989a4ed5328631b171d7938d662d950eed47fd37a7f82d43171f3508a3c6",
+    "out/caption.txt": "fe073818b7b3f2ac0d4ef793ea61050340d951e941e06d097f632495717302ef",
+    "out/reel.mp4": "edda721ebd2b44647437fb1672853cada721d1be8747540673ea46f53f251886",
+    "out/threads_01.jpg": "2cd05a123b270e0a87aede1b886f6e8a8b1028a8b224edb667df858b5e8c4a14",
+    "post.json": "704a1ffea0b81f071aa779456d4e3d8a3ac64e277aff37df53219feeb722d087"
+  }
+}
