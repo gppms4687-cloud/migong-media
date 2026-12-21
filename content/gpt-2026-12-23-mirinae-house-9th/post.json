@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-23 11:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "집 모양 열쇠고리가 달린 열쇠 꾸러미를 손바닥에 올려 두었어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "노란 이름표가 달린 열쇠가 흰 문 자물쇠에 꽂혀 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "두 사람이 맞잡은 손에 작은 아기 운동화 한 켤레가 걸려 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "숫자 버튼이 큼직한 탁상용 계산기예요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "맑은 하늘 아래 서울 도심의 아파트 건물이 서 있어요(이번 공급 단지 아님)."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "신혼부부라면 1월 4일 꼭 기억해요 🏠",
+    "summary": "서울시가 신혼부부 장기전세주택 '미리내집' 823세대를 모집해요 🏠\n📅 청약은 2027년 1월 4일 오전 10시~6일 오후 5시, SH 인터넷청약시스템에서 받아요\n🏢 신규 6개 단지 387세대(마곡 16단지 240세대 등)와 재공급 436세대예요\n👶 공고일 이후 출산하면 최장 20년 살 수 있고, 2자녀 이상이면 20년 뒤 우선 매수 기회가 있어요\n💰 보증금은 주변 시세 80% 이하이고, 70%만 먼저 내고 30%는 퇴거 때까지 미룰 수 있어요(이자 있음)\n✅ 서울 거주 무주택 신혼부부(혼인신고 7년 이내)·예비신혼부부가 신청해요\n단지별 보증금은 SH 모집 공고문에서 꼭 확인해 주세요. 서울시 2026.12.21 발표 기준이에요 🙏",
+    "cta": "👉 청약 준비하는 신혼부부에게 공유해 주세요",
+    "hashtags": [
+      "#미리내집",
+      "#신혼부부",
+      "#장기전세",
+      "#서울주거지원",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-23-mirinae-house-9th",
+    "mode": "scheduled"
+  },
+  "editorial_category": "혜택",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "집 모양 열쇠고리가 달린 열쇠 사진과 서울 도심 아파트 건물 사진이 나란히 있는 이미지예요.",
+    "product_verified": false,
+    "body": "신혼부부라면 1월 4일을 기억해요 🏠\n서울시 장기전세주택 '미리내집' 823세대 청약이 2027년 1월 4일 오전 10시부터 6일 오후 5시까지예요.\n공고일 이후 아이를 낳으면 최장 20년까지 살 수 있어요.\n보증금은 70%만 먼저 내고 30%는 퇴거 때까지 미룰 수 있어요.",
+    "reply": ""
+  }
+}

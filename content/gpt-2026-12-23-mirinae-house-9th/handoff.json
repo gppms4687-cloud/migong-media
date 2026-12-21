@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-23-mirinae-house-9th",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T17:09:44.206233+09:00",
+  "slot": "2026-12-23 11:00",
+  "source_request_sha256": "a8348384029eff29ceaa1c6aaaaa99b61eb18236b25d22f2b2b46b70d85478da",
+  "topics": [
+    "미리내집 823세대 모집",
+    "청약은 1월 4~6일",
+    "아이 낳으면 더 오래 살아요",
+    "보증금 70%만 먼저 내요",
+    "신청 자격 체크"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "bb9010637a740d880c50f0608990fd6002bd5d2f490a126ef54f3c684b31362f",
+    "out/slide_02.jpg": "6aa5c318c70f8b681fb58fe81b1ed02188a2bcd0b505cfa1db267c2c6dbbb077",
+    "out/slide_03.jpg": "2065a4cd415e5cd04d45564fe8a6bfdb245b4721e683b3fdd5ad342036baa3d5",
+    "out/slide_04.jpg": "9a2fbececd24856926e803a362868663b9a2090505ae2917d20acda10545134c",
+    "out/slide_05.jpg": "7f5827233a4315dfe333b23db7b343f8b8b9d9d7695a983fd2fc74b0235899b6",
+    "out/caption.txt": "548b8b73cf912d7a2ffbf9beefe8e8e2b2d7b406840f8680016415571a7a15f1",
+    "out/reel.mp4": "67571b82b0b33fea66a4a2ed764854525850d615be59f4bfda1890db1096b878",
+    "out/threads_01.jpg": "21d5f5b5595463152c08dd73fdbb10ccddcd0f5265a7ca5b2152c86921e2f8a9",
+    "post.json": "066cc1f50000cb94340b003337577f90329caf457a75ccba85a5a0c18d7e0409"
+  }
+}
