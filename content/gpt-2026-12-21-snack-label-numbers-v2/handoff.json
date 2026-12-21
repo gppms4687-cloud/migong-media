@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-21-snack-label-numbers-v2",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T11:34:52.706173+09:00",
+  "slot": "2026-12-21 21:00",
+  "source_request_sha256": "4901cb48500ad2236ce2ea96e6b92dd170f63e26ab8dd4b4d5354ec00fb16c34",
+  "topics": [
+    "당류 17g 넘으면 빨강",
+    "나트륨 300mg 넘으면 빨강",
+    "음료 한 잔이 더 클 수 있어요",
+    "1회량과 한 봉지는 달라요",
+    "달고 짠 간식 대신 과일·채소"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "53c57b7818401a74f54b322b29d2275009fb90095754d36230cc5f8c231acf57",
+    "out/slide_02.jpg": "e0d8ae423f92b4b28b6b06423de8132d75db2a2da8e17e693730d76bd9d140c9",
+    "out/slide_03.jpg": "4212d47678250967a130f23f2366efbdc9b9ac235357166f88b94e863466ba2d",
+    "out/slide_04.jpg": "0b3677cd678e545ba721ff8861d407ddadc844154f556310833471c1d21cd945",
+    "out/slide_05.jpg": "fd7967082e2fd3bfd2a1d71d42a62a200bdd96c67e1b8e32658689da9c02c048",
+    "out/caption.txt": "522c74ecc26d96e71f986c4ee43cbe4f5cc86ce2c6a1f1ddaaa42a1571442fec",
+    "out/reel.mp4": "96892b0fed4157abadabaa6e86fee419da71d92974e208dcf31246b850ec3a87",
+    "out/threads_01.jpg": "19b362f4ca6d719edca9d8841172a4ee7cb6e87088edb0af4ef20a018f476657",
+    "post.json": "22b7b0e08122155c6ef46c41edfc2b6b5ead321338e8304f9ded86f5fc56f8c7"
+  }
+}

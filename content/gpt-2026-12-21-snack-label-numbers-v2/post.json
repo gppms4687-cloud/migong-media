@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-21 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "쌓인 초코칩 쿠키 예시 사진, 간식 당류"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "식품 표시 라벨 예시 사진, 영양표시"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "과일 음료 한 잔 예시 사진, 음료 당류"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "공룡 모양 쿠키 예시 사진, 간식 1회량"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "사과 한 개 예시 사진, 과일 간식"
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "아이 간식, 당류 몇 g부터 많을까요? 🍪",
+    "summary": "뒷면 숫자 네 개만 보면 돼요 🧸\n🍪 당류 17g 초과면 높음 표시\n🧂 나트륨 300mg 초과면 높음 표시\n🧃 음료 당류도 하루 합계에 넣기\n👀 1회량인지 한 봉지 전체인지 확인\n🍎 달고 짠 간식 대신 과일·채소도 선택지\n2026.12.20 공식 기준 확인, 아이 연령별 권장량은 미확인으로 표시했어요 🙏\n여러분은 간식 살 때 뒷면부터 보세요? 🥰",
+    "cta": "👉 장보기 전에 저장해 주세요",
+    "hashtags": [
+      "#아이간식",
+      "#영양표시",
+      "#당류나트륨",
+      "#손해방지노트"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-21-snack-label-numbers-v2",
+    "mode": "scheduled"
+  },
+  "editorial_category": "안전건강",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "쿠키와 식품 라벨 예시 사진이 나란히 있는 이미지.",
+    "product_verified": false,
+    "body": "아이 간식 당류, 몇 g부터 많을까요? 🍪\n어린이 기호식품 간식용 기준은 1회 섭취참고량당 당류 17g 초과, 나트륨 300mg 초과면 높음 표시예요.\n여러분은 간식 뒷면 숫자 보세요?",
+    "reply": ""
+  }
+}
