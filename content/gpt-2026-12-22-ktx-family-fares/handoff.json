@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-22-ktx-family-fares",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T14:22:09.632974+09:00",
+  "slot": "2026-12-22 04:00",
+  "source_request_sha256": "5cb8eb1ba2d7d29b2c2a85d9458f98e10bf2ac86c00f68021d09a058c7997710",
+  "topics": [
+    "유아는 좌석 없이 타면 무료",
+    "어린이는 운임 반값",
+    "마주 보는 4인 동반석",
+    "다자녀면 어른도 할인",
+    "예매는 2개월 전 7시"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "a9bde062f907ccecc2e0265e74753ffb6d3492c8f09df7bb816016b3af7ff370",
+    "out/slide_02.jpg": "46f94c53bc9089b5a11fd25e2a19033eb3e3160e3de93f18ede6c3dbd9329103",
+    "out/slide_03.jpg": "18e3efb07193051db089c8a42631bfce62d037a09bea15045943018a3e0cfb2e",
+    "out/slide_04.jpg": "1f247d374978c944168388e91474c9aa6c30ac83c8a20c7342e1f60548fdfb14",
+    "out/slide_05.jpg": "72f41eea6f80352c4e3843028a348f4f78f7cd263e3b850794dd502d5d471056",
+    "out/caption.txt": "681f308c478b116f6765d64d1bcebaec1cba423e27ee5e1edd52d07201324f48",
+    "out/reel.mp4": "02f57aeaa6f6bce8185d0b1e9adbb2b55157fd67aee4b93145614f6579d3dff8",
+    "out/threads_01.jpg": "5238a13e6976d914b0339737ffd02b882bbf5f8376c7d5da01d8f95393f101f2",
+    "post.json": "28be0a6a6066ea50834bc0b326c8d9e3ffb030c7abdb8fef548b8aa7ee0cde7c"
+  }
+}

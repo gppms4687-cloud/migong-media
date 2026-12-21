@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-22 04:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "KTX-산천 열차 두 대가 승강장에서 앞머리를 맞대고 서 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "파란 좌석이 두 줄로 늘어선 KTX-이음 일반실 내부예요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "흰색과 파란색 KTX-산천 열차가 서대전역 승강장에 서 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "하늘색 KTX-이음 열차가 원주역 승강장에 들어와 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "청량리역 승강장에 하늘색 KTX-이음 열차가 서 있어요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "아이랑 KTX 탈 때 표 몇 장 사야 할까요? 🚄",
+    "summary": "겨울방학 기차 여행 전에 아이 요금부터 정리했어요 🚄\n👶 6세 미만은 좌석 없이 보호자 1명당 1명 무료, 좌석 지정 시 75% 할인\n🧒 6세~13세 미만 어린이는 운임 50% 할인\n👨‍👩‍👧‍👦 KTX·KTX-산천 4인 동반석은 어른 최대 10% 할인\n🏠 다자녀 행복은 자녀 2명이면 어른 30%, 3명 이상이면 50% 할인\n⏰ 예매는 출발 2개월 전 오전 7시부터예요\n요금 규정은 2026.12.21 코레일 누리집 안내 기준이에요. 예매 전에 한 번 더 확인해 주세요 🙏",
+    "cta": "👉 기차표 예매 전에 꺼내 보게 저장해 주세요",
+    "hashtags": [
+      "#아이랑KTX",
+      "#기차여행",
+      "#겨울방학여행",
+      "#다자녀할인",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-22-ktx-family-fares",
+    "mode": "scheduled"
+  },
+  "editorial_category": "여행",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "KTX-산천 열차 두 대가 맞대고 선 모습과 KTX-이음 일반실 좌석 사진이 나란히 있는 이미지예요.",
+    "product_verified": false,
+    "body": "아이랑 KTX 탈 때, 6세 미만은 좌석 없이 타면 보호자 1명당 1명 무료예요 🚄\n좌석을 지정하면 75%, 6세~13세 미만 어린이는 50% 할인이에요.\n다자녀 가정은 어른 운임도 30~50% 할인돼요.\n예매는 출발 2개월 전 오전 7시부터 열려요 🎫",
+    "reply": ""
+  }
+}
