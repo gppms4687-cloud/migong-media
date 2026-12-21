@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-22-cheonggyecheon-walk",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T15:42:10.934128+09:00",
+  "slot": "2026-12-22 14:00",
+  "source_request_sha256": "e78ada849a1aadb9bfc9a7d2f68fef6bb4dcdcf952ebccb56e905bee3f6d49e1",
+  "topics": [
+    "걷기 좋은 3개 코스",
+    "유모차는 경사로로",
+    "판잣집 테마존 들르기",
+    "청계천에선 이건 안 돼요",
+    "비 오면 바로 나와요"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "45a3ad493e4381126e39a101aa7cc282b1d4b94c030519e187a16031984ac091",
+    "out/slide_02.jpg": "202ce2cc52bce74a48a67d03c77064a5129bfc939cf8998dfea61de42f723998",
+    "out/slide_03.jpg": "655b8009c036fdb57a0bf5c23456642d10460abad8c1bdcfaa9ee3abd5b76e95",
+    "out/slide_04.jpg": "f9f6a0eefb0ed67222c7fd984a5c68560259f99ad37e52e0c3e62d40d10dc77d",
+    "out/slide_05.jpg": "528aa04eafd8b4543f6058c2852382eb4a6ca97f6eecc26bff759db91e16de94",
+    "out/caption.txt": "bef1c8d3504721d0d25d8ae19e1e8db4f3e291709a437ba8d9cda9db1d9ef149",
+    "out/reel.mp4": "04c199b9ba8f5dc6c8523d8fea5397752455da2140a741f5a02f25bbebca3acc",
+    "out/threads_01.jpg": "5dcb80fa18adfa4da2f00b806c495c2d8038f13f471b2e0e38fc3d1ac174ba9f",
+    "post.json": "20e390c1f8ec854176bd690f6e3770865ce7cea87bc97d1ad61759444d944f9d"
+  }
+}

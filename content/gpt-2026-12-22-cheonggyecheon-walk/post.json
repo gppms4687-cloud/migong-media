@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-22 14:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "고층 건물 사이로 청계천 물길과 양쪽 산책로, 징검다리가 이어져요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "물길 옆으로 평평한 돌길 산책로가 길게 이어져요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "물가에 나무 기둥을 세워 지은 옛 청계천 판잣집 흑백 사진이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "옛 고가도로 기둥이 남아 있는 청계천 산책로예요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "나무가 우거진 청계천 물길 위로 작은 다리가 보여요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "아이랑 청계천 걸어 보셨나요? 🌊",
+    "summary": "도심에서 걷기 좋은 청계천, 가기 전에 알아 두면 좋은 것만 모았어요 🌊\n🚶 공식 산책 코스는 역사길·활력길·휴식길 3개예요\n🍼 진출입로 55곳 중 경사로 17곳은 유모차로 내려갈 수 있어요\n🏚️ 판잣집 테마존은 10:00~18:00, 월요일은 쉬어요\n🚲 자전거·인라인, 반려동물 동반, 물놀이는 안 돼요\n☔ 비가 오면 물이 갑자기 불어나니 다리 아래에 있지 말고 바로 나와요\n2026.12.21 서울시설공단 청계천 안내 기준이에요. 가기 전에 한 번 더 확인해 주세요 🙏",
+    "cta": "👉 주말 산책 전에 꺼내 보게 저장해 주세요",
+    "hashtags": [
+      "#청계천",
+      "#아이랑산책",
+      "#서울무료나들이",
+      "#겨울나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-22-cheonggyecheon-walk",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "고층 건물 사이 청계천 물길과 산책로, 나무가 우거진 청계천 물길 사진이 나란히 있는 이미지예요.",
+    "product_verified": false,
+    "body": "청계천은 진출입로 55곳 중 경사로 17곳으로 유모차도 내려갈 수 있어요 🌊\n공식 산책 코스는 역사길·활력길·휴식길 3개예요.\n자전거·인라인과 반려동물 동반은 안 되고, 비가 오면 물이 갑자기 불어나 바로 나와야 해요.",
+    "reply": ""
+  }
+}
