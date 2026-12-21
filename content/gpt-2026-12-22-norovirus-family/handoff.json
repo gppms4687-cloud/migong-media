@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-22-norovirus-family",
+  "mode": "scheduled",
+  "approved_at": "2026-12-21T15:11:54.138748+09:00",
+  "slot": "2026-12-22 08:00",
+  "source_request_sha256": "4e20c144470a05e9667dc7d017345f801e05e737f45d55640980a3e3e8f2480f",
+  "topics": [
+    "환자 10명 중 4명이 영유아",
+    "손소독제보다 비누",
+    "익혀 먹고 끓인 물 마시기",
+    "칼·도마는 나눠 써요",
+    "나아도 48시간은 쉬어요"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "4c102cf0733abb0264312e1469189f8740b627f892334a094b4784696045a5b6",
+    "out/slide_02.jpg": "6d4c4db07eb361a27eb124eea71bc8199a209736b70fa5308448467dbcd9e029",
+    "out/slide_03.jpg": "560d6e0a9620094959612e29f33e41560e245611556a4b1df9abcc61edd6ebf4",
+    "out/slide_04.jpg": "fdd5d864995b4ae8198f101471e817d0a3fb8a528172565fb1576f08aa4054a0",
+    "out/slide_05.jpg": "1555337e36ac75096803ae691187a401ed3c4311aa7c57bd15f8b9b602531eca",
+    "out/caption.txt": "3a674c3b4b81bce4c9e221fbd38f2d288b19b5d84d5ad9fe31b0423232593d6e",
+    "out/reel.mp4": "605d7e632c2ad0811b048cbe6b4cb9679848891e198d13d584e72f8e21e501ee",
+    "out/threads_01.jpg": "1432d7c4d36fa2e2109ae467a6d2d90af2fb933cf4a426dc06268526763a28a3",
+    "post.json": "172fd81464a0a2c149518c9c654c735201341bdfbe2ea25734ca4caed6c2ee13"
+  }
+}

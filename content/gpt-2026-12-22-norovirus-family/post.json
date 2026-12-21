@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-22 08:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "알파벳이 적힌 나무 블록이 바닥에 두 줄로 쌓여 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "아이 손이 세면대 수도꼭지 아래에서 물에 씻기고 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "투명한 전기 주전자 안에서 물이 끓고 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "나무 도마와 칼이 어두운 조리대 위에 놓여 있어요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "문이 열린 흰색 드럼 세탁기가 놓여 있어요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "겨울 장염, 노로바이러스 조심하세요 🧼",
+    "summary": "질병관리청이 12월 4일 노로바이러스 주의를 당부했어요. 환자 10명 중 4명이 영유아예요 🧼\n👶 11월 4주 환자 중 영유아 40.9%, 작년 같은 때보다 38.6% 많아요\n🫧 손소독제보다 비누로, 흐르는 물에 30초 이상 손 씻기\n🍲 음식은 중심온도 85℃에서 1분 이상 익히고, 끓인 물 마시기\n🔪 칼·도마는 소독하고 채소·고기·생선용을 나눠 써요\n🏠 증상이 끝나도 48시간은 등원을 쉬고, 구토물은 락스 1 : 물 39로 소독해요\n2026.12.04 질병관리청 보도자료 기준이에요. 증상이 심하면 진료를 받아 주세요 🙏",
+    "cta": "👉 아이가 아플 때 바로 꺼내 보게 저장해 주세요",
+    "hashtags": [
+      "#노로바이러스",
+      "#겨울장염",
+      "#아이장염",
+      "#육아정보",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-22-norovirus-family",
+    "mode": "scheduled"
+  },
+  "editorial_category": "안전건강",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "아이 손을 수도꼭지 아래에서 씻는 모습과 전기 주전자에서 물이 끓는 사진이 나란히 있는 이미지예요.",
+    "product_verified": false,
+    "body": "요즘 노로바이러스 환자 10명 중 4명이 영유아래요 🧼\n손소독제보다 비누로 흐르는 물에 30초 이상 씻는 게 좋아요.\n아이가 나아도 증상이 끝난 뒤 48시간은 등원을 쉬라고 해요.\n구토물은 마스크·장갑 끼고 락스 1 : 물 39로 소독해요.",
+    "reply": ""
+  }
+}
