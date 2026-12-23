@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-24 04:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "빨간 배경에 뇌 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "주황 배경에 얼굴 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "보라 배경에 소용돌이 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "초록 배경에 전화기 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "파란 배경에 목도리 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "부모님 입꼬리가 갑자기 처졌다면, 몇 시간 안에 치료해야 할까요? 🧠",
+    "summary": "기온이 뚝 떨어지면 혈관이 수축하고 혈압이 오를 수 있어요\n😶 F 얼굴: 한쪽 입꼬리가 갑자기 처져요\n💪 A 팔다리: 한쪽 팔다리에 힘이 빠져요\n🗣️ S 말: 말이 어눌하거나 말을 못 알아들어요\n⏱️ T 시간: 하나라도 있으면 바로 119에 전화해요\n🧣 아침 외출엔 모자·목도리로 찬바람을 막아요\n진단과 치료는 꼭 의료진과 상의해 주세요. 서울시 건강 기사(2026.10.16) 기준이에요 🙏",
+    "cta": "👉 치료 골든타임 궁금하면 댓글에 '골든타임' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#뇌졸중",
+      "#FAST",
+      "#겨울건강",
+      "#부모님건강",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-24-stroke-fast-check",
+    "mode": "scheduled"
+  },
+  "editorial_category": "안전건강",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "빨간 배경의 뇌 그림과 초록 배경의 전화기 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "추운 날엔 뇌졸중 신호 FAST를 기억해요 🧠\nF 한쪽 입꼬리 처짐, A 한쪽 팔다리 힘 빠짐, S 말 어눌함.\n하나라도 보이면 T, 바로 119에 전화해요.\n아침 외출엔 모자와 목도리로 찬바람을 막아요.",
+    "reply": ""
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-25 01:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "노란 배경에 택시 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "파란 배경에 휴대폰 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "초록 배경에 가족 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "보라 배경에 자동차 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "남색 배경에 로켓 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "운전석이 텅 빈 무료 택시, 언제 타 볼 수 있을까요? 🚕",
+    "summary": "서울 상암 DMC 일대에서 국내 첫 레벨4 무인 자율주행택시가 다녀요\n🆓 시민 누구나 무료예요\n📱 현대차 '셔클' 앱에서 자율주행 버튼을 누르고 출발·도착지를 넣어 불러요\n👨‍👩‍👧 뒷좌석에 최대 3명까지 탈 수 있어요\n🚙 제네시스 GV80에 라이드플럭스 자율주행 시스템을 달았어요\n🛡️ 초기엔 조수석에 시험운전자가 타고, 원격관제로 실시간 확인해요\n운행구역 안 승하차 지점끼리만 이동해요. 서울시 2026.12.14 발표 기준이에요 🙏",
+    "cta": "👉 운행 시간 궁금하면 댓글에 '택시' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#자율주행택시",
+      "#상암DMC",
+      "#아이랑체험",
+      "#서울나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-25-sangam-robotaxi-free",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "노란 배경의 택시 그림과 파란 배경의 휴대폰 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "상암에서 운전석이 빈 무인 자율주행택시를 무료로 탈 수 있어요 🚕\n현대차 셔클 앱에서 자율주행 버튼을 누르고 불러요.\n뒷좌석에 최대 3명까지 타요.\n초기엔 조수석에 시험운전자가 함께 타요.",
+    "reply": ""
+  }
+}

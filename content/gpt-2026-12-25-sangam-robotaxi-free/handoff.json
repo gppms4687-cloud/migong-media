@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-25-sangam-robotaxi-free",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T09:29:36.836738+09:00",
+  "slot": "2026-12-25 01:00",
+  "source_request_sha256": "4cd8e31a200924cebccf120bfb66ecb9b77477c0d08f26b8da8ec10f5b989c3f",
+  "topics": [
+    "상암 무인 자율주행택시",
+    "셔클 앱으로 부르기",
+    "자율주행택시 타기 전에",
+    "무인 택시 대수",
+    "자율주행택시 앞으로"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "fe072080d20ed148933589617f8c1f012a3536aef29da71832407e5770df3ee2",
+    "out/slide_02.jpg": "65f02948dab7d0dc42f83a412b510952967001576d47fdbe93acb2ee81ddbf39",
+    "out/slide_03.jpg": "30261f707df04c474271024132c58d5848908d7b748e81671326e6a9ce64ac7e",
+    "out/slide_04.jpg": "121aa7df3ed911f3b6a0905f2459f4fffdf75fc13fb534eaf13eace269692d06",
+    "out/slide_05.jpg": "5c4f97ef0ec1e01aa565d1b31125909a25cde8e40534cb43feb9e87c718514df",
+    "out/caption.txt": "0a06caab40968d7a00b9c8af7ba7d1b175d01313bf6561dbad46611a8ce90a5f",
+    "out/reel.mp4": "26a97257af7aa19b1f7c0be46375690ef8afe10c8c6dfd943bdf9ea8ee5634a0",
+    "out/threads_01.jpg": "913c3581730b514fb729b9c6585923ef73b0442663539477394cb4a8940d056c",
+    "post.json": "576a8ec8d46fcf096056538523abf31173c6dde3b48e12fdbbf8aa22a9e1a8bb"
+  }
+}

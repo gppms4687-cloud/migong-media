@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-24-stroke-fast-check",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T09:29:02.128463+09:00",
+  "slot": "2026-12-24 04:00",
+  "source_request_sha256": "cac9601bb829a84ac38df0feb23cd8b65e38cf0078b03e6c438eb548fba729eb",
+  "topics": [
+    "추운 날 뇌졸중 주의",
+    "FAST 네 글자",
+    "같이 올 수 있는 증상",
+    "병원보다 119 먼저",
+    "겨울 뇌졸중 예방 습관"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "3ddd12fc25720ebc578a12b4157f0667836f8ee80cee1937c16f01bf59ae2f83",
+    "out/slide_02.jpg": "ef657bb95286764645845bdccfd9cfae8d86bc1b4ab83630275345c874148800",
+    "out/slide_03.jpg": "19f2bc161cf3f17248ab5d2ecd9e36c48327b62aeeaa662ee726a65a60859994",
+    "out/slide_04.jpg": "15d028c47eaeba34c9cce6469e040f53e7bc47051e8072b3d9c34758df4ec666",
+    "out/slide_05.jpg": "1d8af6ef0cb24c7df57f1b5e8d2c6c57f6f74b7f7766e4951f574d852542426a",
+    "out/caption.txt": "1837cfb158b83b9dea18f7577752cf43084f65a0c6ce61be07fd32976f876398",
+    "out/reel.mp4": "8f8cd912199fa9f6db692eec00a60e4a84148414817f330f92aba44dfcd4b3b9",
+    "out/threads_01.jpg": "0a484a61450053842bdf91c4640fc5bf92e68a0b0520c3c9488e53dc5da9cbb1",
+    "post.json": "75c1320ee7934d3f514d3668ffe674c697cb738409043c5f6236d60b26b49c46"
+  }
+}

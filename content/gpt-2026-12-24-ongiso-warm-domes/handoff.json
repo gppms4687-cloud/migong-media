@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-24-ongiso-warm-domes",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T09:29:22.594967+09:00",
+  "slot": "2026-12-24 14:00",
+  "source_request_sha256": "d97ccd0b8c4647b22c7a4761021b5a73efea8e7e924347b70816f1bde2357cca",
+  "topics": [
+    "야외 한파쉼터 온기소",
+    "의정부지 온기소 3곳",
+    "칠교·산가지 전통놀이",
+    "주말 저녁 온기소",
+    "송현·홍제 온기소"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "d8fbef40db17f825e00151e920d7481e1e240660aef58d136eedbd6890148d96",
+    "out/slide_02.jpg": "18c858729a8824eb0d40c757a5fd9ab2109dc80c8081c92e5abdd48470074d73",
+    "out/slide_03.jpg": "8e6684751f4fac4872faa3bbaef2370756b0c97c2d81bac5545edf9b2ae4b0a7",
+    "out/slide_04.jpg": "2571fbf9e4d1dc894fe81a8e1e14837f3609c8cd23ffe4c9850547c22f41201e",
+    "out/slide_05.jpg": "e2f88ecb72d91282aec4252f075f47f64478d8cb34d83ab0192ca6d31d54109b",
+    "out/caption.txt": "f877bc57cd11647e9be7ccfebecab34ab4e1036427ac2672b4b519a6cfb6adda",
+    "out/reel.mp4": "6b18175e058f62191ead1e5d1509a84daa0c1c401311828cf83f78cb3243a062",
+    "out/threads_01.jpg": "c711bd69e6e5621a6edb811c06ec8640b00b6059cb6d36de40fb9f61316b2943",
+    "post.json": "8e976519a2bd308d22cb190df8115d5140b61d2c27837d893dce487f83c83980"
+  }
+}

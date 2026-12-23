@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-24-gyeongju-family-walk",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T09:29:09.643836+09:00",
+  "slot": "2026-12-24 08:00",
+  "source_request_sha256": "ddd0b4cf2d22639ab5a58acc9f77927ab2f81a618ce4891931d04a9ecb90dc5a",
+  "topics": [
+    "경주 첨성대 밤 산책",
+    "계림 숲길 걷기",
+    "월정교 건너기",
+    "황룡사역사문화관",
+    "교촌마을 한옥 마당"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "d2890ca5f0b400a136e7d1a15e95b183e9d2e69e13470484fc4626e19cfc901d",
+    "out/slide_02.jpg": "20ec9bf80d5a5be0233f6998bbaee01d7f78a03c9e8494d068a8433cf604a895",
+    "out/slide_03.jpg": "eaba89cfc82dda35f0380b9ed16e1c65df5c134126a00545fb1997999ab12b8b",
+    "out/slide_04.jpg": "b590d9cee96f4b911b7883d6ea1d65fb98561b1a0daa47f89da14b22e3321ed8",
+    "out/slide_05.jpg": "1c91a272c39a3417225c3066a6c69bebdacce5cced09c20fb442e6c54a735384",
+    "out/caption.txt": "58d6271cb6735fc2074b305758ae39891c705030831b5df57e07abc793b9acfd",
+    "out/reel.mp4": "587a368fbf87f219fa71f1b4aaa3701514d1713be6e922d69e3523c09b3c9079",
+    "out/threads_01.jpg": "5737fcea55f7ddb4c049d3c75c31614a27acd8ccbdaaaae54dd3e762e8e60471",
+    "post.json": "940f8aa7a7f4abcb65a6abb977e92636b075cb06ac08e569f6c8684b98fa0846"
+  }
+}

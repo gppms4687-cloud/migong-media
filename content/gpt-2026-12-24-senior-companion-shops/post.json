@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-24 11:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "갈색 배경에 커피잔 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "파란 배경에 가게 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "초록 배경에 가격표 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "보라 배경에 돋보기 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "주황 배경에 신분증 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "부모님 단골 카페·미용실, 얼마나 할인될까요? ☕",
+    "summary": "서울시 '시니어 동행상점'은 65세 이상 어르신께 민간 매장이 할인을 해 주는 사업이에요\n🏪 11월 말 기준 25개 자치구 89개 매장이 참여해요\n💈 카페·음식점·미용실·세탁소·안경원·목욕탕·사진관 등 업종이 다양해요\n📍 서울시 누리집 복지정보에서 매장·혜택·영업시간을 확인해요\n🪪 매장 '시니어 동행상점' 표지를 보고 직원에게 요청하면 돼요. 신분증을 챙겨요\n매장마다 혜택이 달라요. 서울시 2026.12.18 기사 기준이에요 🙏",
+    "cta": "👉 할인 예시 궁금하면 댓글에 '할인' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#시니어동행상점",
+      "#어르신할인",
+      "#부모님선물",
+      "#서울시혜택",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-24-senior-companion-shops",
+    "mode": "scheduled"
+  },
+  "editorial_category": "혜택",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "갈색 배경의 커피잔 그림과 파란 배경의 가게 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "부모님 동네 가게에서 어르신 할인을 받을 수 있어요 ☕\n서울시 시니어 동행상점은 65세 이상이면 이용해요.\n카페·미용실·세탁소·목욕탕 등 89개 매장이 참여해요.\n매장 표지를 보고 직원에게 요청하면 돼요.",
+    "reply": ""
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-24-senior-companion-shops",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T09:29:16.050889+09:00",
+  "slot": "2026-12-24 11:00",
+  "source_request_sha256": "f5e28ff0c7c54e780f3249265ec3736433fdc6fc3ff806401dfa0a8007363220",
+  "topics": [
+    "시니어 동행상점",
+    "동행상점 업종",
+    "할인은 매장마다",
+    "동행상점 찾는 법",
+    "동행상점 이용 방법"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "ae17d35f9114e1b138fbe774bbf71e9ea590d842747873fe7f11e601ea3ae6b9",
+    "out/slide_02.jpg": "f5368d95a3b63d46de27ca45339234fc53a98f8604a2cca7fb730d63901d2be0",
+    "out/slide_03.jpg": "ec0b9e2219e6f79fdc9ee4ec26bd86f8678dda807b7fa59c33acdbf3b22d0b29",
+    "out/slide_04.jpg": "3c4e6d6bd8c0adb9611b1967f10928dbe4fb284af66e0ba64bf23d7e4a20f8da",
+    "out/slide_05.jpg": "962ebd3be281a0e105c794664428bfe9923fb8a646c1ce4ff9c699a1e4de30dd",
+    "out/caption.txt": "4b79ffc7d266369df3e46170708a577d40e52c737c7923075cec4c58e624d79c",
+    "out/reel.mp4": "c8b13cd7a1d6cb326dc21f0dbfb3a9db4b2a0cbb95f1f90c4726d133283665e4",
+    "out/threads_01.jpg": "da04ca212c851819619b1c67ff1a086c699b659284c1f161cb6ba1520dc1a3d5",
+    "post.json": "752d777f72c4a4e7a927c510fd5ffa01f965fa0dd56902a9285c781010580f59"
+  }
+}

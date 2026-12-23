@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-24 08:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "노란 배경에 탑 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "초록 배경에 나무 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "남색 배경에 다리 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "빨간 배경에 전시관 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "주황 배경에 한옥 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "경주 겨울 나들이, 추운 날 들를 실내 한 곳은 얼마일까요? 🌿",
+    "summary": "첨성대·계림·월정교·교촌마을은 무료로 걸을 수 있어요\n🌙 첨성대는 동절기에도 09~21시에 봐요\n🌳 계림은 숲길을 따라 무료로 걸어요\n🌉 월정교는 09~22시, 밤 풍경도 예뻐요\n🏛️ 추운 날엔 황룡사역사문화관 실내를 끼워 넣어요\n🏡 교촌마을은 한옥 마당을 천천히 봐요\n경주시 문화관광 안내 2026.12.15 기준이에요. 가기 전 한 번 더 확인해 주세요 🙏",
+    "cta": "👉 실내 관람 요금 궁금하면 댓글에 '경주' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#경주여행",
+      "#아이와경주",
+      "#경주나들이",
+      "#겨울여행",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-24-gyeongju-family-walk",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "노란 배경의 탑 그림과 초록 배경의 나무 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "경주에서 아이랑 걸을 곳, 무료인 곳이 많아요 🏯\n첨성대는 동절기에도 밤 9시까지, 월정교는 밤 10시까지 봐요.\n계림 숲길과 교촌마을 한옥 마당도 무료로 걸어요.\n추운 날엔 황룡사역사문화관 실내 한 곳을 끼워 넣으면 좋아요.",
+    "reply": ""
+  }
+}

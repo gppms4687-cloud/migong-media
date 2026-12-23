@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-24-cold-shelter-guide",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T09:30:33.304518+09:00",
+  "slot": "2026-12-24 21:00",
+  "source_request_sha256": "d3edc87e2a9e3b2ca9fa45a5c69db5dd7f5ede928fb6db3466d70b3165c27f31",
+  "topics": [
+    "서울 한파종합대책",
+    "은행·편의점 기후동행쉼터",
+    "한파쉼터 위치 찾기",
+    "한파특보 기준",
+    "생활 속 한파저감시설"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "6799f4acea1a9cc369e9d97309682b9957bdc7495e01a318dd40c71a839237ce",
+    "out/slide_02.jpg": "31443755e67d481283b0271136734e32476f33f35b149189fad0825c24f03052",
+    "out/slide_03.jpg": "6cdfeef418468cf5d124bb3e6bc424e1ae22a1721404e325498fd1e3c9ec276e",
+    "out/slide_04.jpg": "c88c630dacc3d502e2080d851d05032bc57fa22e1aea91a743825598f2db786d",
+    "out/slide_05.jpg": "452da098ca4c411d2957f624ae427c696d6e9a1f75de9e6a5f05136350ba48d8",
+    "out/caption.txt": "123abdb61abc597d266532330cc3e7cf0c83a740193bd8eb0762eab3b2b12dc6",
+    "out/reel.mp4": "c8ac747121112373859ecb8be52ea33d6f0fa61fb0bb7d58b9696d78922341b3",
+    "out/threads_01.jpg": "d62ebb64f3ee4e24179889b843bf0f8942594d7c023b654e2806b503205fcbab",
+    "post.json": "3ee7dab2e8147ff2090f294837d99e8247b07d72b7aa0c0a397b18fe5ca77c48"
+  }
+}

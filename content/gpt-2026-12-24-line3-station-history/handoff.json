@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-24-line3-station-history",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T09:30:26.540440+09:00",
+  "slot": "2026-12-24 17:00",
+  "source_request_sha256": "3ad471f870f18986df6d7146f897526f689a2440516bb1b809ff2340a18ac62e",
+  "topics": [
+    "3호선 경복궁역",
+    "3호선 독립문역",
+    "3호선 무악재·홍제역",
+    "3호선 옥수·약수역",
+    "3호선 구파발역"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "3dd516eabeb4af7b095117a3463e8db55e2da548da4dbf6abb2cd063278786f5",
+    "out/slide_02.jpg": "91e598bf1634e79aa5378d91531306f09beb5d1dd690247c4e2204d25c8345a5",
+    "out/slide_03.jpg": "64cdc4e1cd62bf5fb67a1d7b1133b7afe005c6781a5eb08ed9e892b081183b7a",
+    "out/slide_04.jpg": "fee1f4c2e28be735ad133cf332e78f841cec908061d6067ada9325a1c0a4f0d3",
+    "out/slide_05.jpg": "cfe4c6c056ffeb8ed3fcce01b4df7b0cfc75c3d729f9529c960fba6abc039af7",
+    "out/caption.txt": "8f8d158070e0b36a2fdc6575e3906fa6b023e709bafbb74198aa30709c8064cc",
+    "out/reel.mp4": "adc72a6bbb1a1acff50eb2da29b274928e6e56d150b39b89a58e0705a48add2e",
+    "out/threads_01.jpg": "a18274fe312b4127f0f7f7824f1f9640adf99f49c660027c26a7c2fc296d8e9d",
+    "post.json": "3ced5c473dd2118d47104eff3209adc39ff230ca2cc07f329f082ef988106de7"
+  }
+}
