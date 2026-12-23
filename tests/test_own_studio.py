@@ -185,3 +185,10 @@ def test_command_makes_every_file(footage, tmp_path):
                     encoding="utf-8")
     S.main([str(path), "--source", str(footage), "--out", str(tmp_path / "reel")])
     assert {p.name for p in (tmp_path / "reel").iterdir()} == {"reel.mp4", "reel.music.json", "threads_01.jpg"}
+
+
+def test_photo_comment_is_removed(tmp_path):
+    Image.new("RGB", (1200, 1600), "red").save(tmp_path / "note.jpg", comment=b"shot at home")
+    assert image_metadata_report(tmp_path / "note.jpg")
+    S.threads_image(tmp_path / "note.jpg", tmp_path / "threads_01.jpg")
+    assert image_metadata_report(tmp_path / "threads_01.jpg") == {}

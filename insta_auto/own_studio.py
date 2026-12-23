@@ -22,7 +22,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image, ImageDraw, ImageOps, UnidentifiedImageError
 
 from .editorial import need
-from .metadata import save_clean_jpeg
+from .metadata import clean_image, save_clean_jpeg
 from .music import write_music_bed
 from .ownmedia import CARD_SIZE, CARDS, REEL_SECONDS, THREAD_IMAGE
 from .studio import GREY, INK, PANEL, WHITE, rounded, tint, words
@@ -76,7 +76,7 @@ def _picture(path: Path, at: float = 0.0) -> Image.Image:
                 return im.convert("RGB")
     try:
         with Image.open(path) as im:
-            return ImageOps.exif_transpose(im).convert("RGB")
+            return clean_image(im)  # upright, sRGB and without comments or location
     except UnidentifiedImageError:
         raise ValueError(f"사진을 열 수 없습니다. JPG로 바꿔 주세요: {path.name}") from None
 
