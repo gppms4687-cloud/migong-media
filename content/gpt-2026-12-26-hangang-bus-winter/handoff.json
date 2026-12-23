@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-26-hangang-bus-winter",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:12:12.280178+09:00",
+  "slot": "2026-12-26 17:00",
+  "source_request_sha256": "ca5794393de975a707705125e7c4ca0166726368cdeb2cca1f72bdaff057fee3",
+  "topics": [
+    "겨울 한강버스",
+    "여의도 한강바람축제",
+    "뚝섬·여의도 눈썰매장",
+    "한강 다리 야간 조명",
+    "마곡·망원 선착장 명소"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "8cf0eb11ad1786eeb810cf04db8f7184527534709b0d5be70437fe1af741d47e",
+    "out/slide_02.jpg": "b528aa3d25791c0dc89f3b5e4cd342ef858aa4e46a337ce493d11f49865ff75f",
+    "out/slide_03.jpg": "588bf0ea88ad5aa39952866e2fcc055106506141e0d366f5796ff0c27c8111e4",
+    "out/slide_04.jpg": "e92f363a48cd9a34bad565d346f1caa4804abf3070ac8cab943c71eed004498f",
+    "out/slide_05.jpg": "fced6f73b6c882a7ec58606d142586d304d3e9979088fbd6ee3fee7069a295c5",
+    "out/caption.txt": "8c23ddb87b6921bf0f0988f679fc5627597c03e05a88a7cf8616055698de3b19",
+    "out/reel.mp4": "7587e39f302304e16d7dfdf049de8c5d024e740171561844978ba9601dcbb54f",
+    "out/threads_01.jpg": "d556742846aa1af15ca600a5c33e6857962d2614c2f7d318dae6ffddba5b9f9a",
+    "post.json": "8c08c1ca4dd357a9576f07970a1e4ff305c2ea3f5892777751a90ad0b41029fa"
+  }
+}

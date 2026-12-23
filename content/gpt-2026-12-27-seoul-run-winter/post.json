@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-27 11:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "남색 배경에 책 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "에메랄드 배경에 연필 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "코랄 배경에 말풍선 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "금색 배경에 저울 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "자주색 배경에 음표 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "서울런 초등 문해력 프로그램, 우리 아이 학년은 어디서 할까요? 📚",
+    "summary": "서울시가 12월부터 2월까지 서울런 회원 겨울방학 프로그램 8종을 운영해요\n📖 초등 문해력 성장 프로그램을 이번 겨울 처음 선보여요\n🧑‍🏫 대학생 멘토링은 주 1회 1시간, 4회 이상 참여하면 보상을 줘요\n⚖️ 진로캠퍼스에선 모의재판·AI 작곡 등 23개 체험을 해요\n🎨 예체능 클래스는 1월 4~25일, 초6~중3 60여 명이에요\n28개 학습사이트 강의를 무료로 들어요. 서울시 2026.12.03 기사 기준이에요 🙏",
+    "cta": "👉 학년별 진행 방식 궁금하면 댓글에 '문해력' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#서울런",
+      "#겨울방학",
+      "#초등문해력",
+      "#방학프로그램",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-27-seoul-run-winter",
+    "mode": "scheduled"
+  },
+  "editorial_category": "혜택",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "남색 배경의 책 그림과 금색 배경의 저울 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "겨울방학 서울런 프로그램이 열려요 📚\n이번 겨울 처음으로 초등 문해력 성장 프로그램을 운영해요.\n모의재판·AI 작곡 같은 진로 체험도 23개 있어요.\n신청은 서울런 누리집에서 해요.",
+    "reply": ""
+  }
+}

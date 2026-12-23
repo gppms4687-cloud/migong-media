@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-27 14:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "코랄색 배경에 말 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "청록색 배경에 망치 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "분홍 배경에 복숭아 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "남색 배경에 돛단배 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "올리브색 배경에 섬 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "마포역의 '마포', 원래는 어떤 우리말 이름이었을까요? 🚇",
+    "summary": "지하철 5호선 역 이름에도 서울의 옛이야기가 숨어 있어요\n🐴 마장역: 조선 초기부터 말을 기르던 양마장이 있던 곳이에요\n🔨 신금호역: 무쇠로 물건을 만들던 대장장이 마을 '수철리'에서 왔어요\n🍑 공덕역 옆 도화동: '복숭아꽃이 핀 마을' 복사골이라는 뜻이에요\n🏝️ 여의도역: 옛 문헌 속 이름은 '넓은 섬'이라는 뜻을 담고 있어요\n방학 지하철 여행 때 아이와 역 이름 퀴즈를 내 보세요. 서울시 2026.12.16 기사 기준이에요 🙏",
+    "cta": "👉 마포의 옛 이름 궁금하면 댓글에 '나루' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#5호선",
+      "#지하철여행",
+      "#역이름유래",
+      "#아이랑서울",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-27-line5-station-names",
+    "mode": "scheduled"
+  },
+  "editorial_category": "여행",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "코랄색 배경의 말 그림과 청록색 배경의 망치 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "5호선 역 이름에도 서울의 역사가 숨어 있어요 🚇\n마장역은 조선 초기 말을 기르던 양마장에서 왔어요.\n신금호역의 금호동은 대장장이 마을 수철리에서 이어진 이름이에요.\n방학 지하철 여행 때 아이와 역 이름 퀴즈를 내 보세요.",
+    "reply": ""
+  }
+}

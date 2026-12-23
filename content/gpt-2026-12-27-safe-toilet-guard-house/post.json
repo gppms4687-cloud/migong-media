@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-27 01:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "보라 배경에 화장실 표지 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "빨간 배경에 경광등 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "청록 배경에 편의점 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "분홍 배경에 반창고 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "남색 배경에 초승달 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "밤길에 갑자기 위험하면, 가까운 대피처는 어떻게 찾을까요? 🚨",
+    "summary": "밤늦게 아이와 외출할 때 알아 두면 든든한 서울 생활 안전 서비스예요\n🚻 안심화장실은 자치구와 경찰서가 비상벨·불법촬영 기기를 점검해요\n🔴 칸마다 있는 빨간 비상벨은 112 상황실과 연결돼요\n🏪 안심지킴이집은 24시간 편의점 등에서 위급할 때 대피하는 곳이에요\n🩹 '모두의 생리대' 지급기는 주민센터·공공도서관 등에서 무료로 1팩 받아요\n평소 다니는 길의 안전 시설을 미리 알아 둬요. 서울시 2026.12.21 기사 기준이에요 🙏",
+    "cta": "👉 대피처 찾는 법 궁금하면 댓글에 '안심' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#안심화장실",
+      "#안심지킴이집",
+      "#밤길안전",
+      "#서울생활정보",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-27-safe-toilet-guard-house",
+    "mode": "scheduled"
+  },
+  "editorial_category": "안전건강",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "빨간 배경의 경광등 그림과 청록 배경의 편의점 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "밤길에 알아 두면 든든한 서울 안전 시설이 있어요 🚨\n안심화장실은 비상벨과 불법촬영 기기를 매일 점검해요.\n칸마다 있는 빨간 비상벨은 112 상황실과 연결돼요.\n24시간 편의점 등 안심지킴이집에선 위급할 때 대피해 도움을 요청해요.",
+    "reply": ""
+  }
+}

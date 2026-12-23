@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-27-eunpyeong-hanok-village",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:12:33.493811+09:00",
+  "slot": "2026-12-27 04:00",
+  "source_request_sha256": "e7c237e1be5c68b95962e6fae2173102757c9be61847e716eed02310abe518cf",
+  "topics": [
+    "은평한옥마을 골목",
+    "은평역사한옥박물관",
+    "솔이 특별전과 집짓기",
+    "북한산 둘레길 마실길",
+    "은평한옥마을 가는 길"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "d0f626440069e7a93bfbc8649a0a70226fb9b46c83024ca60801a25a424035ee",
+    "out/slide_02.jpg": "1fbec8b22bc219cb966e25d0b2cace4290dcf2dd22ce84d5cf9793668d9438a2",
+    "out/slide_03.jpg": "68af970b9889964224129c3566e6bd9b709d2a040001c306b9f57501793cbdec",
+    "out/slide_04.jpg": "4de056a7aa6b6750fa433e991139cc40b06f7582fda0d92a5c05b750cce39271",
+    "out/slide_05.jpg": "9a9f4e7b398d228826576a4433edcd3ef9064117c3b65f549624feca4afd17d9",
+    "out/caption.txt": "28aac58467106f0d6f8bdc22cb644dde9d76350c62d0e9588e45b7d246de8861",
+    "out/reel.mp4": "5381bfeb09d3caa0c601ea574e0966e98789225b6c0c4962bc1caea0027feda2",
+    "out/threads_01.jpg": "87182bd18689bb68c005372b77906b54766fa8e89cd6b2c8602b7b4491520279",
+    "post.json": "378a83ab01e55ceef82933c3ded66a78ca52256ffe7d62123e4d5e84497c910a"
+  }
+}

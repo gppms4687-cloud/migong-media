@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-25 08:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "남색 배경에 불꽃놀이 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "자주색 배경에 지도 핀 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "청록 배경에 문 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "주황 배경에 호루라기 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "슬레이트 배경에 눈송이 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "사람 많은 축제에서 숨쉬기 힘들 땐, 팔을 어떻게 해야 할까요? 🫁",
+    "summary": "서울시가 12월 24일부터 2027년 1월 3일까지 연말연시 인파 특별 안전관리를 해요\n👮 경찰·소방과 함께 1만여 명의 안전관리 인력을 투입해요\n📍 명동·이태원·성수·홍대·강남역 등 10곳을 집중 관리해요\n🚇 출발 전 교통정보를 보고 대중교통을 이용해요\n🚪 출입구와 대피로를 미리 확인해요\n🧊 귀가 땐 차례대로 퇴장하고 야간 빙판길을 조심해요\n문의는 다산콜센터 120이에요. 서울시 2026.12.23 발표 기준이에요 🙏",
+    "cta": "👉 숨쉬기 힘들 때 자세 궁금하면 댓글에 '인파' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#인파안전",
+      "#연말축제",
+      "#겨울안전",
+      "#아이랑외출",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-25-winter-festival-safety",
+    "mode": "scheduled"
+  },
+  "editorial_category": "안전건강",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "남색 배경의 불꽃놀이 그림과 청록 배경의 문 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "연말 축제 가기 전에 안전 수칙을 확인해요 🎆\n출발 전 교통정보와 출입구·대피로를 미리 봐요.\n축제 중엔 안전요원 안내를 따르고 혼잡한 곳에서 무리하지 않아요.\n귀가할 땐 차례대로 퇴장하고 빙판길을 조심해요.",
+    "reply": ""
+  }
+}

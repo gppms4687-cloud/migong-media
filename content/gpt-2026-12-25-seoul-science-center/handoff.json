@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-25-seoul-science-center",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:14:09.843599+09:00",
+  "slot": "2026-12-25 11:00",
+  "source_request_sha256": "2e1793bc3227eb293e351b504504b0916a9797fdb67e6c1477985badd1dd9a13",
+  "topics": [
+    "서울시립과학관",
+    "다이나믹 토네이도 쇼",
+    "과학관 G·O·B 전시실",
+    "과자 과학 특별전",
+    "과학관 체험티켓 발권"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "c718f5ca45461b2391524064116da33ba1bff1153c47654efe409da5afdc64ca",
+    "out/slide_02.jpg": "74e69a53fcd374b7d2fea5fb3b0353f22270c98ef6867c8f501b135e70e2be6b",
+    "out/slide_03.jpg": "f4d77d1ef6c6b26c6c290193769b5294091fa32eb9ac3be840aaa03fc200214a",
+    "out/slide_04.jpg": "0e3778769dc525314991ff7ce6bfe46a94736ba9c025b2c0abdd5289f7d710b3",
+    "out/slide_05.jpg": "91816c0faf4373107c15df262191f7246ac52e22dcbd642b4f3e669d8777598e",
+    "out/caption.txt": "d03178ca8f1c0a48c8bb585c6cf5753a27fc2433a55e45585b1c037fec768ef5",
+    "out/reel.mp4": "2d707ae6718c21f1c1c4aaade04c2d8bc4a661dccbb5044941b6debc41cfd991",
+    "out/threads_01.jpg": "786019e49881c31d3cf86e78cedc86bb464833f42c90cffb26a917a3c9cd03f4",
+    "post.json": "61f559224501ddaebf282daa78eb0c818e54c9f72f2406a8e747b64f6ee77505"
+  }
+}

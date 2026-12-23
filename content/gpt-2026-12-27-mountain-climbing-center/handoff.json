@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-27-mountain-climbing-center",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:12:40.968754+09:00",
+  "slot": "2026-12-27 08:00",
+  "source_request_sha256": "d58ba2e17f92542b6c8c423c7b9ba07f76f7d603b451b659a3b75914ed00b24b",
+  "topics": [
+    "산악문화체험센터 볼더링",
+    "볼더링 준비물",
+    "산악센터 다둥이 감면",
+    "산악센터 사전 예약",
+    "산악문화체험센터 가는 길"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "1466c6353d1904a38f58d6fed1344562d3eb4e6c1720b7fdd9d1b1ad687bf9e0",
+    "out/slide_02.jpg": "3e92e7470da54b80256631dc10074076d307f0460c9fffd2cc7032c1fa4a01e8",
+    "out/slide_03.jpg": "14e1216ca95a934500cdceb73cb257f3d2ae7c1f8e25967fc17ce3e0fc25ec3f",
+    "out/slide_04.jpg": "880f79998f9910c3246deee950b778cb810d7a018c44183aaa4f976332bbafe9",
+    "out/slide_05.jpg": "ab86ca4616b27e8e60fe466b0d4532780abb3c08c9a5f98cefd61a43b1a28732",
+    "out/caption.txt": "64ac1d121817f2a4a281905c0f1cae4d37fb38895500ac21b05a0d796d41aa90",
+    "out/reel.mp4": "5e9c8a0ddcdf3396b4a5790bf60600af641ab37fc52caadc2ee4b3667372e3ae",
+    "out/threads_01.jpg": "549fd737f6cc1fad6cd9900b44b31118637c53590ad49c3518b861644d05d075",
+    "post.json": "c37cc3190b92fd89e781ded6ce5751f09efe648d40e790b7bd6f9987b2ad4d85"
+  }
+}

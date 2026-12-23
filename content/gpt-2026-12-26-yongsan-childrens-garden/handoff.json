@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-26-yongsan-childrens-garden",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:11:50.905870+09:00",
+  "slot": "2026-12-26 08:00",
+  "source_request_sha256": "65be2d92650f3fbfb639cb04b1b83a9ebaf2210d6d0a2e1f7d9a7e5a5f2adb34",
+  "topics": [
+    "용산어린이정원",
+    "용산정원 종합안내센터",
+    "용산정원 아이 코스",
+    "용산정원 아트라운지",
+    "용산정원 꿈나래마켓"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "0eb504d553a9b4af77d3d5581bf00e48c0085ec0e0395133de92ec81ec1cbd2c",
+    "out/slide_02.jpg": "920d300620484ff06db94ec76188303aa57b7a7852a8cb88f67409d9ec67b347",
+    "out/slide_03.jpg": "9c62f0aa98710ddfd7670cedf81716f8e40e05182f5804bf920b97a5644366c0",
+    "out/slide_04.jpg": "75c9ca5553d51da8e97116cafd5c1fe1d24c7aad1bf66791bbf469d8b875db9f",
+    "out/slide_05.jpg": "f69557d644b6886d0d2a8c50446006b5b17b93706f4ea82a9fd851c0111d6903",
+    "out/caption.txt": "4ed8d944b3849967c4868e613848bbabea595c9ec525cc789a9cf7993bce08da",
+    "out/reel.mp4": "b3a9649cca3a7eef588690452793c97a0e9d238aed450800cf9308ba53762e4f",
+    "out/threads_01.jpg": "06b031fe689637482d21a4020091df061384c48c3346f682584ff442a733ec6f",
+    "post.json": "880fdc14cd95d41024419405d7abdf98fdb1576559a09532814086d2f93f6916"
+  }
+}

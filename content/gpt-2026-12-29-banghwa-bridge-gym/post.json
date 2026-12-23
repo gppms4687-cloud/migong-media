@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-29 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "코럴 배경에 아령 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "남색 배경에 자전거 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "청록 배경에 다리 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "올리브 배경에 산 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "자홍 배경에 회전목마 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "한강 보며 운동하는 다리 밑 헬스장, 이용료는 얼마일까요? 🏋️",
+    "summary": "강서한강공원 방화대교 남단 아래에 대규모 야외 헬스장이 생겼어요\n🚴 사이클·스쿼트 랙·레그 프레스·랫풀다운·체스트 프레스가 있어요\n☂️ 다리 아래라 눈비를 피할 수 있어요\n🧗 40m 위엔 강서한강공원 인공암벽장이 있어요\n🛝 가족 피크닉장·어린이 놀이터·편의점도 가까워요\n서울시 내 손안에 서울 2026.12.16 기사 기준이에요 🙏",
+    "cta": "👉 이용료와 운영일 궁금하면 댓글에 '헬스' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#한강헬스장",
+      "#강서한강공원",
+      "#방화대교",
+      "#겨울운동",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-29-banghwa-bridge-gym",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "코럴 배경의 아령 그림과 청록 배경의 다리 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "방화대교 남단 아래에 한강 야외 헬스장이 생겼어요 🏋️\n사이클부터 레그 프레스까지 기구가 다양해요.\n다리 아래라 눈비를 피하고, 옆엔 어린이 놀이터와 피크닉장도 있어요.\n따뜻하게 입고 가세요.",
+    "reply": ""
+  }
+}

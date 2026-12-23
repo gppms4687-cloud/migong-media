@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-27-seosomun-museum",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:13:03.707873+09:00",
+  "slot": "2026-12-27 17:00",
+  "source_request_sha256": "e53e0b01a349d1afa131965c6ccb0c1be5f0264703d0af14fc956a0f66f76b6e",
+  "topics": [
+    "서소문성지역사박물관",
+    "서소문 상설전시실",
+    "서소문 하늘길",
+    "서소문 박물관 도서관",
+    "서소문 가는 길"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "98017afec8dea3c0d2af7d50fe54e4580acea311a0a1a90d924c8ac299e315b4",
+    "out/slide_02.jpg": "aceebc9f802d76c938ebb5166f184d920db12d525ec6c0b56e8bd6625c6e1632",
+    "out/slide_03.jpg": "320b75da828f1ad7e71d02865ca15ba32affe230afe191ab9f01a6a22c970b45",
+    "out/slide_04.jpg": "0f7a87f1b0b312205191bf7142bd2a1369b5a1148d539b84d66a95914e32b596",
+    "out/slide_05.jpg": "d39505c51f0621c99d06f5a40da9fe359047260ffcf78c8638c8d29e2c248a6e",
+    "out/caption.txt": "0ab4d2f2385f29865dd7763269ffd956322ba1446d54a805c9057ff79b5ebfa9",
+    "out/reel.mp4": "c0148bd15bdf6e85130c00a0748820f98d6cbc6d606b13da7acd2c663058b752",
+    "out/threads_01.jpg": "321153a59ad7e31894533464ba53698022356bacdbcae0f05a8f3b499b896452",
+    "post.json": "1415b880e3ee3511167de1e87574483883642c0927432412921713bc3e1a5f75"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-29-banghwa-bridge-gym",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:13:25.937774+09:00",
+  "slot": "2026-12-29 21:00",
+  "source_request_sha256": "1e9667df2a154cfecda0b87f146e396b4551c20f8dfd89e85dff83761a8f8976",
+  "topics": [
+    "방화대교 아래 헬스장",
+    "방화대교 헬스장 기구",
+    "강서한강생태공원 산책로",
+    "강서한강공원 인공암벽장",
+    "방화대교 가족 나들이"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "f483cd3e575c1b80f00eb8ca9b39134f9887b1a391e69aa5da87a2398c36b6e3",
+    "out/slide_02.jpg": "d5d0e131daa766f7412db0d40b26651ca67a587edcad04d84843e2cbc4698bf4",
+    "out/slide_03.jpg": "eddda1f1c03c231b1aa3d66c564e7ed8d0194d98d610ae093add20c2f562a4da",
+    "out/slide_04.jpg": "0fd3e51c21b3867881ddbd318af95dff55af48e05f5368fcca111d5e43fd5e0a",
+    "out/slide_05.jpg": "8626e03f2bccd9b9be56d307219868e9629ac3bf36862bb1f390be033e22d9db",
+    "out/caption.txt": "237b0f29d407df17cff521cbcfd68bcc4f8e5e7fab03ef56201819ddb6b670ca",
+    "out/reel.mp4": "825368b0cc440b792cd8d6637bcda4111f3fd1242577c15163ba5a50edc20550",
+    "out/threads_01.jpg": "35a48ad9dd9b93171e4f8ee30444062d92067334197fecc14aed7be8fb118994",
+    "post.json": "b7702478600ddf6aa1361eda46c058d7d82d1215319bff167a05637bf2b6f52f"
+  }
+}

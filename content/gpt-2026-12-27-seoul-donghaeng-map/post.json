@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-27 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "하늘색 배경에 유아차 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "주황 배경에 경고 표지 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "올리브 배경에 지도 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "분홍 배경에 젖병 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "남색 배경에 버스 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "유아차가 턱에 걸린 적 있나요? 동행맵은 어떤 길을 피해 갈까요? 🚼",
+    "summary": "서울동행맵은 휠체어·유아차 이용자, 노약자, 임산부를 위한 서울시 길찾기 앱이에요\n🗺️ 불편한 길은 피하고 편의시설을 거치는 경로를 알려 줘요\n⚠️ 단차·경사·좁은 보도 같은 '보행 불편 지점'이 지도에 표시돼요\n🍼 엄마아빠서비스에선 엄마아빠택시 예약, 지하철 수유실, 유아차 길 안내를 봐요\n🚌 저상버스도 노선과 정류장을 지정해 예약해요\n앱스토어에서 '서울동행맵'을 검색해요. 서울시 2026.12.11 기사 기준이에요 🙏",
+    "cta": "👉 피해 가는 길 기준 궁금하면 댓글에 '동행맵' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#서울동행맵",
+      "#유아차외출",
+      "#교통약자",
+      "#아기랑외출",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-27-seoul-donghaeng-map",
+    "mode": "scheduled"
+  },
+  "editorial_category": "안전건강",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "하늘색 배경의 유아차 그림과 주황 배경의 지도 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "유아차·휠체어로 다니기 편한 길을 알려 주는 앱이 있어요 🚼\n서울동행맵은 단차·경사 같은 보행 불편 지점을 지도에 표시해요.\n엄마아빠서비스에선 엄마아빠택시 예약, 지하철 수유실 정보도 봐요.\n비회원도 쓸 수 있어요.",
+    "reply": ""
+  }
+}

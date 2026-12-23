@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-26 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "남색 배경에 버스 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "금색 배경에 교통카드 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "청록 배경에 유아차 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "슬레이트 배경에 방패 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "주황 배경에 등불 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "운전석 없는 청계천 버스, 언제 가야 탈 수 있을까요? 🚌",
+    "summary": "청계광장에서 광장시장까지 운전석 없는 자율주행버스 '청계A01'이 밤에 달려요\n🆓 연말까지 무료지만 교통카드 태그는 꼭 해요\n🚏 왕복 4.8km, 양방향 11개 정류소에서 타고 내려요\n👶 경사로가 있어 유아차·휠체어도 탈 수 있어요\n💺 차량당 8명, 입석은 안 돼요. 조금 일찍 가요\n🛡️ 시험운전자가 함께 타고, 어린이보호구역은 수동운전이에요\n서울시 2026.12.15·12.07 기사 기준이에요 🙏",
+    "cta": "👉 운행 시간 궁금하면 댓글에 '청계버스' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#청계A01",
+      "#자율주행버스",
+      "#청계천야경",
+      "#서울빛초롱축제",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-26-cheonggye-a01-bus",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "남색 배경의 버스 그림과 청록 배경의 유아차 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "청계천에 운전석 없는 자율주행버스가 다녀요 🚌\n청계광장에서 세운상가, 광장시장까지 왕복 4.8km예요.\n연말까지 무료지만 교통카드 태그는 필수예요.\n유아차도 경사로로 탈 수 있어요.",
+    "reply": ""
+  }
+}

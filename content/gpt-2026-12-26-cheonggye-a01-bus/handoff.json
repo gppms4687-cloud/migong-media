@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-26-cheonggye-a01-bus",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:12:19.129402+09:00",
+  "slot": "2026-12-26 21:00",
+  "source_request_sha256": "a5b8108f0654d00bb420838c1b9d2ad9f182303bef42a3d227af2e6b37b60477",
+  "topics": [
+    "청계천 자율주행버스 청계A01",
+    "청계A01 요금과 탑승",
+    "청계A01 유아차 탑승",
+    "청계A01 안전 운행",
+    "청계A01 타고 빛초롱"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "dc30f7eb5a1eb8b90c651d9cdc54929e15cc56058d1ef2eba54ef2b916059704",
+    "out/slide_02.jpg": "934f901d128ec1560fe8bc834c63e353bf25244715bdadabcc2c80d2e5f5db0b",
+    "out/slide_03.jpg": "ddbd17c5f54fc30bf89f5c6d673c7837ea2c38f29b38296168ff061b69d73308",
+    "out/slide_04.jpg": "fc01dae25b539cccb01270597aa2c5f4a2c1e53dd2ed3edc5d571c4e95dbf5e8",
+    "out/slide_05.jpg": "71c0201d2b6435416e295ecb684cd58e218cc9268ea6afa740c7b8fa7ab69a61",
+    "out/caption.txt": "c9f4b4e1c18ed06501e2e03dd4107da90778cfe75bd7e995488e67e31bb36d7f",
+    "out/reel.mp4": "7895c1efc1df9d0e1fa4631886b04aff7bc0f3cc9e52d2a1b74812523e09d495",
+    "out/threads_01.jpg": "ba8bc0d210535268c50cc71b47461dea12f3fe171c6f44d799353dac0acd5437",
+    "post.json": "57a0d838681d6a4e2d3008f4a622b476f138b37517e2672f76fa53c16805b552"
+  }
+}

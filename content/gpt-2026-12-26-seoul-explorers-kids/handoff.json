@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-26-seoul-explorers-kids",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:11:57.832354+09:00",
+  "slot": "2026-12-26 11:00",
+  "source_request_sha256": "253ead803e0fe72b0611d9ac05335d04cfb3b5f723f57bab83d5a1c96fa1e5f7",
+  "topics": [
+    "서울탐험대 어린이 전시",
+    "서울탐험대 활동지",
+    "서울탐험대 체험 거리",
+    "올록볼록 서울 언덕",
+    "서울탐험대 가는 시간"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "0a65c632d0506abf425bc75e87dbd9a370ea5656adf3b71fcbcdd734aa79f957",
+    "out/slide_02.jpg": "b3d0064199229935dcca9abdf5414ac05dc8b8e391ae118e2369a9d4737d1441",
+    "out/slide_03.jpg": "44ad1f7929f5d1f3fdcfa8b23a695128928222368bb05bb908b0e060c1a42c4b",
+    "out/slide_04.jpg": "13c7154e470e0ab44a50f83930d980e4387d9dfd7671e0527f347faf8b840df6",
+    "out/slide_05.jpg": "298496877925151f3a1667b02ad763ef07d22e5c424a54cf5b91f146f5139f51",
+    "out/caption.txt": "74511d36b2ab93d4187c78bda8c65872ce0a0d00f6fa181a1f613553cdd810ec",
+    "out/reel.mp4": "3dbd37bb1aa05e02be85bf30bae5cef837f403465498ce85c082685c81daf2c6",
+    "out/threads_01.jpg": "317dde5dbe3efd006f294b6e52b731e9eb95defeb5609254fac6558ed4133b98",
+    "post.json": "8c3801613ecedcec0c684c76260f65eea3b9bbd08a377db6ef8c60f32dcd2833"
+  }
+}

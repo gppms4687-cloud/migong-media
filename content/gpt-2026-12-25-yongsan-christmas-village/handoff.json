@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-25-yongsan-christmas-village",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:11:15.037794+09:00",
+  "slot": "2026-12-25 14:00",
+  "source_request_sha256": "04cff3c146eef48945877cffe36aab4058112a42284337fa78c9791a85ccf7d1",
+  "topics": [
+    "프리덤 250 크리스마스 빌리지",
+    "미국 5개 지역 포토존",
+    "산타 홀리데이 하우스",
+    "빌리지 데이즈 퍼레이드",
+    "크리스마스 빌리지 가는 법"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "eb0096e004c439eb1cb88ed91415ed276c7c9498063d754461a4d44ed0813f08",
+    "out/slide_02.jpg": "df40ecef807331561f744ea106b7422d1394703c871d76f6114d74911e844001",
+    "out/slide_03.jpg": "6164a8498f1fb1652932262454e19c26149c76ddab5c33178d0dfb6a3175c521",
+    "out/slide_04.jpg": "bcb192416eb93a2c8d8f4d67bf2b78b65edca4abe1925d4ee5b88f3d19649d3a",
+    "out/slide_05.jpg": "0ba13f125244c8e33226cade133034316c32fb724392529fcadf549ab540ec39",
+    "out/caption.txt": "446d4801eff34355eb09b049e8621746404816c498260b58808969927bee4d59",
+    "out/reel.mp4": "c7612399ae86aebf2d41edaf3173e2838f753944fc2dd164e7ba003219416ae1",
+    "out/threads_01.jpg": "926a380c80897236065269759e3f2764f7247519d7dbec252f8572e2436524a8",
+    "post.json": "c5f4da0333c2ba235a1addcf7a5809cb36ee649449c71162655c1930ab93f535"
+  }
+}

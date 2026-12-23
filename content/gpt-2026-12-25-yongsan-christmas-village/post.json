@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-25 14:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "초록 배경에 트리 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "청록 배경에 자유의 여신상 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "빨간 배경에 집 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "자주색 배경에 북 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "슬레이트 배경에 기차 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "용산공원에 생긴 미국 크리스마스 마을, 퍼레이드는 몇 시에 할까요? 🎅",
+    "summary": "용산공원 장교숙소 5단지에 '프리덤 250 크리스마스 빌리지'가 열렸어요\n🎄 높이 8m 대형 크리스마스트리가 맞아 줘요\n🗽 뉴욕·애리조나·LA·하와이·샌프란시스코 테마 포토존이 있어요\n🏠 '산타 홀리데이 하우스'와 붉은 전화부스 포토존도 있어요\n🆓 입장료 무료, 사전 예약 없이 가요\n🚇 경의중앙선 서빙고역 1번 출구로 가요\n2027년 1월 31일까지, 월요일은 쉬어요. 서울시 2026.12.22 기사 기준이에요 🙏",
+    "cta": "👉 퍼레이드 시간 궁금하면 댓글에 '퍼레이드' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#용산공원",
+      "#크리스마스빌리지",
+      "#아이랑서울",
+      "#겨울나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-25-yongsan-christmas-village",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "초록 배경의 트리 그림과 청록 배경의 자유의 여신상 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "용산공원에 미국 크리스마스 마을이 생겼어요 🎄\n8m 트리와 뉴욕·하와이 등 5개 지역 포토존이 있어요.\n입장 무료, 예약 없이 가요.\n일반 차량은 공원 안에 주차할 수 없어 대중교통이 좋아요.",
+    "reply": ""
+  }
+}

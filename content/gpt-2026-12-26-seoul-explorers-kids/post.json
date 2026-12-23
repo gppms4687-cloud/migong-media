@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-26 11:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "청록 배경에 나침반 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "노란 배경에 연필 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "주황 배경에 블록 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "올리브 배경에 산 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "남색 배경에 시계 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "서울시청 지하 어린이 미로 전시 '서울탐험대', 금요일엔 몇 시까지 할까요? 🧭",
+    "summary": "서울시청 지하 1층 내친구서울관에서 어린이 참여형 전시 '서울탐험대'가 열려요\n🆓 관람료 무료, 사전 예약 없이 현장에서 참여해요\n🌀 활동지를 들고 미로형 체험 전시를 탐험해요\n🧱 블록 만들기와 서울 퀴즈도 있어요\n💌 '서울에게 보내는 편지' 엽서를 써 봐요\n⛰️ '올록볼록 서울 언덕'에서 남산·백악산 높이를 비교해요\n2027년 2월 28일까지 열려요. 서울시 2026.12.15 기사 기준이에요 🙏",
+    "cta": "👉 요일별 운영시간 궁금하면 댓글에 '탐험대' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#서울탐험대",
+      "#서울시청",
+      "#아이랑실내",
+      "#겨울방학",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-26-seoul-explorers-kids",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "청록 배경의 나침반 그림과 주황 배경의 블록 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "서울시청 지하에 어린이 미로 전시 '서울탐험대'가 열렸어요 🧭\n활동지를 들고 미로를 탐험하고 블록 만들기·서울 퀴즈도 해요.\n관람료 무료, 예약 없이 가요.\n2027년 2월 28일까지예요.",
+    "reply": ""
+  }
+}

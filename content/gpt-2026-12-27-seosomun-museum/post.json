@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-27 17:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "벽돌색 배경에 벽돌 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "상아색 배경에 두루마리 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "하늘색 배경에 구름 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "청록 배경에 책 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "회색 배경에 기차 선로 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "지하로 내려가면 하늘이 열리는 박물관, 언제 문을 열까요? 🕊️",
+    "summary": "충정로역 근처 서소문성지역사박물관은 지하에서 하늘을 보는 특별한 박물관이에요\n🧱 지상은 건물 없이 시민 공원, 전시는 지하에 있어요\n🏛️ 지하 3층 상설전시실에선 조선시대 사상사를 알아봐요\n☁️ 지붕 없는 '하늘길'과 위로의 공간 '콘솔레이션 홀'이 있어요\n📚 지하 1층 도서관에선 누구나 책을 읽어요(외부 대출은 안 돼요)\n서울시 2026.12.22 기사 기준이에요 🙏",
+    "cta": "👉 운영 시간 궁금하면 댓글에 '서소문' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#서소문성지역사박물관",
+      "#충정로",
+      "#서울박물관",
+      "#겨울실내나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-27-seosomun-museum",
+    "mode": "scheduled"
+  },
+  "editorial_category": "여행",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "벽돌색 배경의 벽돌 그림과 하늘색 배경의 구름 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "지하로 내려가면 하늘이 열리는 박물관이 있어요 🕊️\n서소문성지역사박물관 지하 3층 '하늘길'은 지붕 없이 하늘로 열려 있어요.\n상설전시실에선 조선시대 사상사를 알아봐요.\n지하 1층 도서관은 누구나 책을 읽을 수 있어요.",
+    "reply": ""
+  }
+}

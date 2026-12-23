@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-25-firefly-night-bus",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:11:21.894581+09:00",
+  "slot": "2026-12-25 17:00",
+  "source_request_sha256": "0ac9e3f8278a01032e979a7fed44bc7edd49ea321c988f2fa54d4c9d9dc12e34",
+  "topics": [
+    "심야 반딧불이버스",
+    "반딧불이버스 노선",
+    "반딧불이버스 운행 규모",
+    "반딧불이버스 타는 곳",
+    "올빼미버스와 다른 점"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "fad5add500ea29818047177b142122c0bd279206a6c58e7ce62afb6bebf88fd2",
+    "out/slide_02.jpg": "71ad24da43f3042c210e68097fb0e5cea060de92697b82ea1d259bf0cf701c07",
+    "out/slide_03.jpg": "19409d22f314a58789b00a2b618286e3a3ffde28dd848e9259ec6643a116bca1",
+    "out/slide_04.jpg": "9af47ff77d5897008bbfc840e283be1e3517618ba53e811b8edb38f3ae5aa39b",
+    "out/slide_05.jpg": "b75f8c8f7227bb16b4e557518081b0b3b2a308eca674a8b04ba5aced914fa173",
+    "out/caption.txt": "4e0027e55b6f5b2ba1873be8a0f14846fa4e3ee67ade1ced5fbe7d52cc02e194",
+    "out/reel.mp4": "82c7e5c1165dab41d608e8f3cf0cba49cc9831f653ba5de692d6c7a3397aafb4",
+    "out/threads_01.jpg": "cb7a539555e931de26d9c0327f7aa38b75e7923be3ca60f9405b8362919826c7",
+    "post.json": "a23b991ffcee00025fdafd2fcf32aed3d250d91bed0638c3bf60a3328639482b"
+  }
+}

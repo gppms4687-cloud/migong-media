@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-27-seoul-run-winter",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:12:48.600629+09:00",
+  "slot": "2026-12-27 11:00",
+  "source_request_sha256": "14e2ae678b70274c969d724963f972b5f14e8e9eac0091f7b57077c37cd50148",
+  "topics": [
+    "서울런 겨울방학 8종",
+    "서울런 초등 문해력",
+    "서울런 멘토링 챌린지",
+    "서울런 진로캠퍼스",
+    "서울런 예체능 클래스"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "7ba282077041746726e0550dc806a002c5ee8a2e532873caa850bc86d4885271",
+    "out/slide_02.jpg": "d1deda45ab5f08433a0cc980009d2e99e52981b12810ecf6c422b2369f71dea3",
+    "out/slide_03.jpg": "1f521fbe8d15fb72e40ff175d87420c63f3e6ebd2be1560a1b9cf129b36c7e22",
+    "out/slide_04.jpg": "55d2fe0fd8f5661a328fe4cadbea040dbd571e87840c796830038c1d7029b047",
+    "out/slide_05.jpg": "050fcd652e34734508bce5fbb14f27611f1d61a7efd5c702ed1afd189a0d3a83",
+    "out/caption.txt": "bd29323d60789e3852f8e95837bc92895cf9dfcbbf5ee95545736bf7db6255d4",
+    "out/reel.mp4": "45ff3af2ca4b9f0a668185b7c34060ca6e66747fdf7e96cdd1fe0a75226fbc0c",
+    "out/threads_01.jpg": "73116f1d5a6606ec3df8074a5fd2ffe5cb58cd8a9550f1ae1658f1dd708e3bff",
+    "post.json": "bf166d5d882a5176443cd28e9387b7eb2911350e59250cd0806395caa6dde760"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-26 17:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "하늘색 배경에 배 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "분홍 배경에 연 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "연두 배경에 썰매 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "보라 배경에 무지개 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "에메랄드 배경에 난초 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "한강버스 타고 눈썰매장 가면, 입장료가 달라진다는데 얼마나일까요? 🛳️",
+    "summary": "한강버스는 겨울에도 정상 운항하며 한강공원과 주변 명소를 이어요\n🎄 뚝섬 한강플플에선 27일까지 크리스마스 캔디케인 행사가 열려요\n🪁 여의도 선착장 옆에선 26·27일 한강바람축제 연날리기를 해요\n🛷 뚝섬·여의도 눈썰매장은 6,000원(36개월 미만 무료)이에요. 개장일은 기온 때문에 아직 미정이에요\n🌿 마곡 선착장 근처 서울식물원에선 겨울 식물 전시를 해요\n🚢 망원 선착장 근처 서울함에선 1월 31일까지 겨울 테마관을 열어요\n서울시 2026.12.18 기사 기준이에요 🙏",
+    "cta": "👉 눈썰매장 혜택 궁금하면 댓글에 '썰매' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#한강버스",
+      "#겨울한강",
+      "#한강나들이",
+      "#아이랑서울",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-26-hangang-bus-winter",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "하늘색 배경의 배 그림과 분홍 배경의 연 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "한강버스는 겨울에도 다녀요 🛳️\n뚝섬에선 캔디케인 행사, 여의도에선 26·27일 한강바람축제 연날리기가 열려요.\n마곡 선착장 근처 서울식물원, 망원 근처 서울함 겨울 테마관도 들러 보세요.\n눈썰매장은 기온 때문에 개장일이 아직 미정이에요.",
+    "reply": ""
+  }
+}

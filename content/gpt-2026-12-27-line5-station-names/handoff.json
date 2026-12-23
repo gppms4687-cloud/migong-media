@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-27-line5-station-names",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:12:56.240732+09:00",
+  "slot": "2026-12-27 14:00",
+  "source_request_sha256": "d27b48588f1b7715488a091768aa8f52aa9a5bb30c9b6c6df5f35d540cfd5585",
+  "topics": [
+    "5호선 마장역",
+    "5호선 신금호역",
+    "5호선 공덕·애오개역",
+    "5호선 마포역",
+    "5호선 여의도·영등포시장역"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "0fd87d0de7050d7c8dc0471e98adcb7ba0dc644c00a31e58991580471f86750c",
+    "out/slide_02.jpg": "10fc7cc35101e3150dfe2553d3498088e192bf006294f55fca863fc48dfc1d7c",
+    "out/slide_03.jpg": "5e3ddfb67e9d180cfcf8e1fd54877b8258486ac1e034ba26a9db51ebc9b0c88d",
+    "out/slide_04.jpg": "cee5d3442343a12976887a29e0bf7378145315d90bbdb3db341ab818e076e262",
+    "out/slide_05.jpg": "55c31a04f716c2f6398d30d81c6fd70fda50761ea0b5e13d27912a3596d79b72",
+    "out/caption.txt": "0c6510704fea2b2fb05ca534a75fbea1b9eae33684fa6fbda4dd4e316d2bf545",
+    "out/reel.mp4": "a01d4e3554b7511737b198c2d8740a2c6834dc0b79a4ad0d969d67e453be17cf",
+    "out/threads_01.jpg": "0891b9b043ef9a12b5e08ff809c63a4802713f6a994cc9bf79284c47f4460dd5",
+    "post.json": "3ed36f7d24381da789b5320e3be73249fc806506a035142da635020ecb506331"
+  }
+}

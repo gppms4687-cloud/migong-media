@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-25 11:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "청록 배경에 현미경 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "보라 배경에 회오리 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "초록 배경에 지구 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "갈색 배경에 쿠키 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "산호색 배경에 티켓 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "노원 서울시립과학관, 무료 과자 과학전은 몇 층에서 할까요? 🍪",
+    "summary": "노원구 서울시립과학관은 보고 만지며 과학을 배우는 실내 나들이 장소예요\n🌪️ 1층 중앙에선 인공 토네이도 '다이나믹 토네이도' 쇼를 봐요\n🟢 G전시실 '공존', 🟠 O전시실 '생존', 🔵 B전시실 '연결'로 나뉘어요\n🍪 특별기획전 '겉은 바삭하게, 속은 과학으로'는 무료예요(2027년 5월 30일까지)\n🎟️ 일부 체험은 1층 G전시실 발권기에서 티켓을 뽑아요\n🚇 7호선 하계역 2번 출구에서 걸어서 10분이에요\n월요일엔 쉬어요. 서울시 2026.12.14 기사 기준이에요 🙏",
+    "cta": "👉 전시 위치 궁금하면 댓글에 '과자' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#서울시립과학관",
+      "#겨울방학나들이",
+      "#아이랑실내",
+      "#노원나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-25-seoul-science-center",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "청록 배경의 회오리 그림과 갈색 배경의 쿠키 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "겨울방학 실내 나들이로 서울시립과학관 어때요 🔬\n인공 토네이도 쇼를 눈앞에서 보고 풍선도 던져 봐요.\n과자 한 봉지에 숨은 과학을 보는 무료 특별전도 열려요.\n7호선 하계역에서 걸어서 10분이에요.",
+    "reply": ""
+  }
+}

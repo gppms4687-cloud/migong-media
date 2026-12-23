@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-26-myeongdong-toilet-qr",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:11:44.118489+09:00",
+  "slot": "2026-12-26 04:00",
+  "source_request_sha256": "2d2f3c9b607ad394112d7637b8da4cb2aabed39e1c3b3fdd6060dd97322a8ad2",
+  "topics": [
+    "명동 개방화장실 QR",
+    "화장실 QR 찍는 법",
+    "개방화장실 지도 정보",
+    "서울 개방화장실 늘려요",
+    "밤 외출 화장실 주의"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "6214488ccce81084f10469b965aac83e22203a241c84ffde976b8ad20551eb2b",
+    "out/slide_02.jpg": "05c65079dd272652306f94738845969fd4fcbb7245048b45d6b5025b7fbf1d72",
+    "out/slide_03.jpg": "f8f4c122d9174d018c3cd9f272c4aef2185d14759cf19323164e9d2326035567",
+    "out/slide_04.jpg": "327ba571e8a82e01283519aaa111df403c7daa7769194890ab62cb9562601929",
+    "out/slide_05.jpg": "6beb7569d1bd4abbe9f3070c3c468c37598895b96dc16c96ce8c49586524ca52",
+    "out/caption.txt": "47df5f897a641e312d2c0d1156456047dda4e974e2a3a3844bb0c6c413bfe5d0",
+    "out/reel.mp4": "96133ca39be6f43ee1349afb33e0930ef803dc7185a8405352b01705b2e48db9",
+    "out/threads_01.jpg": "4de53859afa08d67f006ce230b160ace63eae386c18fcd0b3a438639fe2a0902",
+    "post.json": "4fd95c9143c0a8d1c47fb183822f4764affb40dd698c32f770aea0b81bfa5723"
+  }
+}

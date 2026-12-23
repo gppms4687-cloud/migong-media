@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-27-seoul-donghaeng-map",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:13:11.137412+09:00",
+  "slot": "2026-12-27 21:00",
+  "source_request_sha256": "661adb0a8c933e68bc436c0c7b73aedfa644020514d9070478e792d5cca6f2ab",
+  "topics": [
+    "서울동행맵 앱",
+    "동행맵 보행 불편 지점",
+    "동행맵이 피하는 길",
+    "동행맵 엄마아빠서비스",
+    "동행맵 교통약자서비스"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "085c410e8a21ecac145b994ebd72c0bc6dc56b3d804dc0348a174bbcb01358bf",
+    "out/slide_02.jpg": "6df96c3cb1daabe3cbe63acd62b13d8b9d89c96cf18dd9388d6e687fc25c9bc0",
+    "out/slide_03.jpg": "ee1e76e66d94c84f6a7eface1fd1c740118f265e9fb3819ab4294673bea2cc95",
+    "out/slide_04.jpg": "f7fabf0195f061f9f4650fb1c24b8b310047abe7b2574a61258d44fac6d7b25f",
+    "out/slide_05.jpg": "a90fe745e9322872681cf3711df83f0a5870d2f8f47b90d4793114b00f107c9a",
+    "out/caption.txt": "bac9bd96b6b938a304f40741c62e45ece0f58d1c79dbd4bf632ed41c6e53421a",
+    "out/reel.mp4": "04284186edc1098833ede444edd650606fd6ed0e8689b73d1fb7b2c929f57d17",
+    "out/threads_01.jpg": "88de965f8acb2384b216d466dd05d971af803c6948e74dbfe0684f4097df8979",
+    "post.json": "72721ce0a8f633b393f4d64dc5737f3966091778862a9c165cb28ecb3bd64e51"
+  }
+}

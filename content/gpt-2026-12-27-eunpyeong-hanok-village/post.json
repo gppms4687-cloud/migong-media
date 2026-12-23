@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-27 04:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "갈색 배경에 집 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "진한 빨강 배경에 궁궐 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "올리브 배경에 나무 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "초록 배경에 등산화 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "하늘색 배경에 버스 정류장 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "북한산 아래 한옥 박물관, 관람료와 쉬는 날은 언제일까요? 🏯",
+    "summary": "은평구 진관동에선 한옥마을·박물관·둘레길을 반나절에 이어 걸어요\n🏘️ 은평한옥마을은 북한산을 병풍 삼은 기와지붕 마을이에요\n🪵 은평역사한옥박물관에선 '한옥이 된 나무, 솔이' 특별전을 해요(3월 28일까지)\n🔨 '못 없이 집짓기' 코너에서 아이가 나무를 끼워 한옥 구조를 체험해요\n🥾 북한산 둘레길 9구간 마실길은 1.5km, 약 45분이에요\n대부분 한옥은 주민이 사는 집이라 조용히 걸어요. 서울시 2026.12.21 기사 기준이에요 🙏",
+    "cta": "👉 관람 정보 궁금하면 댓글에 '한옥' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#은평한옥마을",
+      "#은평역사한옥박물관",
+      "#북한산둘레길",
+      "#아이랑서울",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-27-eunpyeong-hanok-village",
+    "mode": "scheduled"
+  },
+  "editorial_category": "여행",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "갈색 배경의 집 그림과 초록 배경의 등산화 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "북한산 아래 기와지붕 물결, 은평한옥마을이에요 🏯\n은평역사한옥박물관에선 아이가 '못 없이 집짓기'로 한옥 구조를 체험해요.\n옥상 전망대에선 북한산과 한옥 지붕이 한눈에 보여요.\n둘레길 마실길은 1.5km, 약 45분이에요.",
+    "reply": ""
+  }
+}

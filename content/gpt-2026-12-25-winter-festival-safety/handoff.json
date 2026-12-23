@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-25-winter-festival-safety",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:11:04.103364+09:00",
+  "slot": "2026-12-25 08:00",
+  "source_request_sha256": "b193d1890877a6497045544f928eceea74db0cae33903d8cbcbc904b9256d571",
+  "topics": [
+    "연말연시 인파 안전관리",
+    "인파 집중관리 10곳",
+    "축제 출발 전 확인",
+    "축제 인파 속에서",
+    "축제 끝나고 귀가할 때"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "1e0c07c8df2625435fad1875f40f42e0a2a311efec04879036840090b30f8b9e",
+    "out/slide_02.jpg": "15a345acf5b3e81d65ef1549db64a55450f12c1b50ed6c7a5cb7384c570f7ca9",
+    "out/slide_03.jpg": "e0bd9c7b6026a6a6dc2328fe8aca50967d92ff9f897a1beb0c135894a739c939",
+    "out/slide_04.jpg": "dd3ee042a1e1bd70e1aa8442b6098ced037cd1802dff0db8735ef9d9f63fa744",
+    "out/slide_05.jpg": "a415c3d642f97efbc6ffc23fca201d61a46fe9f6b56a66a89e7b5a464865de51",
+    "out/caption.txt": "a794d03d2252d5ee621f290d72a19dde7d8edce7b6dd59b25408464b829dad11",
+    "out/reel.mp4": "2b2ed8dcb3cd94baa1ded1f5a69cff39e8b25ed5605210984a7b09c93627f98a",
+    "out/threads_01.jpg": "87891a19290133eb70f3c3ff24a34b23c7c6cd4f87b2a21aa9ae28da1a09e840",
+    "post.json": "6e00796ef5a0ab30bf8713ce72cadf6f01fe41f6e14078c2b88dd4bdfb62406d"
+  }
+}

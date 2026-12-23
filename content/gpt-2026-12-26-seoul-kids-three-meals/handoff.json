@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-26-seoul-kids-three-meals",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:12:04.679574+09:00",
+  "slot": "2026-12-26 14:00",
+  "source_request_sha256": "b4a1f98d062d1b1a5111a8ad130d60c27f20b3a3833522d0961f11fa0e425472",
+  "topics": [
+    "서울아이 든든한끼 2.0",
+    "든든한끼 운영 기간",
+    "든든한끼 신청 대상",
+    "든든한끼 2회차 신청",
+    "든든한끼 방학 활동"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "15964d703cd1ec6246ca0e7c8ebd27cd2fb44b4bd05b01ac2c91c41db8748a33",
+    "out/slide_02.jpg": "6de6976770a7544b4e6a2d2d8720bfbabca941557269603344b892f3a23a487e",
+    "out/slide_03.jpg": "081e6889a7ce4a1f9e47ee810619a38994af0a0b0006b9219852f20257f96ced",
+    "out/slide_04.jpg": "14d217be071a475bd2c2e42286d2010437beff0c9466df632c90011009e5e84c",
+    "out/slide_05.jpg": "f791cc069c5b06bd8e428e70152f4884e650558ed19b56fac8fdd135223191b0",
+    "out/caption.txt": "eb0660a579591cbf7ed982d27630e63fe533c30c7dec4c9b7630cf9613b74f55",
+    "out/reel.mp4": "51c4b8594fcbd5514598038a0f16e0811af78dda16c2a8991ce5e682dcbce886",
+    "out/threads_01.jpg": "c11573bc894bdd7583a84bf3eab27cd1dfbce16b7c2a2ee296ad9be1c5f5bcc1",
+    "post.json": "d5038bf8c5dec52be93d9bb473b14bdc56e33a2be38a5d3324f34de578264bab"
+  }
+}

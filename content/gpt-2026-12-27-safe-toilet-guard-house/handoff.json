@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-27-safe-toilet-guard-house",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:12:26.533819+09:00",
+  "slot": "2026-12-27 01:00",
+  "source_request_sha256": "e7f31d7e7712459c32033a36bd16452b2ea51b914167a0ad7263e63f30608ad6",
+  "topics": [
+    "서울 안심화장실",
+    "안심화장실 비상벨",
+    "서울 안심지킴이집",
+    "모두의 생리대 지급기",
+    "밤길 안전 미리 확인"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "efd399f015abc0827e50097f4e9167e3e36be8aa57ed6ce5f78fb578460ed734",
+    "out/slide_02.jpg": "09a7869979798bd6711bf1112593cc91c8e9bc4964edad325d27c3b4aa415b12",
+    "out/slide_03.jpg": "daee29b07ab8db14262923a32be386ad56e6b8799cc317d70611f052326801ae",
+    "out/slide_04.jpg": "3a3c2519d26a9a5a8fde301b261f024ba25ac131bfcdd0b64bae672da1af78a8",
+    "out/slide_05.jpg": "19d2b8707e5af230caa21eb4fdd5d37d1de203f34bf493934e2f00f77d7a9dc4",
+    "out/caption.txt": "1ddaa86a9e138fa6bad6040d317a29115880ee0c3a07e3ea61a6c328aadab770",
+    "out/reel.mp4": "905f00e4d34b5584a0270755fe408a9cacbb35624be85ab509fb19ab7f7fcbb7",
+    "out/threads_01.jpg": "e33ec40ff1f9dcc23d4293d2f7138792877299ef3ec6740a8902c3776ff411ee",
+    "post.json": "654dab23596d01152c4181285ffe1ef74750cdb94ae924e4738d19b3fa3c245b"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-25-city-hall-skyview",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:10:57.018134+09:00",
+  "slot": "2026-12-25 04:00",
+  "source_request_sha256": "cafa72b8ed95fa57d331f0c2110e519aed1bd4a2fa0c997281445c461ddc4d60",
+  "topics": [
+    "서울시청 하늘전망대",
+    "하늘전망대 가는 길",
+    "하늘전망대 노을 시간",
+    "하늘전망대 겨울 개방",
+    "시청 1층 트리와 수직정원"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "d119ecfc1c355c4be0a54dc1d99b6e4d3ca0bc0a49b004411e4c642520492296",
+    "out/slide_02.jpg": "1818b1b063097d15b6d14c422ea1fe1cd096ea967fc63e7901decf0bd0da3b54",
+    "out/slide_03.jpg": "a2faf65cc244ad6b9202b5f34c3d192d79c19f7e78d3f9b7ea09ce453884cc3a",
+    "out/slide_04.jpg": "2fb2b3a0b252fd35289600093939cb44569fbbc95ed81aefb3c8fec32fbab0fc",
+    "out/slide_05.jpg": "6839dd42f2bbbc26f8cd5b230a5f96391edb9046debbb3a57435068ef87bcf54",
+    "out/caption.txt": "8d2a477656f6749a2de43a1dc7ac156d28431ce23997ef7a18e8093e6a8c1c61",
+    "out/reel.mp4": "699dd7908971616ec0c4bade684600b06a4bcb86b1e49940c1ff0136c9e5cb5d",
+    "out/threads_01.jpg": "ea810388f96b3b4e8a0f2dfd55e5f7cbadf9156462bb7eddd2a5cb5da82740a1",
+    "post.json": "374f50da003a6dc1908cb6caff02df2ac73c941dd9138dabc3bd281daf560cbf"
+  }
+}

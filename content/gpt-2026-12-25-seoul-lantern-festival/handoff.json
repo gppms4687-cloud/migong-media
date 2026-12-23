@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-25-seoul-lantern-festival",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:14:57.787277+09:00",
+  "slot": "2026-12-25 21:00",
+  "source_request_sha256": "49349e1fbfe3b14524dec39fd7ca5a87ba04c68c87cfb73a6feea4ecaaad4445",
+  "topics": [
+    "2026 서울빛초롱축제",
+    "빛초롱 네 개의 악장",
+    "빛초롱 포켓몬·쿠키런",
+    "빛초롱 요일별 입장",
+    "빛초롱 유아차·교통"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "626aea3f3c4ba7e8e6f5392d726cd3cd887262aa415e376a11cf2994a658b3ca",
+    "out/slide_02.jpg": "84fdaff760ca1fb74c1d9dbe0b440f9bd91e62cbc881749623b88d52dd771fed",
+    "out/slide_03.jpg": "960af05e285ee89d28d0679e7b6cd799f35bcd756675e61ae52cb4fbde39ae7e",
+    "out/slide_04.jpg": "6ff5e5442e6d2c99314262ea3f46105886a2be701b40d83cce86e3330d8e2ff3",
+    "out/slide_05.jpg": "f0106cedebc5f21d4dd0382032c2e95c86579039edf3c8832e3bfbc0cab541be",
+    "out/caption.txt": "28220b93b6972b4a9cad6566b1641defbb1799cc69a6eba8424af61fe8cbc4ac",
+    "out/reel.mp4": "6180cd12643e3d5e6ec86b74da2e3bb17f1a331f65e7412269c8bf3f9e50ba37",
+    "out/threads_01.jpg": "6fd76a056b1d1a2350a76da8ad1df91a9c484ef2e2b2c867d7de51a83a5a4cd6",
+    "post.json": "9da85a7777d4e775d3f784f8d73d49ceadb5215fdda3e74af4a15bb7763e43b0"
+  }
+}

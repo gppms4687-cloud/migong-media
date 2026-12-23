@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-30-gungdongsan-trail",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:13:33.120627+09:00",
+  "slot": "2026-12-30 21:00",
+  "source_request_sha256": "6e7c8fe89680dd6292a56b5486d55634ffb8d8be2379a11a1ab3736ef260c8bd",
+  "topics": [
+    "연희동 궁동산",
+    "궁동산 둘레길 흙길",
+    "궁동산 송촌정 쉼터",
+    "궁동산 안심 산책",
+    "궁동산 다음 코스"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "3746cd47fdccb737450667433556b4fa0e87ad7c6ebc7272ed7fba8b82a86327",
+    "out/slide_02.jpg": "64f4619bfb8c933556f884c07188f21b7ac234852aaf9388662c0164d4287db0",
+    "out/slide_03.jpg": "b193526e75f92932201145946da302972a64fd24dddf4c2d58d396189922823f",
+    "out/slide_04.jpg": "632ef458019c46dd1b0a2c0fa8f1b14b442446a900daa202ec926c9e13c4fc0b",
+    "out/slide_05.jpg": "3ee006c12016b77bb6bebcc62f4caa8482ee807e1d38bf5a42c3e930258a1451",
+    "out/caption.txt": "c504bd036e43a23d01fe6b83cdde2e22d95eb9db24d722416105e77220830264",
+    "out/reel.mp4": "23a022c1612525ec657642a9b5742d264e5532fa30cb4bcd05ec93832d288019",
+    "out/threads_01.jpg": "06016e0375a443c17d242d40cf0eb2b82571f51606841ebaa2fcfa5bdb1c5ba9",
+    "post.json": "ef7089a2eec2c1d8529fbf22e39913dc7ee74ba65fa9345e1e9aaf8a62df6e6a"
+  }
+}
