@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -40,6 +40,46 @@ def bundle_digest(folder: Path, names: list[str]) -> str:
         with (folder / name).open("rb") as f:
             total.update(f"{name}:{hashlib.file_digest(f, 'sha256').hexdigest()}\n".encode())
     return total.hexdigest()
+
+
+def bundle_names(folder: Path, fmt: str) -> list[str]:
+    return asset_names(fmt, reply=(folder / "threads-reply.txt").exists())
+
+
+def affiliate_links(plan: dict) -> list[str]:
+    return [x["url"] for x in plan.get("inventory", []) if x.get("featured") and x.get("kind") == "coupang"]
+
+
+def week_of(day: date) -> str:
+    return (day - timedelta(days=day.weekday())).isoformat()
+
+
+def check_weekly(approval: dict | None, content_id: str, digest: str, slot: datetime) -> datetime:
+    """The owner approved exactly these files for this day, before the slot. Returns the approval time."""
+    need(isinstance(approval, dict) and approval.get("schema") == 1, "주간 승인 없음")
+    need(approval.get("week") == week_of(slot.date()), "다른 주의 승인입니다")
+    item = (approval.get("items") or {}).get(content_id)
+    need(isinstance(item, dict), f"{content_id}: 대표가 승인하지 않은 게시물입니다")
+    need(str(item.get("owner_words") or "").strip(), "대표가 한 말이 기록되지 않았습니다")
+    need(item.get("digest") == digest, f"{content_id}: 승인 뒤 변경됐습니다. 다시 승인받으세요")
+    need(content_id[:10] == slot.date().isoformat(), "승인받은 날짜와 게시 날짜가 다릅니다")
+    approved_at = datetime.fromisoformat(item["approved_at"])
+    need(approved_at.tzinfo is not None, "승인 시각에 시간대가 필요합니다")
+    need(approved_at <= slot, f"{content_id}: 이미 지난 시각입니다. 올리지 않습니다")
+    return approved_at.astimezone(C.KST)
+
+
+def check_facts_today(plan: dict, check: dict | None, slot: datetime) -> None:
+    """Prices, hours and featured products are looked up again on the posting day."""
+    wanted = [(x["name"], x["url"], x["value"]) for x in plan["facts"]]
+    wanted += [(x["name"], x["url"], None) for x in plan.get("inventory", []) if x.get("featured")]
+    if not wanted:
+        return
+    message = "게시 당일 다시 확인한 기록(fact-check.json)이 필요합니다"
+    need(isinstance(check, dict) and check.get("checked") == slot.date().isoformat(), message)
+    seen = {(x.get("name"), x.get("url"), x.get("value")) for x in check.get("items", []) if x.get("unchanged") is True}
+    for name, url, value in wanted:
+        need((name, url, value) in seen, f"{message}: {name}")
 
 
 def _check_clip(clip, day: date) -> None:
