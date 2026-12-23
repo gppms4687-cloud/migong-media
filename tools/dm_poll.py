@@ -88,6 +88,11 @@ def parse_time(value: str) -> datetime | None:
 class GraphClient:
     def __init__(self, ig_user_id: str, token: str, login_type: str = "instagram",
                  version: str = "v26.0", opener=None):
+        # 게시 프로그램(insta_auto/config.py)과 같은 규칙: 키 앞글자가 설정보다 우선한다.
+        if token.startswith("EAA"):
+            login_type = "facebook"
+        elif token.startswith("IG"):
+            login_type = "instagram"
         host = "graph.instagram.com" if login_type == "instagram" else "graph.facebook.com"
         self.base = f"https://{host}/{version}"
         self.ig_user_id = ig_user_id
