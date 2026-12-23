@@ -34,6 +34,10 @@ def load_post(post_dir: Path) -> dict:
 
 def slot_time(post: dict) -> datetime:
     dt = datetime.strptime(post["slot"], "%Y-%m-%d %H:%M").replace(tzinfo=C.KST)
+    if (post.get("handoff") or {}).get("schema") == 2:
+        if dt.weekday() not in C.WEEK or dt.strftime("%H:%M") != C.OWN_SLOT_KST:
+            raise ValueError(f"새 방식은 월~토 {C.OWN_SLOT_KST}에만 올립니다: {post['slot']}")
+        return dt
     # Keep past manifests readable without admitting old times for new requests.
     legacy = dt.strftime("%Y-%m-%d %H:%M") <= "2026-12-09 13:30" and dt.strftime("%H:%M") in C.LEGACY_SLOTS_KST
     slots = C.upload_slots_for(dt.date().isoformat())
@@ -365,6 +369,9 @@ def due_posts(content_dir: Path, now: datetime, grace: timedelta = timedelta(hou
             t = slot_time(post)
         except ValueError as e:  # 지금 규칙에 없는 시간대 게시물은 건너뛰고 기록만
             log.warning("건너뜀 %s: %s", pj.parent.name, e)
+            continue
+        if C.own_started(t.date().isoformat()):
+            log.warning("건너뜀 %s: 새 방식 시작 뒤에는 승인 묶음만 게시", pj.parent.name)
             continue
         done = st.get(pj.parent.name, {})
         required = {format_keys.get(post.get("feed_format"), "ig_carousel")}

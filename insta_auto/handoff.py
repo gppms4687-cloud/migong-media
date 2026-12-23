@@ -65,6 +65,11 @@ def parse_time(value):
     return t.astimezone(C.KST)
 
 
+def old_format_closed(record):
+    """Schema 1 bundles are not published on or after the own-footage start day."""
+    return record.get("schema") == 1 and C.own_started(record["slot"][:10])
+
+
 def check_window(mode, approved_at, slot, now):
     require(approved_at <= now + timedelta(minutes=5), "Approval is in the future")
     if mode == "immediate":
@@ -170,6 +175,7 @@ def validate_source(src, now):
     slot = pipeline.slot_time({"slot": slot_text})
     require(slot.strftime("%H:%M") in C.upload_slots_for(slot.date().isoformat()), "Use an Instagram publication slot")
     check_window(mode, a, slot, now)
+    require(not old_format_closed({"schema": 1, "slot": slot_text}), "Old format is closed; use an own-footage bundle")
     links = q.get("affiliate_links", [])
     require(isinstance(links, list) and all(isinstance(x, str) and
             re.fullmatch(r"https://link\.coupang\.com/a/[A-Za-z0-9]+/?", x) for x in links),
@@ -462,6 +468,7 @@ def publish(folder, live, now, allow_scheduled=False, *, allow_reel_recovery=Fal
                     "Instagram complete; reconcile missing Threads IDs without reposting")
         print(f"{folder.name}: already complete")
         return
+    require(not old_format_closed(marker), "Old format is closed; use an own-footage bundle")
     check_window(marker["mode"], parse_time(marker["approved_at"]), pipeline.slot_time(post), now)
     if marker["mode"] == "scheduled":
         require(allow_scheduled and pipeline.slot_time(post) <= now, "Scheduled post not due")
@@ -493,7 +500,7 @@ def publish(folder, live, now, allow_scheduled=False, *, allow_reel_recovery=Fal
     publish_companion(folder, post, s)
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     st = sub.add_parser("stage")
@@ -506,7 +513,7 @@ def main():
             a.add_argument("after")
         if name == "one":
             a.add_argument("folder", type=Path)
-    args = p.parse_args()
+    args = p.parse_args(argv)
     if args.cmd == "stage":
         print("staged" if stage(args.source.resolve()) else "already staged; no change")
         return 0
@@ -530,6 +537,9 @@ def main():
                 t = pipeline.slot_time(pipeline.load_post(folder))
                 if not t <= now < t + timedelta(hours=3):
                     continue
+                if old_format_closed(marker):
+                    print(f"{folder.name}: skipped: old format after start")
+                    continue
                 due_count += 1
             # Only an explicitly dispatched folder or a manual rerun of a single
             # originating push may reconcile. Scheduled runs never retry partial work.
@@ -543,7 +553,8 @@ def main():
                 print(str(e))
             failed += 1
     if (args.cmd == "due" and os.environ.get("GITHUB_EVENT_NAME") == "schedule"
-            and now.date().isoformat() >= C.SEVEN_SLOT_START and due_count == 0):
+            and now.date().isoformat() >= C.SEVEN_SLOT_START and due_count == 0
+            and not C.own_started(now.date().isoformat())):
         print("No received approval in the current publication window; check the source bridge.")
         return 1
     return int(bool(failed))

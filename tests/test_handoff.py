@@ -274,3 +274,11 @@ def test_seven_publication_slots_and_same_slot_repair():
     closed = slot + timedelta(hours=3)
     with pytest.raises(ValueError):
         H.check_window("scheduled", closed, slot, closed)
+
+
+def test_old_format_is_closed_from_the_start_day(bundle, monkeypatch):
+    src, root, now, _ = bundle
+    monkeypatch.setattr(C, "OWN_FOOTAGE_START", now.date().isoformat())
+    with pytest.raises(ValueError, match="Old format is closed"):
+        H.stage(src, root, now)
+    assert not (root / "content").exists()

@@ -29,6 +29,18 @@ def upload_slots_for(day):
     return UPLOAD_SLOTS_KST if day >= SEVEN_SLOT_START else PREVIOUS_UPLOAD_SLOTS_KST
 
 
+# 직접 찍은 것만 올리는 새 방식(2026-12-23 공주 결정). 시작 월요일 날짜를 넣기 전에는 꺼져 있다.
+OWN_FOOTAGE_START: str | None = None
+OWN_SLOT_KST = "21:00"
+# 요일(월=0) → (형식, 분야). 일요일은 쉰다.
+WEEK = {0: ("reel", "home"), 1: ("carousel", "home"), 2: ("reel", "outing"),
+        3: ("carousel", "outing"), 4: ("reel", "home"), 5: ("reel", "outing")}
+
+
+def own_started(day: str) -> bool:
+    return OWN_FOOTAGE_START is not None and day >= OWN_FOOTAGE_START
+
+
 LEGACY_SLOTS_KST = ("07:30", "10:30", "13:30", "16:30", "19:30")
 CAROUSEL_SIZE = (1080, 1350)  # 4:5 매거진형 피드
 FEED_SIZES = {(1080, 1080), (1080, 1350)}  # 게시 허용: 정사각형·4:5 둘 다
