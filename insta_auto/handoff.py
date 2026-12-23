@@ -79,6 +79,9 @@ def skip_reason(record):
         return "old format after start"
     if record.get("schema") == 2 and not C.own_started(record["slot"][:10]):
         return "own-footage schedule not started"
+    if (record.get("schema") == 1 and record.get("mode") == "scheduled" and editorial.one_a_day(record["slot"][:10])
+            and record["slot"][11:] != editorial.ONE_A_DAY_SLOT):
+        return "outside the one-a-day schedule"
     return None
 
 
@@ -205,6 +208,8 @@ def validate_source(src, now):
     raw = (src / "caption.txt").read_text(encoding="utf-8").strip()
     if v3:
         plan = read_json(src / "editorial.json")
+        if mode == "scheduled":
+            editorial.check_one_a_day(plan, slot)
         naver = editorial.review(plan, raw, links, slot.date())
         privacy.check_text(*(t["title"] for t in topics), *(t["alt"] for t in topics))
         privacy.check_cards(src, plan, CARDS)
@@ -700,7 +705,7 @@ def publish(folder, live, now, allow_scheduled=False, *, allow_reel_recovery=Fal
         print(f"{folder.name}: already complete")
         return
     require(not old_format_closed(marker), "Old format is closed; use an own-footage bundle")
-    require(not skip_reason(marker), "Own-footage schedule not started")
+    require(not skip_reason(marker), f"Not published: {skip_reason(marker)}")
     require(not (folder / WITHDRAWN).exists(), "The owner has withdrawn this post")
     check_window(marker["mode"], parse_time(marker["approved_at"]), pipeline.slot_time(post), now)
     if marker["mode"] == "scheduled":
@@ -794,7 +799,8 @@ def main(argv=None):
             failed += 1
     if (args.cmd == "due" and os.environ.get("GITHUB_EVENT_NAME") == "schedule"
             and now.date().isoformat() >= C.SEVEN_SLOT_START and due_count == 0
-            and not C.own_started(now.date().isoformat())):
+            and not C.own_started(now.date().isoformat())
+            and (not editorial.one_a_day(now.date().isoformat()) or now.hour >= int(editorial.ONE_A_DAY_SLOT[:2]))):
         print("No received approval in the current publication window; check the source bridge.")
         return 1
     return int(bool(failed))

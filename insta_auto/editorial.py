@@ -15,6 +15,17 @@ NAVER = "네이버 쇼핑 커넥트 활동으로 구매 시 수수료를 제공�
 SECTIONS = ("나들이·예약", "여행", "육아 필수템", "육아 살림템", "유아식·간식")
 
 
+# 4주 시험(2026-12-23 공주 결정): 시작일부터 하루 1번 21:00, 아이랑 갈 만한 곳(나들이)만 올린다.
+# 시험이 끝나도 공주가 정할 때까지 하루 1번을 유지한다. None이면 시험 전 방식이다.
+ONE_A_DAY_START = "2026-12-28"
+ONE_A_DAY_SLOT = "21:00"
+ONE_A_DAY_CATEGORY = "나들이"
+
+
+def one_a_day(day):
+    return ONE_A_DAY_START is not None and day >= ONE_A_DAY_START
+
+
 def need(ok, message):
     if not ok:
         raise ValueError(message)
@@ -44,6 +55,24 @@ def check_photo_policy(plan):
         need(isinstance(photo.get("product_id"), str) and photo["product_id"].strip()
              and photo.get("product_match") is True, "상품과 사진 일치 확인")
         need(photo.get("people_allowed") is not True, "상품 사진의 식별 가능한 인물은 가려야 합니다")
+
+
+def check_one_a_day(plan, slot):
+    """Trial rules for scheduled bundles: hour, topic and a recorded permission for every photo."""
+    if not one_a_day(slot.date().isoformat()):
+        return
+    need(slot.strftime("%H:%M") == ONE_A_DAY_SLOT, f"시험 기간에는 {ONE_A_DAY_SLOT}에만 올립니다")
+    need(plan.get("category") == ONE_A_DAY_CATEGORY, f"시험 기간에는 {ONE_A_DAY_CATEGORY} 주제만 올립니다")
+    photos = plan.get("photos")
+    need(isinstance(photos, list) and len(photos) == 5, "사진 기록 5건 필요")
+    for i, photo in enumerate(photos, 1):
+        if photo.get("own_photo") is True:
+            continue
+        source = urlsplit(str(photo.get("source_url") or ""))
+        licence = str(photo.get("license") or "").strip()
+        need(source.scheme == "https" and source.hostname and licence and photo.get("commercial_use") is True
+             and not re.search(r"\b(NC|ND)\b|제\s*[234]\s*유형", licence, re.I),
+             f"사진 {i}: 상업적 이용과 편집이 허락된 사진인지 확인하세요")
 
 
 def review(plan, caption, links, day):
