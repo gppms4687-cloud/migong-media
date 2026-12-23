@@ -70,6 +70,9 @@ def old_format_closed(record):
     return record.get("schema") == 1 and C.own_started(record["slot"][:10])
 
 
+WITHDRAWN = "withdrawn.json"  # added next to handoff.json when the owner stops a transferred post
+
+
 def skip_reason(record):
     """Exactly one format is open on a given day."""
     if old_format_closed(record):
@@ -247,6 +250,31 @@ def own_public(fmt):
     return (["reel.mp4"] if fmt == "reel" else CARDS) + ["caption.txt", THREAD_IMAGE]
 
 
+def check_prepared(src, plan, slot, alt="확인용"):
+    """Every check that needs neither the owner's approval nor the posting day."""
+    raw = (src / "caption.txt").read_text(encoding="utf-8").strip()
+    links = ownmedia.affiliate_links(plan)
+    require(all(re.fullmatch(r"https://link\.coupang\.com/a/[A-Za-z0-9]+/?", x) for x in links),
+            "Affiliate links must be approved Coupang partner short links")
+    naver = ownmedia.review(plan, raw, links, slot)
+    reply = src / "threads-reply.txt"
+    data = {"alt": alt, "product_verified": reply.exists(),
+            "body": (src / "threads.txt").read_text(encoding="utf-8").strip(),
+            "reply": reply.read_text(encoding="utf-8").strip() if reply.exists() else ""}
+    if data["reply"]:
+        require(any(x.get("featured") and x["kind"] != "free" for x in plan.get("inventory", [])), "Verify product")
+    if naver:
+        prefix = (DISCLOSURE + "\n" if links else "") + editorial.NAVER
+        require(data["body"].startswith(prefix) and data["reply"].startswith(prefix), "Naver disclosure required")
+        raw = raw.replace(editorial.NAVER + "\n", "", 1)
+    caption = caption_fields(raw, bool(links), False)
+    cards = CARDS if plan["format"] == "carousel" else []
+    check_companion(data, src / THREAD_IMAGE, {digest(src / n) for n in cards}, bool(links))
+    privacy.check_text(data["body"], data["alt"], data["reply"])
+    ownmedia.check_files(src, plan)
+    return caption, links, data
+
+
 def validate_own(src, now):
     """Schema 2: one reel or one carousel, shot by the owner and approved for this week."""
     q = read_json(src / REQUEST)
@@ -272,44 +300,29 @@ def validate_own(src, now):
     require(parse_time(q["approved_at"]) == approved_at, "Request and weekly approval disagree")
     check_window("scheduled", approved_at, slot, now)
 
-    raw = (src / "caption.txt").read_text(encoding="utf-8").strip()
-    links = ownmedia.affiliate_links(plan)
-    require(q.get("affiliate_links") == links and all(
-        re.fullmatch(r"https://link\.coupang\.com/a/[A-Za-z0-9]+/?", x) for x in links),
-        "Affiliate links must be approved Coupang partner short links")
-    naver = ownmedia.review(plan, raw, links, slot)
+    companion = q.get("threads_companion")
+    require(isinstance(companion, dict) and set(companion) == {"alt", "product_verified"} and
+            companion["product_verified"] is ("threads-reply.txt" in names), "Invalid approved Threads companion")
+    caption, links, data = check_prepared(src, plan, slot, companion["alt"])
+    require(q.get("affiliate_links") == links, "Request and record disagree about affiliate links")
     ownmedia.check_facts_today(plan, read_json(facts) if facts.name in hashed else None, slot)
-    others = {}
+    others, stopped = {}, ownmedia.withdrawn_ids(root)
     for path in (root / "posts").glob(f"*/{REQUEST}"):
-        if path.parent != src and read_json(path).get("schema") == 2:
+        if path.parent != src and path.parent.name not in stopped and read_json(path).get("schema") == 2:
             others[path.parent.name] = read_json(path.parent / "editorial.json")
     ownmedia.check_reuse(cid, plan, others)
-    ownmedia.check_files(src, plan)
 
     title, alts = q.get("title"), q.get("alts")
     require(isinstance(title, str) and title.strip(), "Title required")
     require(isinstance(alts, list) and len(alts) == (0 if fmt == "reel" else 5) and
             all(isinstance(x, str) and 0 < len(x.strip()) <= 1000 for x in alts), "Five ALT texts for a carousel only")
-    companion = q.get("threads_companion")
-    require(isinstance(companion, dict) and set(companion) == {"alt", "product_verified"} and
-            companion["product_verified"] is ("threads-reply.txt" in names), "Invalid approved Threads companion")
-    data = dict(companion, body=(src / "threads.txt").read_text(encoding="utf-8").strip(),
-                reply=(src / "threads-reply.txt").read_text(encoding="utf-8").strip()
-                if companion["product_verified"] else "")
-    if data["reply"]:
-        require(any(x.get("featured") and x["kind"] != "free" for x in plan.get("inventory", [])), "Verify product")
-    if naver:
-        raw = raw.replace(editorial.NAVER + "\n", "", 1)
-        prefix = (DISCLOSURE + "\n" if links else "") + editorial.NAVER
-        require(data["body"].startswith(prefix) and data["reply"].startswith(prefix), "Naver disclosure required")
-    check_companion(data, src / THREAD_IMAGE, {hashed[n] for n in CARDS if n in hashed}, bool(links))
-    privacy.check_text(title, *alts, data["body"], data["alt"], data["reply"])
+    privacy.check_text(title, *alts)
     return q, {
         "slot": q["slot"], "approved": True, "ai_generated": False, "feed_format": OWN_FORMATS[fmt],
         "pillar": plan["pillar"],
         "slides": [{"type": "prebuilt", "image": f"out/{n}", "alt": a.strip()} for n, a in zip(CARDS, alts)],
         "reel": dict(OWN_REEL) if fmt == "reel" else {"enabled": False},
-        "caption": caption_fields(raw, bool(links), False), "threads": {"enabled": False},
+        "caption": caption, "threads": {"enabled": False},
         "coupang": {"enabled": bool(links), "items": [{"link": x} for x in links]},
         "handoff": {"schema": 2, "content_id": cid, "mode": "scheduled"}, "threads_companion": data,
     }
@@ -332,6 +345,8 @@ def check_own_duplicates(q, root):
     title, media = normalized(q["title"]), {q["sha256"][n] for n in own_public(q["format"]) if n != "caption.txt"}
     caption = q["caption_text"]
     for other in (root / "content").glob("*"):
+        if (other / WITHDRAWN).exists():
+            continue  # never published, so a corrected bundle may take its place
         if (other / MARKER).is_file():
             previous = read_json(other / MARKER)
             require(old_format_closed(previous) or previous.get("mode") != "scheduled"
@@ -371,6 +386,43 @@ def stage_own(src, root, now):
             "topics": [q["title"].strip()], "sha256": files})
         temp.rename(dest)
     return True
+
+
+def sync(source_root, root, now):
+    """Bring every open schema 2 request and withdrawal across. Returns the number of problems.
+
+    Works from the whole repository because GitHub may cancel a waiting run.
+    """
+    state_file = root / "state" / "published.json"
+    state = read_json(state_file) if state_file.exists() else {}
+    stopped, failed = ownmedia.withdrawn_ids(source_root), 0
+    for path in sorted((source_root / "posts").glob(f"*/{REQUEST}")):
+        name = path.parent.name
+        try:
+            q = read_json(path)
+            if q.get("schema") != 2:
+                continue
+            slot = datetime.strptime(q["slot"], "%Y-%m-%d %H:%M").replace(tzinfo=C.KST)
+            if now >= slot + timedelta(hours=3):
+                continue
+            dest = root / "content" / f"gpt-{name}"
+            mark = dest / WITHDRAWN
+            if name in stopped:
+                if any(state.get(dest.name, {}).values()):
+                    raise ValueError("Withdrawn after publishing; the post stays up until the owner asks to delete it")
+                if dest.is_dir() and not mark.exists():
+                    dump(mark, {"withdrawn": True})
+                print(f"{name}: withdrawn")
+                continue
+            mark.unlink(missing_ok=True)
+            if dest.is_dir() and read_json(dest / MARKER).get("source_request_sha256") == digest(path):
+                continue
+            stage(path.parent, root, now)
+            print(f"{name}: staged")
+        except Exception as e:
+            print(f"::error::{name}: not transferred ({type(e).__name__})" + (f" {e}" if isinstance(e, ValueError) else ""))
+            failed += 1
+    return failed
 
 
 def verify_own(folder, m, now, check_expiry):
@@ -649,6 +701,7 @@ def publish(folder, live, now, allow_scheduled=False, *, allow_reel_recovery=Fal
         return
     require(not old_format_closed(marker), "Old format is closed; use an own-footage bundle")
     require(not skip_reason(marker), "Own-footage schedule not started")
+    require(not (folder / WITHDRAWN).exists(), "The owner has withdrawn this post")
     check_window(marker["mode"], parse_time(marker["approved_at"]), pipeline.slot_time(post), now)
     if marker["mode"] == "scheduled":
         require(allow_scheduled and pipeline.slot_time(post) <= now, "Scheduled post not due")
@@ -685,6 +738,8 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     st = sub.add_parser("stage")
     st.add_argument("source", type=Path)
+    sy = sub.add_parser("sync")
+    sy.add_argument("source_root", type=Path)
     for name in ("changes", "due", "one"):
         a = sub.add_parser(name)
         a.add_argument("--live", action="store_true")
@@ -698,6 +753,8 @@ def main(argv=None):
         print("staged" if stage(args.source.resolve()) else "already staged; no change")
         return 0
     now = datetime.now(C.KST)
+    if args.cmd == "sync":
+        return int(bool(sync(args.source_root.resolve(), C.ROOT, now)))
     if args.cmd == "changes":
         folders = changed_markers(args.before, args.after)
     elif args.cmd == "one":
@@ -719,6 +776,9 @@ def main(argv=None):
                     continue
                 if skip_reason(marker):
                     print(f"{folder.name}: skipped: {skip_reason(marker)}")
+                    continue
+                if (folder / WITHDRAWN).exists():
+                    print(f"{folder.name}: skipped: withdrawn by the owner")
                     continue
                 due_count += 1
             # Only an explicitly dispatched folder or a manual rerun of a single

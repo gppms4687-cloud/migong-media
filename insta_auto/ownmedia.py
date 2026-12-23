@@ -7,6 +7,7 @@ the person who prepares the bundle; code can only refuse missing or bad ones.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -54,12 +55,22 @@ def week_of(day: date) -> str:
     return (day - timedelta(days=day.weekday())).isoformat()
 
 
+def withdrawn_ids(root: Path) -> set[str]:
+    """Posts the owner approved and later stopped, from the private approvals folder."""
+    found = set()
+    for path in (root / "approvals").glob("*.json"):
+        items = json.loads(path.read_text(encoding="utf-8")).get("items") or {}
+        found |= {name for name, item in items.items() if item.get("withdrawn")}
+    return found
+
+
 def check_weekly(approval: dict | None, content_id: str, digest: str, slot: datetime) -> datetime:
     """The owner approved exactly these files for this day, before the slot. Returns the approval time."""
     need(isinstance(approval, dict) and approval.get("schema") == 1, "주간 승인 없음")
     need(approval.get("week") == week_of(slot.date()), "다른 주의 승인입니다")
     item = (approval.get("items") or {}).get(content_id)
     need(isinstance(item, dict), f"{content_id}: 대표가 승인하지 않은 게시물입니다")
+    need(not item.get("withdrawn"), f"{content_id}: 대표가 게시를 취소했습니다")
     need(str(item.get("owner_words") or "").strip(), "대표가 한 말이 기록되지 않았습니다")
     need(item.get("digest") == digest, f"{content_id}: 승인 뒤 변경됐습니다. 다시 승인받으세요")
     need(content_id[:10] == slot.date().isoformat(), "승인받은 날짜와 게시 날짜가 다릅니다")

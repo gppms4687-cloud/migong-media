@@ -333,3 +333,78 @@ def test_public_bundle_cannot_be_changed_after_transfer(world):
     (folder / "out" / "caption.txt").write_text("changed", encoding="utf-8")
     with pytest.raises(ValueError, match="Public bundle changed"):
         H.verify(folder, MONDAY)
+
+
+def withdraw(world, folder, value=None):
+    week = world.topics / "approvals" / f"{START}.json"
+    record = H.read_json(week)
+    record["items"][folder.name]["withdrawn"] = {"at": APPROVED, "owner_words": "올리지 마"} if value is None else value
+    H.dump(week, record)
+
+
+def test_one_run_transfers_every_open_request_and_reports_the_bad_one(world):
+    bad = world(threads_companion={"alt": "", "product_verified": False})
+    good = world("carousel")
+    assert H.sync(world.topics, world.media, MONDAY) == 1
+    assert staged(world, good).is_dir() and not staged(world, bad).exists()
+    assert H.sync(world.topics, world.media, MONDAY + timedelta(hours=4)) == 0  # closed slots stay quiet
+
+
+def test_sync_is_quiet_without_new_requests_and_loud_while_dormant(world, monkeypatch):
+    assert H.sync(world.topics, world.media, MONDAY) == 0
+    folder = world()
+    assert H.sync(world.topics, world.media, MONDAY) == 0
+    assert H.sync(world.topics, world.media, MONDAY) == 0
+    other = world("carousel")
+    monkeypatch.setattr(C, "OWN_FOOTAGE_START", None)
+    assert H.sync(world.topics, world.media, MONDAY) == 1
+    assert staged(world, folder).is_dir() and not staged(world, other).exists()
+
+
+def test_withdrawn_post_is_not_published(world, platform, capsys, monkeypatch):
+    folder = world()
+    H.sync(world.topics, world.media, MONDAY)
+    withdraw(world, folder)
+    assert H.sync(world.topics, world.media, MONDAY) == 0
+    public = staged(world, folder)
+    assert "올리지 마" not in (public / H.WITHDRAWN).read_text(encoding="utf-8")
+    with pytest.raises(ValueError, match="withdrawn"):
+        go(public)
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return MONDAY
+    monkeypatch.setattr(H, "datetime", Clock)
+    assert H.main(["due", "--live"]) == 0 and "withdrawn" in capsys.readouterr().out
+    assert platform.posts("InstagramClient", "/media") == []
+    withdraw(world, folder, False)  # approved again
+    H.sync(world.topics, world.media, MONDAY)
+    go(public)
+    assert len(platform.posts("InstagramClient", "media_publish")) == 1
+
+
+def test_withdrawn_before_transfer_never_reaches_the_public_repository(world):
+    folder = world()
+    withdraw(world, folder)
+    assert H.sync(world.topics, world.media, MONDAY) == 0
+    assert not staged(world, folder).exists()
+    with pytest.raises(ValueError, match="취소"):
+        H.stage(folder, world.media, MONDAY)
+
+
+def test_replacement_can_use_the_slot_of_a_withdrawn_post(world):
+    first = world()
+    H.sync(world.topics, world.media, MONDAY)
+    withdraw(world, first)
+    second = world(content_id="2026-12-28-second", title="reel 정리")
+    assert H.sync(world.topics, world.media, MONDAY) == 0
+    assert staged(world, second).is_dir()
+
+
+def test_withdrawal_after_publishing_is_reported(world, platform):
+    folder = world()
+    H.sync(world.topics, world.media, MONDAY)
+    go(staged(world, folder))
+    withdraw(world, folder)
+    assert H.sync(world.topics, world.media, MONDAY) == 1
