@@ -119,7 +119,11 @@ def check(post_dir: Path) -> list[str]:
     except Exception as e:
         problems.append(str(e))
     slides = sorted(out.glob("slide_*.jpg"))
-    if post.get("feed_format") == "single_image":
+    own = (post.get("handoff") or {}).get("schema") == 2
+    if own and post.get("feed_format") == "reel_only":
+        if slides or post["slides"]:
+            problems.append("릴스 묶음에는 카드가 없어야 합니다.")
+    elif post.get("feed_format") == "single_image":
         if len(slides) != 1 or len(post["slides"]) != 1:
             problems.append("단일 이미지 게시물은 피드 사진과 ALT가 각각 한 개여야 합니다.")
     elif not C.CAROUSEL_ITEMS_MIN <= len(slides) <= C.CAROUSEL_ITEMS_MAX:
@@ -137,7 +141,7 @@ def check(post_dir: Path) -> list[str]:
         except Exception as e:
             problems.append(f"{i}번 슬라이드 ALT: {e}")
     reel = out / "reel.mp4"
-    if post.get("feed_format") == "reel_only":
+    if post.get("feed_format") == "reel_only" and not own:
         cfg = post.get("reel", {})
         if not cfg.get("enabled", True) or cfg.get("as", "reels") != "reels" or cfg.get("share_to_feed", False):
             problems.append("릴스 단독 게시에는 릴스 활성화와 피드 공유 해제가 필요합니다.")
@@ -227,8 +231,10 @@ def publish_reel(folder, post, caption, ig, host, state, *, before_publish=None)
         raise ApiError("ig_reel: previous publish outcome requires reconciliation")
     reel = folder / "out" / "reel.mp4"
     cfg = post.get("reel", {})
+    # Only owner-shot reels (schema 2) appear on the profile grid.
+    own = (post.get("handoff") or {}).get("schema") == 2
     options = {"cover_url": cfg.get("cover_url"), "ai_generated": post.get("ai_generated"),
-               "share_to_feed": False}
+               "share_to_feed": own and cfg.get("share_to_feed") is True}
     rid = done.get("_ig_reel_container")
     phase = "checking saved container"
     try:

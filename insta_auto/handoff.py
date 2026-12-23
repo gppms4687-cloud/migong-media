@@ -19,7 +19,7 @@ from pathlib import Path
 from PIL import Image
 from . import config as C, pipeline
 from .api import InstagramClient, ThreadsClient
-from . import threads_policy, editorial, privacy
+from . import threads_policy, editorial, ownmedia, privacy
 from .hosting import MediaHost
 
 CARDS = [f"slide_{i:02d}.jpg" for i in range(1, 6)]
@@ -68,6 +68,22 @@ def parse_time(value):
 def old_format_closed(record):
     """Schema 1 bundles are not published on or after the own-footage start day."""
     return record.get("schema") == 1 and C.own_started(record["slot"][:10])
+
+
+def skip_reason(record):
+    """Exactly one format is open on a given day."""
+    if old_format_closed(record):
+        return "old format after start"
+    if record.get("schema") == 2 and not C.own_started(record["slot"][:10]):
+        return "own-footage schedule not started"
+    return None
+
+
+def required_ids(post):
+    """Instagram IDs that make a bundle complete."""
+    if (post.get("handoff") or {}).get("schema") == 2:
+        return ("ig_reel",) if post["feed_format"] == "reel_only" else ("ig_carousel",)
+    return ("ig_carousel", "ig_reel")
 
 
 def check_window(mode, approved_at, slot, now):
@@ -223,6 +239,164 @@ def validate_source(src, now):
     return q, p
 
 
+OWN_REEL = {"enabled": True, "prebuilt": True, "as": "reels", "share_to_feed": True}
+OWN_FORMATS = {"reel": "reel_only", "carousel": "carousel"}
+
+
+def own_public(fmt):
+    return (["reel.mp4"] if fmt == "reel" else CARDS) + ["caption.txt", THREAD_IMAGE]
+
+
+def validate_own(src, now):
+    """Schema 2: one reel or one carousel, shot by the owner and approved for this week."""
+    q = read_json(src / REQUEST)
+    cid, fmt = q.get("content_id", ""), q.get("format")
+    require(isinstance(cid, str) and ID_RE.fullmatch(cid) and src.name == cid, "Invalid or mismatched content_id")
+    require(q.get("mode") == "scheduled", "Own-footage bundles are scheduled only")
+    slot = pipeline.slot_time({"slot": q.get("slot"), "handoff": {"schema": 2}})
+    require(C.own_started(slot.date().isoformat()), "Own-footage schedule not started")
+    names = ownmedia.bundle_names(src, fmt)
+    facts = src / "fact-check.json"
+    hashed = q.get("sha256")
+    require(isinstance(hashed, dict) and set(hashed) - {facts.name} == set(names), "Every bundle file must be hashed")
+    for name, value in hashed.items():
+        regular(src / name)
+        require(digest(src / name) == value, f"Approved bytes changed: {name}")
+    plan = read_json(src / "editorial.json")
+    require(plan.get("format") == fmt, "Format and record disagree")
+
+    root = src.parents[1]
+    week = root / "approvals" / f"{ownmedia.week_of(slot.date())}.json"
+    approved_at = ownmedia.check_weekly(read_json(week) if week.is_file() else None, cid,
+                                        ownmedia.bundle_digest(src, names), slot)
+    require(parse_time(q["approved_at"]) == approved_at, "Request and weekly approval disagree")
+    check_window("scheduled", approved_at, slot, now)
+
+    raw = (src / "caption.txt").read_text(encoding="utf-8").strip()
+    links = ownmedia.affiliate_links(plan)
+    require(q.get("affiliate_links") == links and all(
+        re.fullmatch(r"https://link\.coupang\.com/a/[A-Za-z0-9]+/?", x) for x in links),
+        "Affiliate links must be approved Coupang partner short links")
+    naver = ownmedia.review(plan, raw, links, slot)
+    ownmedia.check_facts_today(plan, read_json(facts) if facts.name in hashed else None, slot)
+    others = {}
+    for path in (root / "posts").glob(f"*/{REQUEST}"):
+        if path.parent != src and read_json(path).get("schema") == 2:
+            others[path.parent.name] = read_json(path.parent / "editorial.json")
+    ownmedia.check_reuse(cid, plan, others)
+    ownmedia.check_files(src, plan)
+
+    title, alts = q.get("title"), q.get("alts")
+    require(isinstance(title, str) and title.strip(), "Title required")
+    require(isinstance(alts, list) and len(alts) == (0 if fmt == "reel" else 5) and
+            all(isinstance(x, str) and 0 < len(x.strip()) <= 1000 for x in alts), "Five ALT texts for a carousel only")
+    companion = q.get("threads_companion")
+    require(isinstance(companion, dict) and set(companion) == {"alt", "product_verified"} and
+            companion["product_verified"] is ("threads-reply.txt" in names), "Invalid approved Threads companion")
+    data = dict(companion, body=(src / "threads.txt").read_text(encoding="utf-8").strip(),
+                reply=(src / "threads-reply.txt").read_text(encoding="utf-8").strip()
+                if companion["product_verified"] else "")
+    if data["reply"]:
+        require(any(x.get("featured") and x["kind"] != "free" for x in plan.get("inventory", [])), "Verify product")
+    if naver:
+        raw = raw.replace(editorial.NAVER + "\n", "", 1)
+        prefix = (DISCLOSURE + "\n" if links else "") + editorial.NAVER
+        require(data["body"].startswith(prefix) and data["reply"].startswith(prefix), "Naver disclosure required")
+    check_companion(data, src / THREAD_IMAGE, {hashed[n] for n in CARDS if n in hashed}, bool(links))
+    privacy.check_text(title, *alts, data["body"], data["alt"], data["reply"])
+    return q, {
+        "slot": q["slot"], "approved": True, "ai_generated": False, "feed_format": OWN_FORMATS[fmt],
+        "pillar": plan["pillar"],
+        "slides": [{"type": "prebuilt", "image": f"out/{n}", "alt": a.strip()} for n, a in zip(CARDS, alts)],
+        "reel": dict(OWN_REEL) if fmt == "reel" else {"enabled": False},
+        "caption": caption_fields(raw, bool(links), False), "threads": {"enabled": False},
+        "coupang": {"enabled": bool(links), "items": [{"link": x} for x in links]},
+        "handoff": {"schema": 2, "content_id": cid, "mode": "scheduled"}, "threads_companion": data,
+    }
+
+
+def check_own_media(folder, fmt):
+    out = folder / "out"
+    if fmt == "reel":
+        ownmedia.check_reel(out / "reel.mp4")
+    else:
+        for name in CARDS:
+            ownmedia.check_image(out / name)
+    ownmedia.check_image(out / THREAD_IMAGE, {(1080, 1080), (1080, 1350)})
+    problems = pipeline.check(folder)
+    require(not problems, "Package check failed: " + "; ".join(problems))
+
+
+def check_own_duplicates(q, root):
+    """Compare with everything already in the public repository, old bundles included."""
+    title, media = normalized(q["title"]), {q["sha256"][n] for n in own_public(q["format"]) if n != "caption.txt"}
+    caption = q["caption_text"]
+    for other in (root / "content").glob("*"):
+        if (other / MARKER).is_file():
+            previous = read_json(other / MARKER)
+            require(old_format_closed(previous) or previous.get("mode") != "scheduled"
+                    or previous.get("slot") != q["slot"], "Existing scheduled slot; do not duplicate")
+            require(title not in {normalized(x) for x in previous.get("topics", [])}, "Existing topic title; hold")
+        cap = other / "out" / "caption.txt"
+        require(not cap.is_file() or normalized(cap.read_text(encoding="utf-8")) != caption, "Existing caption; hold")
+        for path in [*(other / "out").glob("*.jpg"), *(other / "out").glob("reel.mp4")]:
+            require(digest(path) not in media, "Existing card bytes; hold")
+
+
+def stage_own(src, root, now):
+    q, post = validate_own(src, now)
+    dest = root / "content" / ("gpt-" + q["content_id"])
+    if dest.exists():
+        require(read_json(dest / MARKER).get("source_request_sha256") == digest(src / REQUEST),
+                "Existing content_id conflicts")
+        verify(dest, now, check_expiry=False)
+        return False
+    state_file = root / "state" / "published.json"
+    require(not state_file.exists() or dest.name not in read_json(state_file), "Existing publication state; hold")
+    check_own_duplicates({**q, "caption_text": normalized((src / "caption.txt").read_text(encoding="utf-8"))}, root)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        temp = Path(tmp) / dest.name
+        (temp / "out").mkdir(parents=True)
+        assets = own_public(q["format"])
+        for name in assets:
+            shutil.copyfile(src / name, temp / "out" / name)
+        dump(temp / "post.json", post)
+        check_own_media(temp, q["format"])
+        files = {f"out/{n}": digest(temp / "out" / n) for n in assets}
+        files["post.json"] = digest(temp / "post.json")
+        dump(temp / MARKER, {
+            "schema": 2, "content_id": q["content_id"], "format": q["format"], "mode": "scheduled",
+            "approved_at": q["approved_at"], "slot": q["slot"], "source_request_sha256": digest(src / REQUEST),
+            "topics": [q["title"].strip()], "sha256": files})
+        temp.rename(dest)
+    return True
+
+
+def verify_own(folder, m, now, check_expiry):
+    cid, fmt = m.get("content_id", ""), m.get("format")
+    require(ID_RE.fullmatch(cid) and folder.name == "gpt-" + cid and fmt in OWN_FORMATS and m["mode"] == "scheduled",
+            "Invalid handoff marker")
+    assets = own_public(fmt)
+    require(set(m["sha256"]) == {"post.json", *(f"out/{n}" for n in assets)}, "Bad public file manifest")
+    require({x.name for x in (folder / "out").iterdir()} == set(assets), "Unexpected public media")
+    for name, value in m["sha256"].items():
+        regular(folder / name)
+        require(digest(folder / name) == value, f"Public bundle changed: {name}")
+    p = pipeline.load_post(folder)
+    require(p.get("approved") is True and p.get("handoff") == {"schema": 2, "content_id": cid, "mode": "scheduled"}
+            and p.get("threads") == {"enabled": False} and p.get("feed_format") == OWN_FORMATS[fmt]
+            and p.get("reel") == (OWN_REEL if fmt == "reel" else {"enabled": False})
+            and not p.get("story", {}).get("enabled") and p["slot"] == m["slot"],
+            "Unsafe or inconsistent publication settings")
+    check_companion(p["threads_companion"], folder / "out" / THREAD_IMAGE,
+                    {m["sha256"]["out/" + n] for n in assets if n in CARDS}, p["coupang"]["enabled"])
+    if check_expiry:
+        check_window("scheduled", parse_time(m["approved_at"]), pipeline.slot_time(p), now)
+    check_own_media(folder, fmt)
+    return m, p
+
+
 def check_media(folder):
     out = folder / "out"
     sizes = set()
@@ -248,6 +422,9 @@ def check_media(folder):
 
 def stage(src, root=C.ROOT, now=None):
     now = now or datetime.now(C.KST)
+    regular(src / REQUEST)
+    if read_json(src / REQUEST).get("schema") == 2:
+        return stage_own(src, root, now)
     q, post = validate_source(src, now)
     dest = root / "content" / ("gpt-" + q["content_id"])
     # Existing approved packages are immutable. Never delete or replace media/state.
@@ -304,6 +481,8 @@ def stage(src, root=C.ROOT, now=None):
 def verify(folder, now, check_expiry=True):
     regular(folder / MARKER)
     m = read_json(folder / MARKER)
+    if m.get("schema") == 2:
+        return verify_own(folder, m, now, check_expiry)
     cid = m.get("content_id", "")
     require(m.get("schema") == 1 and ID_RE.fullmatch(cid) and folder.name == "gpt-" + cid,
             "Invalid handoff marker")
@@ -422,7 +601,7 @@ def publish_companion(folder, post, settings):
             "Threads account not connected; Instagram completed, Threads held")
     state = pipeline._state()
     done = state[folder.name]
-    require(done.get("ig_carousel") and done.get("ig_reel") and
+    require(all(done.get(k) for k in required_ids(post)) and
             not any(k in done for k in ("threads", "threads_reply", "_threads_pending", "_threads_reply_pending")),
             "Reconcile existing publication before Threads")
     data = post["threads_companion"]
@@ -462,17 +641,18 @@ def publish(folder, live, now, allow_scheduled=False, *, allow_reel_recovery=Fal
     marker, post = verify(folder, now, check_expiry=False)
     state = pipeline._state()
     done = state.get(folder.name, {})
-    if done.get("ig_carousel") and done.get("ig_reel"):
+    if all(done.get(k) for k in required_ids(post)):
         if "threads_companion" in post:
             require(done.get("threads") and (not post["threads_companion"]["reply"] or done.get("threads_reply")),
                     "Instagram complete; reconcile missing Threads IDs without reposting")
         print(f"{folder.name}: already complete")
         return
     require(not old_format_closed(marker), "Old format is closed; use an own-footage bundle")
+    require(not skip_reason(marker), "Own-footage schedule not started")
     check_window(marker["mode"], parse_time(marker["approved_at"]), pipeline.slot_time(post), now)
     if marker["mode"] == "scheduled":
         require(allow_scheduled and pipeline.slot_time(post) <= now, "Scheduled post not due")
-    recover = allow_reel_recovery and bool(done.get("ig_carousel")) and not done.get("ig_reel")
+    recover = marker.get("schema") != 2 and allow_reel_recovery and bool(done.get("ig_carousel")) and not done.get("ig_reel")
     require(not any(done.values()) or recover, "Partial or ambiguous prior publication; reconcile manually")
     if not live:
         print(f"{folder.name}: validated; no API call, no journal")
@@ -495,8 +675,8 @@ def publish(folder, live, now, allow_scheduled=False, *, allow_reel_recovery=Fal
             "Matching recent Instagram caption; reconcile before posting")
     journal(folder, marker)
     res = pipeline.publish_post(folder, s, dry_run=False, handoff_authorized=True)
-    require(res.get("ig_carousel") and res.get("ig_reel"), "Missing Instagram publication IDs")
-    print(f"{folder.name}: carousel={res['ig_carousel']} reel={res['ig_reel']}")
+    require(all(res.get(k) for k in required_ids(post)), "Missing Instagram publication IDs")
+    print(f"{folder.name}: carousel={res.get('ig_carousel', '-')} reel={res.get('ig_reel', '-')}")
     publish_companion(folder, post, s)
 
 
@@ -537,8 +717,8 @@ def main(argv=None):
                 t = pipeline.slot_time(pipeline.load_post(folder))
                 if not t <= now < t + timedelta(hours=3):
                     continue
-                if old_format_closed(marker):
-                    print(f"{folder.name}: skipped: old format after start")
+                if skip_reason(marker):
+                    print(f"{folder.name}: skipped: {skip_reason(marker)}")
                     continue
                 due_count += 1
             # Only an explicitly dispatched folder or a manual rerun of a single
