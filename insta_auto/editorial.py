@@ -58,12 +58,22 @@ def review(plan, caption, links, day):
         need(plan.get(key) is True, f"검수 미완료 {key}")
     if plan.get("event_end"):
         need(date.fromisoformat(plan["event_end"]) >= day + timedelta(days=2), "행사 종료 임박")
+    return review_links(plan, review_caption(caption), links, day)
+
+
+def review_caption(caption):
+    """Public caption structure shared by every bundle. Returns its non-empty lines."""
     lines = [s.strip() for s in caption.splitlines() if s.strip()]
     need(len(lines) >= 4 and lines[-2].startswith("👉"), "캡션 구성 확인")
     need(3 <= len(set(lines[-1].split())) <= 5 and
          all(re.fullmatch(r"#[\w]+", t) for t in lines[-1].split()), "태그 확인")
     need(not re.search(r"https?://|www\.|(?:^|\n)\s*(자료|출처|이미지|확인일)\s*[·:：]", caption), "공개 캡션 확인")
     need(sum(k in lines[-2] for k in ("저장", "공유", "프로필", "보내")) == 1, "행동 유도 한 가지만")
+    return lines
+
+
+def review_links(plan, lines, links, day, fresh_days=1):
+    """Match products, links and disclosures. Returns whether a Naver disclosure applies."""
     items = plan.get("inventory", [])
     used = [x for x in items if x.get("featured")]
     need(len({x["id"] for x in items}) == len(items) == len({x["url"] for x in items}), "인포크 중복")
@@ -78,9 +88,9 @@ def review(plan, caption, links, day):
             need(date.fromisoformat(x["expires"]) >= day, "종료 링크 정리 필요")
     for x in used:
         need(x.get("matched") is True and x.get("public_verified") is True and
-             x.get("available") is True and day - timedelta(days=1) <= date.fromisoformat(x["checked"]) <= day,
+             x.get("available") is True and day - timedelta(days=fresh_days) <= date.fromisoformat(x["checked"]) <= day,
              "인포크 실제 등록 및 연결 재확인")
-    if re.search("프로필|인포크|링크", caption):
+    if re.search("프로필|인포크|링크", "\n".join(lines)):
         need(used, "미등록 링크 안내 금지")
     need(sorted(links) == sorted(x["url"] for x in used if x["kind"] == "coupang"), "쿠팡 연결 불일치")
     naver = any(x["kind"] == "naver" for x in used)
@@ -127,20 +137,30 @@ def check_card_photos(folder, previous_folders):
                      f"이전 게시물 사진 재사용: {path.name}, {previous}. 새 사진을 선택하세요.")
 
 
-def audit(folder, long_form=False):
-    for i in range(1, 6):
-        with Image.open(folder / f"slide_{i:02}.jpg") as im:
-            need(im.format == "JPEG" and im.size == (1080, 1350), "4:5 카드 필요")
-    video = str(folder / "reel.mp4")
+def reel_seconds(video):
+    """Check the reel format and return its length."""
     stream = json.loads(subprocess.check_output([
         "ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
-        "stream=width,height,codec_name,duration", "-of", "json", video]))["streams"][0]
+        "stream=width,height,codec_name,duration", "-of", "json", str(video)]))["streams"][0]
     need((stream["width"], stream["height"], stream["codec_name"]) == (1080, 1920, "h264"), "릴스 규격")
-    lo, hi = (45, 60) if long_form else (20, 30)
-    need(lo - .05 <= float(stream["duration"]) <= hi + .05, "릴스 길이 확인")
-    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", video, "-t", "2",
+    return float(stream["duration"])
+
+
+def check_motion(video):
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(video), "-t", "2",
         "-vf", "fps=5,scale=54:96,format=gray", "-f", "rawvideo", "-"])
     size = 54 * 96
     frames = [raw[i:i+size] for i in range(0, len(raw), size)]
     changes = [sum(abs(a-b) > 8 for a,b in zip(f,g)) for f,g in zip(frames,frames[1:])]
     need(sum(n > 30 for n in changes) >= 3, "첫 2초 움직임 부족")
+
+
+def audit(folder, long_form=False):
+    for i in range(1, 6):
+        with Image.open(folder / f"slide_{i:02}.jpg") as im:
+            need(im.format == "JPEG" and im.size == (1080, 1350), "4:5 카드 필요")
+    video = folder / "reel.mp4"
+    seconds = reel_seconds(video)
+    lo, hi = (45, 60) if long_form else (20, 30)
+    need(lo - .05 <= seconds <= hi + .05, "릴스 길이 확인")
+    check_motion(video)
