@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-24-jeongseon-arirang-train",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T09:07:09.137076+09:00",
+  "slot": "2026-12-24 01:00",
+  "source_request_sha256": "1069227b312bfaf59d17999c1bc0c0a1f457d4384f1748c97efae219539c1f55",
+  "topics": [
+    "정선아리랑열차",
+    "정선선 정차역",
+    "정선 장날 구경",
+    "아리랑열차 객실",
+    "아우라지에서 돌아오기"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "1f8f3fad29ff98199b9cfecadf047ac59f924e5a8bbf48c412827bf9e4808c0c",
+    "out/slide_02.jpg": "cc8bbb4c28879358dc084b738f347d4a675545292199e28936b2a6386b1a0e8c",
+    "out/slide_03.jpg": "b65ae1963bf58df033dc4db73c13d56a33b75c272356d53c00c4070a4fc82d9a",
+    "out/slide_04.jpg": "2befa61d17e9a5424e8ea4330f947110bbaaa34a19cfcc93db3b1a59dd5dad7d",
+    "out/slide_05.jpg": "e515edb9d78527ab6ef71dc7605487d2ab8294cdd1e85531fec67f4bb56f8641",
+    "out/caption.txt": "357afbbd8e08b8b3a5a36276d0f7ca8f76e701df50127f57a41393a02fb5f3c9",
+    "out/reel.mp4": "0de69ee4a4f959cb516aca5d2a6dce8b537a7c360e1517230d71143d66943a81",
+    "out/threads_01.jpg": "caef9641251f48cf30ec6d0a46f70920fd40a361513c3f02518ea916829d35f7",
+    "post.json": "d47f2792882b3fe9c4e5f760179f105efbe5804e08a943f95360f781809f165d"
+  }
+}

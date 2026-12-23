@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-24 01:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "파란 배경에 기차 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "초록 배경에 역 표지 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "주황 배경에 장바구니 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "보라 배경에 창문 그림이 있는 안내 그래픽이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "남색 배경에 시계 그림이 있는 안내 그래픽이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "정선 장날에 맞춰 달리는 기차, 아침 몇 시에 타야 할까요? 🚆",
+    "summary": "코레일 관광열차 '정선아리랑열차'는 제천에서 아우라지까지 달려요\n📅 토·일요일과 2·7일 정선 장날에 운행해요\n🚉 영월·예미·민둥산·별어곡·선평·정선·나전에 서요\n🪟 와이드 전망 창이 있고, 1·4호차엔 전망석이 있어요\n🚲 2호차엔 테이블석과 자전거 거치대가 있어요\n🕔 돌아올 땐 아우라지 17:20 출발, 제천 19:49 도착이에요\n코레일 누리집 2026.12.23 기준이에요. 예매 전 한 번 더 확인해 주세요 🙏",
+    "cta": "👉 가는 열차 시간 궁금하면 댓글에 '장날' 남겨 주세요, DM으로 보내드려요",
+    "hashtags": [
+      "#정선아리랑열차",
+      "#정선5일장",
+      "#관광열차",
+      "#아이랑기차여행",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-24-jeongseon-arirang-train",
+    "mode": "scheduled"
+  },
+  "editorial_category": "여행",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "파란 배경에 기차 그림과 장터 그림을 나란히 놓은 안내 그래픽이에요.",
+    "product_verified": false,
+    "body": "정선 장날에 맞춰 달리는 기차가 있어요 🚆\n코레일 정선아리랑열차는 토·일요일과 2·7일 정선 장날에 제천~아우라지를 달려요.\n1·4호차는 전망석, 2호차는 테이블석과 자전거 거치대가 있어요.\n돌아올 땐 아우라지 17:20 출발, 제천 19:49 도착이에요.",
+    "reply": ""
+  }
+}
