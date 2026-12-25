@@ -1,4 +1,5 @@
 # 한국 인스타 정규 게시 시각 01:00·04:00·08:00·11:00·14:00·17:00·21:00 (UTC 기준 cron)
+# 정각은 GitHub가 붐벼 예약 실행이 빠질 수 있어 17분에 시작한다. 빠진 회차는 publish-retry.yml이 3시간 안에 다시 부른다.
 name: scheduled-publish
 
 on:
@@ -6,7 +7,7 @@ on:
     branches: [main]
     paths: ['content/gpt-*/handoff.json']
   schedule:
-    - cron: "0 2,5,8,12,16,19,23 * * *"  # UTC → Asia/Seoul
+    - cron: "17 2,5,8,12,16,19,23 * * *"  # UTC → Asia/Seoul
   workflow_dispatch:           # 수동 실행 버튼
     inputs:
       post:
@@ -23,6 +24,11 @@ on:
       delete_permalink:
         description: "삭제할 때만 입력. 운영자가 열어 확인한 Instagram 원문 링크"
         required: false
+      retry_missed:
+        description: "빠진 예약 회차 재시도(publish-retry.yml이 사용). 지금 게시 시간인 승인 글만 올립니다."
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write              # 게시 기록(state/published.json) 커밋용
@@ -33,7 +39,7 @@ concurrency:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.post != '' || inputs.delete_media_id != '' || inputs.delete_target != '' || inputs.delete_permalink != '')
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.post != '' || inputs.delete_media_id != '' || inputs.delete_target != '' || inputs.delete_permalink != '' || inputs.retry_missed)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -103,7 +109,7 @@ jobs:
 
   # 수동 실행 시: 토큰이 살아있는지 확인 (읽기 전용)
   token-check:
-    if: github.event_name == 'workflow_dispatch' && inputs.post == '' && inputs.delete_media_id == '' && inputs.delete_target == '' && inputs.delete_permalink == ''
+    if: github.event_name == 'workflow_dispatch' && inputs.post == '' && inputs.delete_media_id == '' && inputs.delete_target == '' && inputs.delete_permalink == '' && !inputs.retry_missed
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
