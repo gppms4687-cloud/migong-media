@@ -28,7 +28,7 @@
 | 스레드 본문 | `insta_auto/captions.py` | 신규 승인분은 전용 사진과 다정한 짧은 본문을 사용하고 상품 확인 시에만 첫 답글에 인포크 링크를 쓴다. |
 | 규칙 검사 | `insta_auto/pipeline.py` `check` | 크기·포맷·장수·ALT·출처·캡션 규칙·메타데이터 잔존·업로드 시간(01:00·04:00·08:00·11:00·14:00·17:00·21:00)·위치태그 없음 |
 | 게시 | `insta_auto/api.py` | 인스타 캐러셀 → 인스타 릴스 → 새 승인분의 스레드 전용 이미지와 첫 답글 순서. 중간 실패 시 이미 올라간 것은 다시 올리지 않음 |
-| 예약 | `.github/workflows/publish.yml` | 하루 7회 GitHub Actions가 `due` 명령 실행 |
+| 예약 | `.github/workflows/publish.yml` | 하루 7회 GitHub Actions가 `due` 명령 실행. 빠진 회차는 `publish-retry.yml`이 3시간 안에 다시 실행 |
 | 댓글 | `insta_auto/comments.py` | **내 게시물** 댓글에 대한 답글 *초안*만 출력 (자동 게시 안 함) |
 
 ---
@@ -134,7 +134,7 @@ python -m insta_auto check content/2026-12-05_2030_겨울간식
 | 협찬·공구 DM | 인스타 로그인 방식 권한 목록에 `instagram_business_manage_messages`(메시지 송수신)가 있습니다. 대화 조회 엔드포인트의 세부 형식은 공식 문서에서 아직 확인하지 못해, 실제 연결 후 1회 검증이 필요합니다 | `python -m insta_auto dm-deals`: 협찬·공구 단어가 든 DM만 모아 보여줌. **자동 답장 없음**(승인 후 직접 회신) |
 | 내 게시물 삭제 | Facebook 로그인 방식과 `instagram_manage_contents` 권한 필요. 게시 원장의 최종 ID와 Meta의 소유자·유형·원문 링크를 대조 | GitHub Actions에서 `delete_media_id`만 입력하면 조회. 삭제하려면 같은 ID, `delete_target`(콘텐츠폴더명/게시유형), 직접 확인한 `delete_permalink`를 함께 입력 |
 | 남의 게시물 좋아요/댓글/팔로우 | 인스타그램 이용약관은 허가 없이 자동화된 수단으로 계정 활동·정보 수집을 하는 것을 금지 | **자동화하지 않습니다.** 해시태그 글에 좋아요·공감 댓글은 직접 해 주세요. 내 게시물 댓글 답글 *초안*(`reply`)만 제공 |
-| 예약 시각 정확도 | GitHub 문서상 Actions 예약 실행은 부하가 높을 때 지연될 수 있음 | 예약 시각부터 3시간 안에 실행되면 게시. 분 단위 정확도가 필요하면 내 컴퓨터 cron 사용 |
+| 예약 시각 정확도 | GitHub 문서상 Actions 예약 실행은 부하가 높을 때 지연되거나 빠질 수 있음 | 예약 시각부터 3시간 안에 실행되면 게시. 빠진 회차는 `publish-retry.yml`이 다시 부르지만 그 실행도 GitHub 일정에 기대므로 완전한 보장은 아님. 분 단위 정확도가 필요하면 내 컴퓨터 cron 사용 |
 
 ---
 
@@ -146,7 +146,7 @@ python -m insta_auto check content/2026-12-05_2030_겨울간식
    - **Secrets**: `IG_USER_ID`, `IG_ACCESS_TOKEN`, `THREADS_USER_ID`, `THREADS_ACCESS_TOKEN`, `S3_BUCKET`, `S3_ENDPOINT_URL`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`
    - **Variables**: `IG_LOGIN_TYPE`(instagram/facebook). 준비가 끝나면 `LIVE_PUBLISH=yes` 추가 (없으면 dry-run만 실행)
 3. 로컬에서 `build` → `check` → 검수 → `approved: true` 로 바꾼 뒤 `out/` 폴더까지 커밋·푸시.
-4. KST 01:00·04:00·08:00·11:00·14:00·17:00·21:00(UTC 02:00/05:00/08:00/12:00/16:00/19:00/23:00)에 승인된 게시물이 올라가고, `state/published.json` 에 기록이 커밋됩니다.
+4. KST 01:00·04:00·08:00·11:00·14:00·17:00·21:00(실행은 매 회차 17분)에 승인된 게시물이 올라가고, `state/published.json` 에 기록이 커밋됩니다.
 
 ### 로컬 실게시 금지
 로컬 컴퓨터·cron·브라우저에서는 실제 게시를 실행하지 않습니다. 로컬 명령은 빌드·검사·dry-run 전용이며, 실게시에는 반드시 GitHub Actions 워크플로를 사용합니다.

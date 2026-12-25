@@ -11,6 +11,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import os
 from datetime import datetime, timedelta
@@ -738,6 +739,36 @@ def publish(folder, live, now, allow_scheduled=False, *, allow_reel_recovery=Fal
     publish_companion(folder, post, s)
 
 
+def missed(root, now):
+    """Bundles whose slot is open and that no run has attempted yet.
+
+    GitHub may drop a scheduled run without a trace. A started attempt is never listed, so
+    partial work still needs a person.
+    """
+    state_file = root / "state" / "published.json"
+    state = read_json(state_file) if state_file.exists() else {}
+    names = []
+    for path in sorted((root / "content").glob(f"gpt-*/{MARKER}")):
+        folder = path.parent
+        try:
+            marker, post = read_json(path), pipeline.load_post(folder)
+            if marker["mode"] != "scheduled":
+                continue
+            slot = pipeline.slot_time(post)
+            if (not slot <= now < slot + timedelta(hours=3) or skip_reason(marker) or (folder / WITHDRAWN).exists()
+                    or (root / "state" / "handoff_attempts" / f"{folder.name}.json").exists()
+                    or any(state.get(folder.name, {}).values())):
+                continue
+            if marker["slot"] != post["slot"] or marker["sha256"].get("post.json") != digest(folder / "post.json"):
+                print(f"::warning::{folder.name}: edited after approval; publishing is held", file=sys.stderr)
+                continue
+        except Exception as e:
+            print(f"::warning::{folder.name}: unreadable ({type(e).__name__})", file=sys.stderr)
+            continue
+        names.append(folder.name)
+    return names
+
+
 def main(argv=None):
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -745,6 +776,7 @@ def main(argv=None):
     st.add_argument("source", type=Path)
     sy = sub.add_parser("sync")
     sy.add_argument("source_root", type=Path)
+    sub.add_parser("missed")
     for name in ("changes", "due", "one"):
         a = sub.add_parser(name)
         a.add_argument("--live", action="store_true")
@@ -760,6 +792,9 @@ def main(argv=None):
     now = datetime.now(C.KST)
     if args.cmd == "sync":
         return int(bool(sync(args.source_root.resolve(), C.ROOT, now)))
+    if args.cmd == "missed":
+        print("\n".join(missed(C.ROOT, now)))
+        return 0
     if args.cmd == "changes":
         folders = changed_markers(args.before, args.after)
     elif args.cmd == "one":

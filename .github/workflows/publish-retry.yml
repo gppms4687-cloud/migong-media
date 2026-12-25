@@ -1,0 +1,42 @@
+# GitHub가 예약 실행을 통째로 빠뜨렸을 때, 아직 시도하지 않은 승인 글을 게시 시간(3시간) 안에 다시 부른다.
+# 여기서는 게시하지 않는다. 대상이 있을 때만 scheduled-publish를 부르고, 게시와 중복 검사는 그쪽이 한다.
+name: publish-retry
+
+on:
+  schedule:
+    - cron: "5,35 0,3,6,9,13,17,20 * * *"  # 각 회차 1시간 5분·1시간 35분 뒤
+  workflow_run:  # 예약이 또 빠질 때를 대비해 댓글 확인이 끝날 때마다 함께 확인한다
+    workflows: [dm-keyword-poll]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: write  # scheduled-publish 호출용
+
+concurrency:
+  group: publish-retry
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && vars.LIVE_PUBLISH == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: 빠진 회차가 있으면 게시 실행 요청
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          missed=$(python -m insta_auto.handoff missed)
+          if [ -z "$missed" ]; then echo "빠진 회차 없음"; exit 0; fi
+          echo "$missed"
+          gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref main -f retry_missed=true
