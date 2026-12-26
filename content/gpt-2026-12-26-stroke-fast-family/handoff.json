@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-26-stroke-fast-family",
+  "mode": "immediate",
+  "approved_at": "2026-12-26T18:50:53.488932+09:00",
+  "slot": "2026-12-26 01:00",
+  "source_request_sha256": "6e84d4afe2afb62ca70da950dc618f8b374684468139ed57e8516fd240c6a977",
+  "topics": [
+    "한쪽 입꼬리가 처질 때",
+    "한쪽 팔다리에 힘이 빠질 때",
+    "말이 갑자기 어눌해질 때",
+    "병원 검색보다 119 먼저",
+    "부모님 겨울 외출 챙기기"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "d4b3d88268a5c3a427a8118b98f189b87d393c55861b4206f09f86b8fbfaa4c0",
+    "out/slide_02.jpg": "e186632b468f69a34a09721760dba26ce691cae6135d4f74b0aefd807f687556",
+    "out/slide_03.jpg": "60ba9c00550ab27382067df4594b934d762e15dd852e7d13d59c2c5c63ca8239",
+    "out/slide_04.jpg": "19cce6ef92ed0d57366eb230e35292598f1fc9cac117d4dde67bac1c7b042091",
+    "out/slide_05.jpg": "f56fe368ad38945ec0572a3bea6342c1815919c6c207653189d8c04c511e0908",
+    "out/caption.txt": "992589649f839179f026f771f627044cffa34927e4079308664de833afc95d07",
+    "out/reel.mp4": "ae99632a63f1ee8e008dd679e0fea2b3ddcfb3b6fedee53a5cdd8b7736e3b5a1",
+    "out/threads_01.jpg": "2e92f11f1e254513d99189c28a226159abc3c9e4b115452adf6e9c9e634d3857",
+    "post.json": "952afb6e9afb3fe8dd8c905bfc5df0b751e332aea65f01a1f775d794339d3bcb"
+  }
+}
