@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2027-01-01-ongiso-five-domes",
+  "mode": "scheduled",
+  "approved_at": "2026-12-26T10:12:18.787302+09:00",
+  "slot": "2027-01-01 21:00",
+  "source_request_sha256": "e44c61a5b879cf7c8226b7cc86d1e2b04b1c2201d27632ee31ff56ef9eec744e",
+  "topics": [
+    "책 읽기 좋은 독서존 돔",
+    "가족사진 남기는 감성존",
+    "칠교 맞추는 전통문화존",
+    "잔디밭 보이는 송현 돔",
+    "겨울 폭포 앞 홍제 돔"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "2a4ac60512d4124a9710b221de627594ee05b7a7bcd4ac516fe5acd97595c3c1",
+    "out/slide_02.jpg": "c24cf687fc9f50917c91021ca940624d0bb477586f66fc69bf54a2cbbb536fc2",
+    "out/slide_03.jpg": "af0a6757d895a7855713f1511630f8df788944ab6db166f7072e7f45730d7612",
+    "out/slide_04.jpg": "8f5b6ca89f6e0f52c4d2f0cb738687161c3305ee62572d1f444d42c19494d2f7",
+    "out/slide_05.jpg": "c24fd8ded093d276c099cee04813ff4b6197c3a6d2dac9812865b5fdfb70d66d",
+    "out/caption.txt": "ae1e9c6fc04a6b84c3d82a9e401743409e80abe3b4e5f7fb75b15c66038559ed",
+    "out/reel.mp4": "31bcdf1d9ef9f3b923c95cb75d922c6884d98b5ddcd2da5fe026ac9aee7a5989",
+    "out/threads_01.jpg": "e9f1aa843809063792935e6a5e071b2201e86855c7b9e608336de290bf467124",
+    "post.json": "50a82f357dc323ca85aba1e91836917f9aa7d4093e2ed9648e6c96fdb37d5cbe"
+  }
+}

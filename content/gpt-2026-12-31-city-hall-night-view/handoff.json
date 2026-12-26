@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-31-city-hall-night-view",
+  "mode": "scheduled",
+  "approved_at": "2026-12-26T10:12:02.718856+09:00",
+  "slot": "2026-12-31 21:00",
+  "source_request_sha256": "973bb4a85576fd4c236668247fb9769dea4a1b4897966273022d133070c55712",
+  "topics": [
+    "밤에 여는 무료 전망대",
+    "요일별로 다른 문 닫는 시간",
+    "1층 전용 엘리베이터 타기",
+    "노을부터 야경까지 한자리에",
+    "수직정원 보고 광장으로"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "8187138ab48d6eca18de4e2d6e058c5b0501399593096adab5736b9d764d7f27",
+    "out/slide_02.jpg": "9f579d4966273718be5514ee2d3d550f5a0ebdcdbacab41fc9bf7bd5877f4781",
+    "out/slide_03.jpg": "3ea277c2a9cf4efff4ac95a50efac34ea94823aea38dac87839d8b75ef76ddfd",
+    "out/slide_04.jpg": "68bce0dbbf7abedf7b0048690c8c729591f424b6d7f4c28090353cb31a4c39d8",
+    "out/slide_05.jpg": "e0cd3602a74b5ec83ec6636b42ca94d25852c486545736922bb356d596a8b9ce",
+    "out/caption.txt": "38b3663295b69fb675b59363c70632a1575d078642d0f9e0e37702a571809678",
+    "out/reel.mp4": "2b40513a2948c86e3ffc754a24ddb9d051c03d0c5dbb702224f033b572c5a02c",
+    "out/threads_01.jpg": "b3dc83becf37a9cdce5933dcae2ffca136e21d7e731d508ff26dffac9d7aa6ba",
+    "post.json": "cb00d8e80b8893923cba2b925e02962adcf6db25450c2346a962151489dd1fb6"
+  }
+}

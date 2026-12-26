@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-31 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "어른과 아이가 큰 창으로 밤 도시와 고궁을 보는 전망대 그림이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "요일별로 문 닫는 시간이 적힌 표와 시계 그림이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "하늘광장 표지가 달린 엘리베이터와 초록 식물 벽 그림이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "전망대 창밖으로 해가 지는 도시와 고궁이 보이는 노을 그림이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "초록 수직정원이 있는 시청 건물과 양쪽 조명 그림이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "12월 31일 밤, 시청 9층 전망대는 몇 시까지 열까요? 🌃",
+    "summary": "추운 밤에도 따뜻한 실내에서 덕수궁과 세종대로 야경을 봐요\n✨ 12월 31일은 자정까지 열어요\n🎟️ 입장료도 예약도 없어요\n🕘 월~목·일은 밤 9시, 금·토는 밤 10시까지예요\n🛗 1층에서 '하늘광장' 전용 엘리베이터를 타요\n🚇 시청역 5번 출구에서 147m예요\n겨울 운영은 2027년 2월 9일까지예요. 서울시 2026.12.18 기사 기준이에요 🙏",
+    "cta": "👉 주말에 같이 갈 친구에게 보내주세요",
+    "hashtags": [
+      "#서울시청하늘전망대",
+      "#서울야경",
+      "#아이랑서울",
+      "#무료나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-31-city-hall-night-view",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "전망대 창밖 야경 그림과 요일별 운영시간 그림을 나란히 놓은 시청 하늘전망대 안내예요.",
+    "product_verified": false,
+    "body": "아이랑 야경 보고 싶은데 밖은 너무 춥고… 🌃\n시청 9층 하늘전망대는 실내라 따뜻하게 볼 수 있어요.\n12월 31일은 자정까지 열고, 예약도 입장료도 없대요.\n덕수궁 불빛 내려다보며 한 해 마무리하기 좋겠어요.",
+    "reply": ""
+  }
+}

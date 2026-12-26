@@ -1,0 +1,71 @@
+{
+  "slot": "2027-01-01 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "투명 돔 안에 빈백과 책, 의자가 있는 온기소 독서존 그림이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "투명 돔 안에 사진 부스와 네 컷 사진이 있는 온기소 감성존 그림이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "투명 돔 앞에 일곱 조각 칠교판과 나무 막대가 있는 전통놀이 그림이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "밤 잔디밭에 벽난로와 통기타가 있는 투명 돔 두 개가 켜진 그림이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "얼어붙은 폭포 앞에 투명 돔이 있는 홍제폭포 온기소 그림이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "아이랑 겨울 산책하다 추워지면, 어느 돔으로 들어갈까요? ⛄",
+    "summary": "서울시 '온기소'는 난방되는 투명 돔 쉼터예요. 다섯 곳을 비교해 봤어요\n📖 책 읽고 싶으면 광화문 독서존\n📸 사진 남기고 싶으면 감성존\n🧩 칠교놀이 하고 싶으면 전통문화존\n🎸 풍경 보고 싶으면 열린송현녹지광장\n❄️ 겨울 폭포 보고 싶으면 홍제폭포\n광화문 돔은 1월 10일까지 금~일 16~21시에 장터로 바뀌어요. 서울시 2026.12.21 기사 기준이에요 🙏",
+    "cta": "👉 주말에 같이 갈 친구에게 보내주세요",
+    "hashtags": [
+      "#온기소",
+      "#광화문나들이",
+      "#겨울나들이",
+      "#아이랑서울",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2027-01-01-ongiso-five-domes",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "칠교놀이가 있는 투명 돔 그림과 겨울 폭포 앞 투명 돔 그림을 나란히 놓은 온기소 안내예요.",
+    "product_verified": false,
+    "body": "아이랑 광화문 걷다가 추워지면 투명 돔을 찾아봐요 ⛄\n안에 난방이 되고, 전통문화존에선 칠교놀이도 할 수 있어요.\n금~일 저녁엔 딸기 같은 로컬푸드 장터로 바뀐대요.\n장터는 1월 10일까지라 조용히 쉬고 싶으면 평일이 좋겠어요.",
+    "reply": ""
+  }
+}
