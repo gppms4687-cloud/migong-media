@@ -282,3 +282,51 @@ def test_old_format_is_closed_from_the_start_day(bundle, monkeypatch):
     with pytest.raises(ValueError, match="Old format is closed"):
         H.stage(src, root, now)
     assert not (root / "content").exists()
+
+
+def immediate_carousel(root, now, cards=8):
+    """Schema 3: an owner-requested immediate carousel with its own card count, no reel."""
+    folder = root / "content" / "gpt-2026-12-28-test-carousel"
+    out = folder / "out"
+    out.mkdir(parents=True)
+    for i in range(1, cards + 1):
+        Image.new("RGB", (1080, 1350), (i * 20, 120, 90)).save(out / f"slide_{i:02d}.jpg", "JPEG", quality=90)
+    caption = "첫 줄 훅이에요\n둘째 줄 설명이에요\n\n👉 저장해 두세요\n#테스트 #육아 #검수"
+    (out / "caption.txt").write_text(caption, encoding="utf-8")
+    Image.new("RGB", (1080, 1080), (240, 240, 240)).save(out / "threads_01.jpg", "JPEG", quality=90)
+    cap = {"hook": "첫 줄 훅이에요", "summary": "둘째 줄 설명이에요",
+           "cta": "👉 저장해 두세요", "hashtags": ["#테스트", "#육아", "#검수"]}
+    post = {
+        "slot": "2026-12-28 01:00", "approved": True, "ai_generated": False, "feed_format": "carousel",
+        "slides": [{"type": "prebuilt", "image": f"out/slide_{i:02d}.jpg", "alt": f"카드 {i} 설명"}
+                   for i in range(1, cards + 1)],
+        "reel": {"enabled": False}, "caption": cap, "threads": {"enabled": False},
+        "coupang": {"enabled": False, "items": []},
+        "handoff": {"schema": 3, "content_id": "2026-12-28-test-carousel", "mode": "immediate"},
+        "threads_companion": {"alt": "카드 두 장을 나란히 놓은 그림", "product_verified": False,
+                              "body": "스레드 본문이에요", "reply": ""},
+    }
+    H.dump(folder / "post.json", post)
+    names = [f"out/slide_{i:02d}.jpg" for i in range(1, cards + 1)] + ["out/caption.txt", "out/threads_01.jpg"]
+    H.dump(folder / H.MARKER, {
+        "schema": 3, "content_id": "2026-12-28-test-carousel", "mode": "immediate",
+        "approved_at": now.isoformat(), "slot": "2026-12-28 01:00",
+        "source_request_sha256": "0" * 64, "topics": [f"주제 {i}" for i in range(cards)],
+        "sha256": {**{n: H.digest(folder / n) for n in names}, "post.json": H.digest(folder / "post.json")},
+    })
+    return folder
+
+
+def test_immediate_carousel_schema3_accepts_eight_cards_without_reel(tmp_path, monkeypatch):
+    now = datetime(2026, 12, 28, 1, 10, tzinfo=C.KST)
+    root = tmp_path / "media"
+    folder = immediate_carousel(root, now)
+    monkeypatch.setattr(pipeline, "STATE", root / "state" / "published.json")
+    monkeypatch.setattr(H, "InstagramClient", Mock(side_effect=AssertionError("unexpected network")))
+    marker, post = H.verify(folder, now)
+    assert len(post["slides"]) == 8 and post["reel"] == {"enabled": False}
+    assert H.required_ids(post) == ("ig_carousel",)
+    H.publish(folder, False, now)
+    (folder / "out" / "slide_08.jpg").write_bytes(b"tampered")
+    with pytest.raises(ValueError, match="Public bundle changed"):
+        H.verify(folder, now)

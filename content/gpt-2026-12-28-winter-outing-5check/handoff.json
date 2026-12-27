@@ -1,0 +1,31 @@
+{
+  "schema": 3,
+  "content_id": "2026-12-28-winter-outing-5check",
+  "mode": "immediate",
+  "approved_at": "2026-12-28T01:09:57+09:00",
+  "slot": "2026-12-28 01:00",
+  "source_request_sha256": "19040482a9e492d02a381d3aca6d9f6d66591e6652c4be54f50274c6ac58dace",
+  "topics": [
+    "아기 겨울 외출 5가지 체크 표지",
+    "차에 타는 순간 가장 많이 놓치는 것",
+    "카시트는 패딩 벗기고 버클 채우기",
+    "겹겹이 입히고 실내에선 한 겹 OFF",
+    "손·발보다 귀·목·볼 바람 막기",
+    "여벌 내복·미지근한 물·체온계·비상 파우치",
+    "외출 전 10초 캡처용 체크표",
+    "저장해 두세요 · 팔로우 안내"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "29be020621194a41f3bd7355763d5c81c9f092fbbe8b63cda9db08bdf5db1fec",
+    "out/slide_02.jpg": "af408a26abd50eca590628f03dddb11645e62d739e115792863f8ba0aca0e9f6",
+    "out/slide_03.jpg": "fda5a0bd3d6515379f6440e50555aafda7ff58bcc1872fc077063cfb4a869a67",
+    "out/slide_04.jpg": "832e73a8789678b350cf2e6051633a0d29e024e19ad0157abfc5b20cb4fce7f1",
+    "out/slide_05.jpg": "aa2c0874682a39a78e90dabe7d4f0233326d56da57de396569e63c02f300b639",
+    "out/slide_06.jpg": "8d0fd805d7c005ed778179cefebce4315b64941c66eaff6dd99df4034e0700e1",
+    "out/slide_07.jpg": "baba69f63be75f10e6bbb9b7ea69f3475c463f47819c06ea6c2796ba1ce56a8c",
+    "out/slide_08.jpg": "7aa89b47b69ea4de2a6928a6720d7b735af45d7d26ab0ff3efd5ee3fb4423f6b",
+    "out/caption.txt": "07f9d8c97c98d3e7905500fd846ce006698051c4bfdbaa30b4814c3543a846f7",
+    "out/threads_01.jpg": "90bee426e3157b797b22f3994b5d86b7f0409ff0b5390e26a139ddab566c7a47",
+    "post.json": "ace664d9c5c8ef308ec0d84771c4c31a1aab08dbde601fa98159ba014ce9b221"
+  }
+}

@@ -21,11 +21,16 @@ from PIL import Image
 from . import config as C, pipeline
 from .api import InstagramClient, ThreadsClient
 from . import threads_policy, editorial, ownmedia, privacy
+from .captions import build_ig_caption, check_alt
 from .hosting import MediaHost
+from .metadata import image_metadata_report
 
 CARDS = [f"slide_{i:02d}.jpg" for i in range(1, 6)]
 PUBLIC = CARDS + ["caption.txt", "reel.mp4"]
 PRIVATE = ["CREDITS.md", "threads.txt"]
+# Schema 3: the owner asked for one immediate carousel of its own card count (no reel).
+IMMEDIATE_CAROUSEL_SCHEMA = 3
+IMMEDIATE_MIN_CARDS = 2
 REQUEST = "publish-request.json"
 MARKER = "handoff.json"
 FLAGS = ("approved", "public_assets_approved", "facts_verified", "visual_reviewed", "history_checked")
@@ -88,8 +93,11 @@ def skip_reason(record):
 
 def required_ids(post):
     """Instagram IDs that make a bundle complete."""
-    if (post.get("handoff") or {}).get("schema") == 2:
+    schema = (post.get("handoff") or {}).get("schema")
+    if schema == 2:
         return ("ig_reel",) if post["feed_format"] == "reel_only" else ("ig_carousel",)
+    if schema == IMMEDIATE_CAROUSEL_SCHEMA:
+        return ("ig_carousel",)
     return ("ig_carousel", "ig_reel")
 
 
@@ -536,9 +544,70 @@ def stage(src, root=C.ROOT, now=None):
     return True
 
 
+def immediate_cards(out):
+    names = sorted(p.name for p in out.glob("slide_*.jpg"))
+    require(IMMEDIATE_MIN_CARDS <= len(names) <= C.IG_CAROUSEL_MAX,
+            "Immediate carousel needs 2-10 cards")
+    require(names == [f"slide_{i:02d}.jpg" for i in range(1, len(names) + 1)],
+            "Card numbering mismatch")
+    return names
+
+
+def verify_immediate_carousel(folder, m, now, check_expiry=True):
+    """Schema 3: owner-requested immediate carousel with its own card count and no reel."""
+    cid = m.get("content_id", "")
+    require(m.get("schema") == IMMEDIATE_CAROUSEL_SCHEMA and ID_RE.fullmatch(cid)
+            and folder.name == "gpt-" + cid and m.get("mode") == "immediate",
+            "Invalid immediate-carousel marker")
+    out = folder / "out"
+    cards = immediate_cards(out)
+    assets = [*cards, "caption.txt", THREAD_IMAGE]
+    require(set(m.get("sha256", {})) == {"post.json", *(f"out/{n}" for n in assets)},
+            "Bad immediate-carousel manifest")
+    for name, value in m["sha256"].items():
+        regular(folder / name)
+        require(digest(folder / name) == value, f"Public bundle changed: {name}")
+    require({p.name for p in out.iterdir()} == set(assets), "Unexpected public media")
+    p = pipeline.load_post(folder)
+    require(p.get("approved") is True
+            and p.get("handoff") == {"schema": IMMEDIATE_CAROUSEL_SCHEMA, "content_id": cid,
+                                      "mode": "immediate"}
+            and p.get("threads") == {"enabled": False} and p.get("feed_format") == "carousel"
+            and p.get("reel") == {"enabled": False} and not p.get("story", {}).get("enabled")
+            and p.get("coupang") == {"enabled": False, "items": []}
+            and p.get("slot") == m.get("slot")
+            and [s.get("image") for s in p.get("slides", [])] == [f"out/{n}" for n in cards],
+            "Unsafe or inconsistent publication settings")
+    sizes = set()
+    for name in cards:
+        with Image.open(out / name) as im:
+            require(im.format == "JPEG" and im.size in C.FEED_SIZES, f"Bad card format: {name}")
+            sizes.add(im.size)
+            im.verify()
+        require(not image_metadata_report(out / name), f"{name}: metadata remains")
+    require(len(sizes) == 1, "Mixed card aspect ratios")
+    alts = [s.get("alt") or "" for s in p["slides"]]
+    for a in alts:
+        if a.strip():
+            check_alt(a)
+    raw = (out / "caption.txt").read_text(encoding="utf-8").strip()
+    cap = caption_fields(raw, False, False)
+    require(p.get("caption") == cap, "Caption and file disagree")
+    build_ig_caption(cap, False)
+    companion = p.get("threads_companion")
+    require(isinstance(companion, dict), "Threads companion required")
+    check_companion(companion, out / THREAD_IMAGE, {m["sha256"]["out/" + n] for n in cards}, False)
+    privacy.check_text(raw, *alts, companion["body"], companion["alt"], companion["reply"])
+    if check_expiry:
+        check_window("immediate", parse_time(m["approved_at"]), pipeline.slot_time(p), now)
+    return m, p
+
+
 def verify(folder, now, check_expiry=True):
     regular(folder / MARKER)
     m = read_json(folder / MARKER)
+    if m.get("schema") == IMMEDIATE_CAROUSEL_SCHEMA:
+        return verify_immediate_carousel(folder, m, now, check_expiry)
     if m.get("schema") == 2:
         return verify_own(folder, m, now, check_expiry)
     cid = m.get("content_id", "")
@@ -711,7 +780,7 @@ def publish(folder, live, now, allow_scheduled=False, *, allow_reel_recovery=Fal
     check_window(marker["mode"], parse_time(marker["approved_at"]), pipeline.slot_time(post), now)
     if marker["mode"] == "scheduled":
         require(allow_scheduled and pipeline.slot_time(post) <= now, "Scheduled post not due")
-    recover = marker.get("schema") != 2 and allow_reel_recovery and bool(done.get("ig_carousel")) and not done.get("ig_reel")
+    recover = marker.get("schema") == 1 and allow_reel_recovery and bool(done.get("ig_carousel")) and not done.get("ig_reel")
     require(not any(done.values()) or recover, "Partial or ambiguous prior publication; reconcile manually")
     if not live:
         print(f"{folder.name}: validated; no API call, no journal")
