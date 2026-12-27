@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-27-cold-shelter-finder",
+  "mode": "immediate",
+  "approved_at": "2026-12-27T09:21:01.774593+09:00",
+  "slot": "2026-12-27 01:00",
+  "source_request_sha256": "7a557e89b4966926ea2bc7ce8135b77b3c0a59147c476fe5c8d97698f4c31e51",
+  "topics": [
+    "우리 동네 한파쉼터 찾기",
+    "편의점·은행에서 쉬어가기",
+    "영하 12도면 한파주의보",
+    "정류장 온열의자 만나기",
+    "한파특보 뜬 날 확인하기"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "b3834b2cfb1643497c124b7b0d9a0dc9b91e2fe05c76030d73f0f8ff1f5757c4",
+    "out/slide_02.jpg": "0319c74c2ef2eb60628cd3785f8c8749c26cef2c44dbc04ee44a39bbd7b07919",
+    "out/slide_03.jpg": "55008395fa89540a95435cc174560d132d599bd7e9e0c0f12417975f4d6cc817",
+    "out/slide_04.jpg": "78c5b405640cef54474f896e430d09681a5f6ba0725623f3ce59f616f5afc8b8",
+    "out/slide_05.jpg": "cfee6bf3fafe2519433dc88edb9da9d19294899abb021a0a054101badad722f6",
+    "out/caption.txt": "d06c2945e234bb57e3dc6f16b4c415b815d0be4b64ca77b0790ecaa723bd79d4",
+    "out/reel.mp4": "4e8705909eeb46f104408b84cbfe67d65af3119fb67aafe957a4658489523c26",
+    "out/threads_01.jpg": "4ec047073fdb4c2c2daa5e99cb4c6ca3e2ae18345ce1d0791ba2900b713b8034",
+    "post.json": "40517cc1266f6ff3f0c35012156b2a30f25c42145e14412ea793b9f67fa1edd7"
+  }
+}

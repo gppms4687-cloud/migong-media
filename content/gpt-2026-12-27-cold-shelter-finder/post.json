@@ -1,0 +1,71 @@
+{
+  "slot": "2026-12-27 01:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "길 지도 위에 쉼터 위치 표시 세 개가 있는 한파쉼터 찾기 그림이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "편의점과 은행 건물이 나란히 있는 기후동행쉼터 그림이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "온도계와 주의보 영하 12도, 경보 영하 15도가 적힌 한파특보 기준 그림이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "정류장 안에 따뜻한 김이 나는 온열의자가 있는 한파저감시설 그림이에요."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "한파특보와 문의 120이 적힌 전광판 그림이에요."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "편의점도 한파쉼터라는 거, 알고 계셨어요? 🏪",
+    "summary": "서울시가 3월 15일까지 한파 쉼터를 운영해요\n🗺️ 서울안전누리 '한파대피소' 메뉴에서 위치를 찾아요\n🏠 한파쉼터 1,514곳, 기후동행쉼터 407곳이 있어요\n🏦 신한은행·CU·KT대리점 등이 함께해요\n🌡️ 아침 최저 -12℃ 이하가 이틀 이상 예상되면 한파주의보예요\n☎️ 궁금한 건 다산콜센터 120에 물어봐요\n가기 전에 여는지 확인해 주세요. 서울시 2026.12.21 발표 기준이에요 🙏",
+    "cta": "👉 부모님과 가족 단톡방에 공유해 주세요",
+    "hashtags": [
+      "#한파쉼터",
+      "#기후동행쉼터",
+      "#한파주의보",
+      "#겨울안전",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-27-cold-shelter-finder",
+    "mode": "immediate"
+  },
+  "editorial_category": "안전건강",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "지도 위 쉼터 표시 그림과 편의점·은행 그림을 나란히 놓은 한파쉼터 안내예요.",
+    "product_verified": false,
+    "body": "아이랑 걷다가 너무 추울 때… 가까운 편의점이 쉼터일 수도 있대요 🏪\n서울에 은행·편의점 같은 기후동행쉼터가 407곳이에요.\n위치는 서울안전누리 '한파대피소'에서 지도로 나와요.\n전화가 편한 부모님은 120으로 물어보시면 돼요.",
+    "reply": ""
+  }
+}
