@@ -58,7 +58,7 @@
   "handoff": {
     "schema": 1,
     "content_id": "2026-12-27-eunpyeong-hanok-village",
-    "mode": "scheduled"
+    "mode": "immediate"
   },
   "editorial_category": "여행",
   "long_form": false,
