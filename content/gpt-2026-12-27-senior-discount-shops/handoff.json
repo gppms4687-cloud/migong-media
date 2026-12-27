@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-27-senior-discount-shops",
+  "mode": "immediate",
+  "approved_at": "2026-12-27T18:50:49.338250+09:00",
+  "slot": "2026-12-27 01:00",
+  "source_request_sha256": "f1b57329b00f89c6f86a8eefda9c1294011dcfffdd375716744f9d4b8ad19630",
+  "topics": [
+    "부모님 커피값 할인받기",
+    "할인 가게는 이런 곳",
+    "옆 동네 가게도 할인돼요",
+    "가기 전 할인 가게 검색",
+    "계산할 때 한마디 하기"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "5dea03148f8911b00f7034a8e2cb75921ce5cf3fc356d95129fd64d199fd9d74",
+    "out/slide_02.jpg": "e7c42cd0bf5d7dc6d999b5f850a7260e00bfc7ce0dad7c98014bed604aa55c86",
+    "out/slide_03.jpg": "ce6c4085f372f2140ef24f90e860afb0c78429a47a7817056bac6a95d784eb3e",
+    "out/slide_04.jpg": "5133c7f2f70f1aa3f878f0625ad1522b41799ec59b492f1f2ac3cb9c68e4550e",
+    "out/slide_05.jpg": "be1eb186597f2945b9219409dc6850681d8bfe669af95fb0f069da5c440eecbc",
+    "out/caption.txt": "10e1f76bf26ca70a64f7f0ea70622d9a068e3e31496aeb1ec187fbf090c8b931",
+    "out/reel.mp4": "abc61962aab8069f5888e0cd56b722dcf6f68c0f6e9e7caf4f221000f5e9fc08",
+    "out/threads_01.jpg": "9f91968d982f5634af715bb805cf28511d9d2d0048ccc426b687a937b7503405",
+    "post.json": "267eea5fb6101fc333ef6a1ee03dde015ef20284567c708a2183d7e49b42cbca"
+  }
+}
