@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-28-yeongcheon-market-info",
+  "mode": "scheduled",
+  "approved_at": "2026-12-23T16:13:18.776120+09:00",
+  "slot": "2026-12-28 21:00",
+  "source_request_sha256": "addcb34a357b01d76b702c5c2a61b101bc138150c6e546514d0c2dccf7aac375",
+  "topics": [
+    "영천시장 관광안내소",
+    "영천시장 스마트 보관함",
+    "영천시장 옥바라지 우체국",
+    "영천시장 역사 이야기",
+    "영천시장 주문 도움 카드"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "d73d0fc7c08abd6041499dc588bc5306d398dff311b709317890d5c1b3706c9d",
+    "out/slide_02.jpg": "066b1e266fc811ab8e5ef4a294f719e0e38f4fa3810e654da27eea7091a152b6",
+    "out/slide_03.jpg": "d2e1e44a0861c9aeba9aced88e04c1d7b433de0d1f62f02bc70f06d527e0be69",
+    "out/slide_04.jpg": "730617d69a37dd7e17d1725f7bd88dd44034bdf65bce65b792ddee1a3e424a42",
+    "out/slide_05.jpg": "762db126b8e3d2fb718a5cfd67758ee81971e6a8088c45d0ea6321b89a281ba6",
+    "out/caption.txt": "e59b63a21b48237cff7ad6607bff0c0455de021be40210d906e61431abfc46a2",
+    "out/reel.mp4": "ceb73e917dc7b99d40bb5de7b89c65bee1c6818cd6d0652e32d6f0f391664504",
+    "out/threads_01.jpg": "e41c3f91d7809938186fb9a34298310f0b451488445e1565def42ed38a0bd5bb",
+    "post.json": "df401e480545857048a8f1e459d6d73716a84a4e374dbe92a7e262c3a8cd211a"
+  }
+}
