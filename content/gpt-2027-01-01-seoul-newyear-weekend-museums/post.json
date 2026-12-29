@@ -1,0 +1,70 @@
+{
+  "slot": "2027-01-01 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "서울공예박물관 건물과 마당의 이전 모습; 인물 가림"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "서울기록원 외관과 진입로, 이전 촬영 참고사진"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "서울시립미술관 서소문본관 정면, 이전 촬영 참고사진; 인물 가림"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "서울교육박물관 건물 정면의 이전 촬영 모습"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "서울식물원 전시온실 안의 열대식물과 유리 지붕"
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "새해 첫 주말, 실내에서 아이와 뭐 볼까요? ☁️",
+    "summary": "1월 1일 당일이 아니라 새해 첫 주말 이후 나들이를 위한 안내예요. 공예박물관, 서울기록원, 서소문본관, 서울교육박물관, 서울식물원 온실을 준비했어요. 신정 휴관 시설이 많고 체험은 예약·현장 상황에 따라 달라질 수 있어요. 사진은 이전 촬영 참고 이미지입니다. 방문 전 개관과 예매 시간을 다시 확인해 주세요.",
+    "cta": "👉 다음 나들이에 참고하도록 저장해 주세요",
+    "hashtags": [
+      "#서울나들이",
+      "#아이와가볼만한곳",
+      "#가족나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2027-01-01-seoul-newyear-weekend-museums",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "서울공예박물관과 서울기록원 외관 참고 사진을 나란히 배치한 새해 주말 실내 나들이 안내",
+    "product_verified": false,
+    "body": "새해 첫 주말, 실내에서 아이와 뭐 볼까요?\n1월 1일 당일이 아니라 새해 첫 주말 이후 나들이를 위한 안내예요. 공예박물관, 서울기록원, 서소문본관, 서울교육박물관, 서울식물원 온실을 준비했어요. 신정 휴관 시설이 많고 체험은 예약·현장 상황에 따라 달라질 수 있어요. 사진은 이전 촬영 참고 이미지입니다. 방문 전 개관과 예매 시간을 다시 확인해 주세요.\n다음 나들이에 참고해 주세요.",
+    "reply": ""
+  }
+}

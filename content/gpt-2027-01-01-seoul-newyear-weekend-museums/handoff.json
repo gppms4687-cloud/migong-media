@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2027-01-01-seoul-newyear-weekend-museums",
+  "mode": "scheduled",
+  "approved_at": "2026-12-29T10:16:37.001329+09:00",
+  "slot": "2027-01-01 21:00",
+  "source_request_sha256": "f4a28cbe6af0cb0af1cdfc7e177710bdcee29369befda3c712825a6505193232",
+  "topics": [
+    "서울공예박물관 주말 관람",
+    "서울기록원 어린이 체험",
+    "서울시립미술관 서소문본관",
+    "서울교육박물관 주말 관람",
+    "서울식물원 겨울 온실"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "5124267cae2f6e1433e1f678527461be57a9365797a84e10c5f6d7cd9c9563bf",
+    "out/slide_02.jpg": "9cedef28976851dea285369bd4df5450eafcf02f765df54166bc0f2a09cb08d5",
+    "out/slide_03.jpg": "5361cef7d7da334b0abf86ffabb3bebc8c902bb1b8f1f4edd37d65aa59ca6ea6",
+    "out/slide_04.jpg": "146504a170e750225ae657df070ee711eeb728f3a019af12360d844b12df5c51",
+    "out/slide_05.jpg": "83778055002d42a450fd77a5f42f7f52bd816b8f22a943520b3f5060b0390cbf",
+    "out/caption.txt": "02cfda79ef0ca7a59316a847cfc3ce16c28bee2d4936d9b430f3100819f69935",
+    "out/reel.mp4": "c57389c5ba98f14f1879e7afccf2782b5fb53d866b60bafdd10a9000087552a4",
+    "out/threads_01.jpg": "4ec3f5d244bfd6bed37c9e145560d6327ee4b90ff8dab18d9954eca45d08087e",
+    "post.json": "4db310ca550ebf1f9e9e0fe3fad8d64a5ab2e3bf4a2fc7953e8f577602de4503"
+  }
+}

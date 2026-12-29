@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-30-seoul-northwest-family-walks",
+  "mode": "scheduled",
+  "approved_at": "2026-12-29T10:16:36.166849+09:00",
+  "slot": "2026-12-30 21:00",
+  "source_request_sha256": "c2b0ac4205ce26e48491cbb8139daec4fac52ad2eb72b76f801b116b0129eb08",
+  "topics": [
+    "궁동근린공원 둘레길",
+    "서대문 홍제폭포 산책",
+    "월드컵 평화의공원",
+    "난지천공원 나무 산책로",
+    "문화비축기지 야외마당"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "5bed7437aa949d608b7e5762a6d4241e22d22ae7722c73e3d2b1062a7dfe7df2",
+    "out/slide_02.jpg": "55f13867c340993b60c1f81075e7d314c85f249cbfad98cfe9da7ffc2b982192",
+    "out/slide_03.jpg": "d778d8d00ba8b935cb4f2cacebe6a88a48f9f0563eb9fd47903d8aee628e2622",
+    "out/slide_04.jpg": "fa3dab58c6819052a8ca6ba7065cee397190f9156a3673e05773ccc421906973",
+    "out/slide_05.jpg": "fa61470a7c076b089577649507fc61a970ad9b2cd4802b7af3f8189226d5cf8d",
+    "out/caption.txt": "da792917b853f9acc0c7b864b2961827ec7e0cc1f361100cbe6f515da6609a70",
+    "out/reel.mp4": "cb573f5654d67bceea89265da655fba69a3602e403e85fa955065550092d2341",
+    "out/threads_01.jpg": "36ca83fc61a925a374c4071963445e7a01c11d43109a3340d904cc478052780e",
+    "post.json": "d8c05d96cac5984ba0cb740747b5acac7879692e7a3e976257031e334b603257"
+  }
+}
