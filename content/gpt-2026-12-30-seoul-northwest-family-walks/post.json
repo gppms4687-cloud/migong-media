@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-30 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "2020년 3월 궁동근린공원 정자와 데크; 사람 얼굴은 가림"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "과거 촬영 홍제폭포의 얼음과 수면; 현재 결빙 여부는 미확인"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "월드컵 평화의공원 가을 단풍과 나무들, 과거 참고사진"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "난지천공원 나무와 흙길 옛 사진"
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "문화비축기지 T6 건물과 야외마당의 실제 모습"
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "멀리 가지 않고 아이와 천천히 걸어볼까요? 🫧",
+    "summary": "서대문과 마포, 아이 컨디션에 맞춰 짧게 걸을 만한 다섯 곳이에요. 궁동근린공원, 홍제폭포, 평화의공원, 난지천공원, 문화비축기지 야외마당. 사진은 과거 촬영 참고 이미지예요. 추위·결빙 때문에 바깥 산책이 어렵다면 방문을 미루고, 실내 시설 운영은 미리 확인해 주세요.",
+    "cta": "👉 다음 나들이에 참고하도록 저장해 주세요",
+    "hashtags": [
+      "#서울나들이",
+      "#아이와가볼만한곳",
+      "#가족나들이",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-30-seoul-northwest-family-walks",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "궁동근린공원 정자와 홍제폭포의 겨울 참고 사진을 나란히 배치한 서울 서북권 나들이 안내",
+    "product_verified": false,
+    "body": "멀리 가지 않고 아이와 천천히 걸어볼까요?\n서대문과 마포, 아이 컨디션에 맞춰 짧게 걸을 만한 다섯 곳이에요. 궁동근린공원, 홍제폭포, 평화의공원, 난지천공원, 문화비축기지 야외마당. 사진은 과거 촬영 참고 이미지예요. 추위·결빙 때문에 바깥 산책이 어렵다면 방문을 미루고, 실내 시설 운영은 미리 확인해 주세요.\n다음 나들이에 참고해 주세요.",
+    "reply": ""
+  }
+}

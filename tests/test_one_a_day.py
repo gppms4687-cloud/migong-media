@@ -20,7 +20,7 @@ def started(monkeypatch):
 
 
 def plan(**change):
-    return {"category": "나들이", "photos": [dict(PHOTO) for _ in range(5)], **change}
+    return {"category": "나들이", "photos": [dict(PHOTO, source_url=f"https://example.org/photo/{i}") for i in range(5)], **change}
 
 
 def test_only_2100_outings_from_the_start_day():
@@ -46,7 +46,7 @@ def test_photos_need_a_recorded_permission(change):
 
 def test_own_photo_and_public_licence_pass():
     ok = plan()
-    ok["photos"][0] = {"own_photo": True}
+    ok["photos"][0] = {"own_photo": True, "original_sha256": "a" * 64}
     ok["photos"][1]["license"] = "공공누리 제1유형"
     E.check_one_a_day(ok, at("2026-12-28 21:00"))
 

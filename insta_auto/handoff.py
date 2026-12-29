@@ -219,6 +219,8 @@ def validate_source(src, now):
         plan = read_json(src / "editorial.json")
         if mode == "scheduled":
             editorial.check_one_a_day(plan, slot)
+        elif editorial.one_a_day(a.date().isoformat()):
+            editorial.check_photo_origins(plan)
         naver = editorial.review(plan, raw, links, slot.date())
         privacy.check_text(*(t["title"] for t in topics), *(t["alt"] for t in topics))
         privacy.check_cards(src, plan, CARDS)
@@ -486,6 +488,41 @@ def check_media(folder):
     require(not problems, "Package check failed: " + "; ".join(problems))
 
 
+def withdrawn_replacement(src, q, root, state):
+    """Allow only a new reviewed approval for the exact withdrawn, unattempted slot.
+
+    Never remove the old marker or exempt its media from duplicate checks.
+    A private resubmission that was never delivered still has no slot to release.
+    """
+    cid = q.get("resubmit_of")
+    if cid is None:
+        return None
+    require(isinstance(cid, str) and ID_RE.fullmatch(cid) and cid != q["content_id"],
+            "Invalid resubmit_of")
+    require(q.get("mode") == "scheduled", "Replacement must be scheduled")
+    old_source = src.parent / cid / REQUEST
+    regular(old_source)
+    old_q = read_json(old_source)
+    require(old_q.get("content_id") == cid and old_q.get("mode") == "scheduled"
+            and old_q.get("slot") == q["slot"], "Replacement must retain the approved slot")
+    old_dest = root / "content" / ("gpt-" + cid)
+    if not old_dest.exists():
+        return None
+    regular(old_dest / MARKER)
+    regular(old_dest / WITHDRAWN)
+    old = read_json(old_dest / MARKER)
+    require(old.get("schema") == 1 and old.get("content_id") == cid
+            and old.get("mode") == "scheduled" and old.get("slot") == q["slot"]
+            and old.get("source_request_sha256") == digest(old_source)
+            and read_json(old_dest / WITHDRAWN).get("withdrawn") is True,
+            "Prior approval must have been explicitly withdrawn")
+    require(old_dest.name not in state and not any(
+        path.name == old_dest.name + ".json"
+        for path in (root / "state").glob("*/*")
+    ), "Prior publication or attempt exists; reconcile before replacement")
+    return old_dest
+
+
 def stage(src, root=C.ROOT, now=None):
     now = now or datetime.now(C.KST)
     regular(src / REQUEST)
@@ -503,9 +540,24 @@ def stage(src, root=C.ROOT, now=None):
         previous_folders = (manifest.parent / "out" for manifest in (root / "content").glob("gpt-*/post.json")
                             if "editorial_category" in read_json(manifest))
         editorial.check_card_photos(src, previous_folders)
+        if editorial.one_a_day(post["slot"][:10]):
+            # Only compare private records for already delivered packages;
+            # a rejected, undelivered draft may legitimately be corrected.
+            previous_plans = []
+            for manifest in src.parent.glob("*/editorial.json"):
+                if manifest.parent == src:
+                    continue
+                delivered = root / "content" / ("gpt-" + manifest.parent.name) / MARKER
+                request = manifest.parent / REQUEST
+                if delivered.is_file() and request.is_file():
+                    marker = read_json(delivered)
+                    if marker.get("source_request_sha256") == digest(request):
+                        previous_plans.append(read_json(manifest))
+            editorial.check_photo_origins(read_json(src / "editorial.json"), previous_plans)
     state_file = root / "state" / "published.json"
     state = read_json(state_file) if state_file.exists() else {}
     require(dest.name not in state, "Existing publication state; hold")
+    replaced = withdrawn_replacement(src, q, root, state)
     existing_titles = set()
     new_images = {q["sha256"][n] for n in CARDS}
     new_caption = normalized((src / "caption.txt").read_text(encoding="utf-8"))
@@ -514,7 +566,7 @@ def stage(src, root=C.ROOT, now=None):
             continue
         if (other / MARKER).is_file():
             previous = read_json(other / MARKER)
-            if q["mode"] == previous.get("mode") == "scheduled":
+            if other != replaced and q["mode"] == previous.get("mode") == "scheduled":
                 require(previous.get("slot") != post["slot"], "Existing scheduled slot; do not duplicate")
             existing_titles.update(normalized(x) for x in previous.get("topics", []))
         cap = other / "out" / "caption.txt"
