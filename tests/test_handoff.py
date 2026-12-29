@@ -330,3 +330,32 @@ def test_immediate_carousel_schema3_accepts_eight_cards_without_reel(tmp_path, m
     (folder / "out" / "slide_08.jpg").write_bytes(b"tampered")
     with pytest.raises(ValueError, match="Public bundle changed"):
         H.verify(folder, now)
+
+
+def test_explicit_withdrawn_replacement_requires_same_slot_no_attempt(tmp_path):
+    src = tmp_path / "source" / "posts" / "2026-12-29-new-outing"
+    prior = src.parent / "2026-12-29-old-outing"
+    prior.mkdir(parents=True)
+    src.mkdir()
+    root = tmp_path / "media"
+    dest = root / "content" / ("gpt-" + prior.name)
+    dest.mkdir(parents=True)
+    request = {"content_id": prior.name, "mode": "scheduled", "slot": "2026-12-29 21:00"}
+    H.dump(prior / H.REQUEST, request)
+    H.dump(dest / H.MARKER, {"schema": 1, **request, "source_request_sha256": H.digest(prior / H.REQUEST)})
+    new = {**request, "content_id": src.name, "resubmit_of": prior.name}
+    with pytest.raises(ValueError, match="Missing"):
+        H.withdrawn_replacement(src, new, root, {})
+    H.dump(dest / H.WITHDRAWN, {"withdrawn": True})
+    assert H.withdrawn_replacement(src, new, root, {}) == dest
+    assert H.withdrawn_replacement(src, request, root, {}) is None
+    with pytest.raises(ValueError, match="retain"):
+        H.withdrawn_replacement(src, dict(new, slot="2026-12-30 21:00"), root, {})
+    with pytest.raises(ValueError, match="publication or attempt"):
+        H.withdrawn_replacement(src, new, root, {dest.name: {"ig_carousel": "123"}})
+    attempts = root / "state" / "handoff_attempts"
+    attempts.mkdir(parents=True)
+    H.dump(attempts / (dest.name + ".json"), {})
+    with pytest.raises(ValueError, match="publication or attempt"):
+        H.withdrawn_replacement(src, new, root, {})
+    assert (dest / H.WITHDRAWN).is_file()
