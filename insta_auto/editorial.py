@@ -3,7 +3,7 @@ import json
 import re
 import subprocess
 from datetime import date, timedelta
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, unquote
 
 from PIL import Image, ImageChops, ImageOps, ImageStat
 
@@ -57,6 +57,62 @@ def check_photo_policy(plan):
         need(photo.get("people_allowed") is not True, "상품 사진의 식별 가능한 인물은 가려야 합니다")
 
 
+def photo_origin_keys(photo):
+    """Identity of the actual original, not the finished card or edited crop.
+
+    Prefer the direct image URL over a landing page. Ignore query/fragment
+    variants (crop, tracking and signed URLs). Wikimedia thumbnail and file
+    URLs reduce to the same file name. A recorded raw original hash catches
+    mirrors and locally cropped copies when the producer preserves provenance.
+    """
+    need(isinstance(photo, dict), "사진 원본 기록 확인")
+    keys = set()
+    source = photo.get("image_url") or photo.get("source_url")
+    if source:
+        u = urlsplit(str(source))
+        need(u.scheme == "https" and u.hostname, "사진 원본 URL 확인")
+        path = unquote(u.path).rstrip("/")
+        host = u.hostname.lower()
+        if host in ("commons.wikimedia.org", "upload.wikimedia.org"):
+            parts = path.split("/")
+            if "File:" in path:
+                path = path.split("File:", 1)[1]
+                host = "wikimedia-file"
+            elif "commons" in parts and len(parts) >= 2:
+                path = parts[-2] if "thumb" in parts else parts[-1]
+                host = "wikimedia-file"
+        keys.add(("url", host + "/" + path.lstrip("/").replace(" ", "_")))
+    raw = photo.get("original_sha256")
+    if raw is not None:
+        need(isinstance(raw, str) and re.fullmatch(r"[a-fA-F0-9]{64}", raw), "사진 원본 SHA-256 확인")
+        keys.add(("sha256", raw.lower()))
+    return keys
+
+
+def check_photo_origins(plan, previous_plans=()):
+    """Reject repeated original photos even if crops/final JPEGs differ."""
+    photos = plan.get("photos")
+    need(isinstance(photos, list) and len(photos) == 5, "사진 기록 5건 필요")
+    seen = {}
+    for i, photo in enumerate(photos, 1):
+        keys = photo_origin_keys(photo)
+        need(keys, f"사진 {i}: 원본 URL 또는 촬영 원본 SHA-256 필요")
+        need(photo.get("own_photo") is not True or any(k[0] == "sha256" for k in keys),
+             f"사진 {i}: 본인 촬영 원본 SHA-256 필요")
+        for key in keys:
+            need(key not in seen, f"원본 사진 중복: 카드 {seen.get(key)}, {i}. 서로 다른 원본을 선택하세요.")
+            seen[key] = i
+    for prior in previous_plans:
+        for photo in prior.get("photos") or []:
+            # Old records need not be complete. Never exempt a current match.
+            try:
+                keys = photo_origin_keys(photo)
+            except (ValueError, TypeError):
+                continue
+            for key in keys:
+                need(key not in seen, f"이전 승인 원본 사진 재사용: 카드 {seen.get(key)}. 새 사진을 선택하세요.")
+
+
 def check_one_a_day(plan, slot):
     """Trial rules for scheduled bundles: hour, topic and a recorded permission for every photo."""
     if not one_a_day(slot.date().isoformat()):
@@ -73,6 +129,7 @@ def check_one_a_day(plan, slot):
         need(source.scheme == "https" and source.hostname and licence and photo.get("commercial_use") is True
              and not re.search(r"\b(NC|ND)\b|제\s*[234]\s*유형", licence, re.I),
              f"사진 {i}: 상업적 이용과 편집이 허락된 사진인지 확인하세요")
+    check_photo_origins(plan)
 
 
 def review(plan, caption, links, day):

@@ -14,6 +14,10 @@ on:
       - 'tests/test_own*.py'
       - 'tests/test_privacy.py'
       - 'tests/test_handoff.py'
+      - 'tests/test_photo_origins.py'
+      - 'tests/test_check_publication.py'
+      - 'tests/test_one_a_day.py'
+      - 'tools/check_publication.py'
       - 'tests/test_publish_retry.py'
       - 'tests/test_reel_only.py'
       - 'tests/test_delete_target.py'
@@ -36,6 +40,10 @@ on:
       - 'tests/test_own*.py'
       - 'tests/test_privacy.py'
       - 'tests/test_handoff.py'
+      - 'tests/test_photo_origins.py'
+      - 'tests/test_check_publication.py'
+      - 'tests/test_one_a_day.py'
+      - 'tools/check_publication.py'
       - 'tests/test_publish_retry.py'
       - 'tests/test_reel_only.py'
       - 'tests/test_delete_target.py'
@@ -66,4 +74,4 @@ jobs:
           python-version: '3.12'
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-nanum
       - run: pip install -r requirements.txt pytest
-      - run: python -m pytest -q tests/test_handoff.py tests/test_missed.py tests/test_delete_target.py tests/test_publish_retry.py tests/test_reel_only.py tests/test_privacy.py tests/test_own_schedule.py tests/test_ownmedia.py tests/test_own_studio.py tests/test_own_handoff.py
+      - run: python -m pytest -q tests/test_handoff.py tests/test_missed.py tests/test_delete_target.py tests/test_publish_retry.py tests/test_reel_only.py tests/test_privacy.py tests/test_own_schedule.py tests/test_ownmedia.py tests/test_own_studio.py tests/test_own_handoff.py tests/test_photo_origins.py tests/test_check_publication.py tests/test_one_a_day.py

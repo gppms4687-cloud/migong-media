@@ -219,6 +219,8 @@ def validate_source(src, now):
         plan = read_json(src / "editorial.json")
         if mode == "scheduled":
             editorial.check_one_a_day(plan, slot)
+        elif editorial.one_a_day(a.date().isoformat()):
+            editorial.check_photo_origins(plan)
         naver = editorial.review(plan, raw, links, slot.date())
         privacy.check_text(*(t["title"] for t in topics), *(t["alt"] for t in topics))
         privacy.check_cards(src, plan, CARDS)
@@ -503,6 +505,20 @@ def stage(src, root=C.ROOT, now=None):
         previous_folders = (manifest.parent / "out" for manifest in (root / "content").glob("gpt-*/post.json")
                             if "editorial_category" in read_json(manifest))
         editorial.check_card_photos(src, previous_folders)
+        if editorial.one_a_day(post["slot"][:10]):
+            # Only compare private records for already delivered packages;
+            # a rejected, undelivered draft may legitimately be corrected.
+            previous_plans = []
+            for manifest in src.parent.glob("*/editorial.json"):
+                if manifest.parent == src:
+                    continue
+                delivered = root / "content" / ("gpt-" + manifest.parent.name) / MARKER
+                request = manifest.parent / REQUEST
+                if delivered.is_file() and request.is_file():
+                    marker = read_json(delivered)
+                    if marker.get("source_request_sha256") == digest(request):
+                        previous_plans.append(read_json(manifest))
+            editorial.check_photo_origins(read_json(src / "editorial.json"), previous_plans)
     state_file = root / "state" / "published.json"
     state = read_json(state_file) if state_file.exists() else {}
     require(dest.name not in state, "Existing publication state; hold")
