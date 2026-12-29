@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-29-five-hangang-walks-square",
+  "mode": "scheduled",
+  "approved_at": "2026-12-29T10:10:25.684298+09:00",
+  "slot": "2026-12-29 21:00",
+  "source_request_sha256": "176ecacae37ad8dda559da6bde916902bcf359f14c041f1f3fbeb3ee7ce8c8b4",
+  "topics": [
+    "난지한강공원 산책 출발점",
+    "잠원한강공원 산책 출발점",
+    "망원한강공원 산책 출발점",
+    "반포한강공원 산책 출발점",
+    "뚝섬한강공원 산책 출발점"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "91a86e62c55fb396d83ac262a8efbecdbfb3b65247007c3e8fa09cc81de31f33",
+    "out/slide_02.jpg": "01bd912620e81b1c5bd52bccb7e58248448a793f1ede2bd5536202123cad142a",
+    "out/slide_03.jpg": "c9083b58ffbe49f9f85e3cff5ce2f29b9efc5e3e843a2026caf0c49519fecf7b",
+    "out/slide_04.jpg": "29180693725903cbd4ab5a2be27d47ca31e7926fed44eca7a90c9ed825bc51d8",
+    "out/slide_05.jpg": "7190be7dbc06737d572ff1ec3e13e73573f0305f027fc997a5a2a37575c533aa",
+    "out/caption.txt": "ea87f807d0412565918a51f2e6dd9e510d3b06c5530cc6b7aded4c144214ef89",
+    "out/reel.mp4": "782747a8f960d6c224fdeb8f1b98028588180f5eb5fbbe148cb51e5089ae4dbd",
+    "out/threads_01.jpg": "de8df2fa0cc5e072d21153e82704acacb10bbb7b5dd363e59da6ef2d0fb8424a",
+    "post.json": "74eaac6c698cdc1e793d35d01632fedc90a7973474079d7c70e1f758331dc0fc"
+  }
+}

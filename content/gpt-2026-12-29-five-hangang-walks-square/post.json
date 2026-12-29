@@ -1,0 +1,70 @@
+{
+  "slot": "2026-12-29 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "carousel",
+  "slides": [
+    {
+      "type": "prebuilt",
+      "image": "out/slide_01.jpg",
+      "alt": "누런 잔디밭과 자전거, 멀리 다리가 보이는 난지한강공원."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_02.jpg",
+      "alt": "강과 아파트 사이 잠원한강공원의 산책길과 강가 시설을 위에서 본 모습."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_03.jpg",
+      "alt": "망원한강공원의 강변 광장과 둥글게 이어지는 길을 위에서 본 모습."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_04.jpg",
+      "alt": "강가에 초록빛 길이 이어지고 수상 건물이 보이는 반포한강공원."
+    },
+    {
+      "type": "prebuilt",
+      "image": "out/slide_05.jpg",
+      "alt": "도로 옆 뚝섬한강공원의 길쭉한 녹지와 강을 가로지르는 다리."
+    }
+  ],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": false
+  },
+  "caption": {
+    "hook": "아이와 한강, 어디서 내릴까요? ☁️",
+    "summary": "서울 한강공원 다섯 곳에서 아이와 짧게 걸을 때 출발하기 좋은 곳을 골랐어요. 안내센터를 찾기 쉬운 난지와 뚝섬, 트랙구장이 가까운 잠원, 서울함공원 옆 망원, 반포대교 남단의 반포예요. 일반 산책과 달리 주차는 유료예요. 사진은 2020년 기록으로 지금 풍경과 다를 수 있어요.",
+    "cta": "👉 주말 산책 전에 저장해 두세요.",
+    "hashtags": [
+      "#한강공원",
+      "#아이와서울",
+      "#가족산책",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 1,
+    "content_id": "2026-12-29-five-hangang-walks-square",
+    "mode": "scheduled"
+  },
+  "editorial_category": "나들이",
+  "long_form": false,
+  "threads_companion": {
+    "alt": "위쪽은 뚝섬한강공원과 청담대교의 전경이고, 아래쪽은 같은 사진 속 강변길과 시설을 확대한 모습이에요. 서울연구원이 2020년에 촬영했어요.",
+    "product_verified": false,
+    "body": "한강 나가는데 차를 꼭 가져가야 할까요?\n뚝섬한강공원은 7호선 자양역 2·3번 출구에서 걸어서 약 1분이에요.\n아이랑 잠깐 강바람 쐴 날엔 지하철도 괜찮겠어요 🌿",
+    "reply": ""
+  }
+}
