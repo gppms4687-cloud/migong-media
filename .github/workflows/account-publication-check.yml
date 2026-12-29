@@ -1,0 +1,45 @@
+name: Verify Instagram and Threads publication (read only)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/account-publication-check.yml'
+      - 'tools/check_publication.py'
+  workflow_dispatch:
+    inputs:
+      content_id:
+        description: Exact published ledger key; empty checks most recent receipt
+        required: false
+        type: string
+  workflow_run:
+    workflows: [scheduled-publish]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: account-publication-check
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Official GET only - no posting or token output
+        env:
+          LIVE_PUBLISH: ${{ vars.LIVE_PUBLISH || 'no' }}
+          IG_LOGIN_TYPE: ${{ vars.IG_LOGIN_TYPE || 'instagram' }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          VERIFY_CONTENT_ID: ${{ inputs.content_id }}
+        run: python -m tools.check_publication

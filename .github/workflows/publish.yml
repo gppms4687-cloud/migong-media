@@ -72,7 +72,12 @@ jobs:
           git config user.name "insta-auto-bot"
           git config user.email "insta-auto-bot@users.noreply.github.com"
           LIVE_ARG=()
-          if [ "$LIVE_PUBLISH" = "yes" ]; then LIVE_ARG=(--live); fi
+          if [ "$LIVE_PUBLISH" = "yes" ]; then
+            LIVE_ARG=(--live)
+          elif [[ -z "$DELETE_MEDIA_ID$DELETE_TARGET$DELETE_PERMALINK" ]]; then
+            echo "::error::LIVE_PUBLISH is not yes; no real publication attempted." >&2
+            exit 1
+          fi
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then
             python -m insta_auto.handoff changes "$BEFORE" "$AFTER" "${LIVE_ARG[@]}"
           elif [[ -n "$DELETE_MEDIA_ID$DELETE_TARGET$DELETE_PERMALINK" ]]; then
