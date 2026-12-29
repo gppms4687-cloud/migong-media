@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "content_id": "2026-12-28-yeongcheon-market-info",
-  "mode": "scheduled",
-  "approved_at": "2026-12-23T16:13:18.776120+09:00",
-  "slot": "2026-12-28 21:00",
+  "mode": "immediate",
+  "approved_at": "2026-12-29T09:20:00+09:00",
+  "slot": "2026-12-29 11:00",
   "source_request_sha256": "e88c8170cd7d598b61aecf68602e93a35746f437ac7c4d303c92cfffa8f22bd7",
   "topics": [
     "영천시장 관광안내소",
@@ -19,8 +19,8 @@
     "out/slide_04.jpg": "7d4221c08d88bd354ef53df681a70ca69be2250f0042f47c8c1e4fa005006ed2",
     "out/slide_05.jpg": "bdc9ec01ec27bd2253b8693e92367073438faaff4b3ecd136fc2202d4c7a464e",
     "out/caption.txt": "e59b63a21b48237cff7ad6607bff0c0455de021be40210d906e61431abfc46a2",
-    "out/reel.mp4": "32a0f071528a217314ef866b05af4b9fb5668597610701d9ba0f4a8292b96b75",
+    "out/reel.mp4": "cae3c0586bb43cc65b603eb4a684b804dd2b6be2434c0bc19cc4ce28f03a02c3",
     "out/threads_01.jpg": "5614777adb8696b80e79895cb3d0bec92b6c3ff104369294905f67765df2a3e4",
-    "post.json": "3b0d0a150e8c45bc7a38ea50d6551ca349bc31952534b68ca2ce0523f61c9ada"
+    "post.json": "b756391b6087f875cbfbf5a7c9155dd0ec41eb14fca1019b4c3ef03adbb40146"
   }
 }
