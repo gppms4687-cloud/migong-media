@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "content_id": "2026-12-31-suwon-hwaseong-family-walks-v2",
+  "mode": "scheduled",
+  "approved_at": "2026-12-30T09:12:31.069051+09:00",
+  "slot": "2026-12-31 21:00",
+  "source_request_sha256": "72d4d7d7ab63bda086b6d60c8f8b43d2fb1c46ea3157f2c0738de1f36fe9af37",
+  "topics": [
+    "화서문 옆 성곽길",
+    "장안문",
+    "방화수류정",
+    "연무대(동장대)",
+    "팔달문"
+  ],
+  "sha256": {
+    "out/slide_01.jpg": "b3e11d2eec7f84598b106d530c0a03c8a5038a565169dfde22e9fc1864fcf7c4",
+    "out/slide_02.jpg": "178e8798b733c08ff738800436444768ab566a796ab3b260e226a1b2caff4523",
+    "out/slide_03.jpg": "4903bc8b0b4b02150bfcaf15ccddb5e48dd2f0581eeb1344585184818e750d45",
+    "out/slide_04.jpg": "5e272e0e63410a73de73230343a29f53d7478f793f42e0d2d8b9ec44658cbaba",
+    "out/slide_05.jpg": "802aac3bc2a867bf0ae6228d36835423d910e5bd976c503f25229eb8aaa5fcf2",
+    "out/caption.txt": "cadd795db2b7c5a91017ed1a792ae19813b46f94cb2be4a41fe724bd61ee47d2",
+    "out/reel.mp4": "211ff2b1f24fe56bcdd39c8659656078a5a400d85f053d5104eb94d553d06e31",
+    "out/threads_01.jpg": "cb842c5a5927c0ccd06d100cc441913bc84403f3e065a74b47b34e537134f4cf",
+    "post.json": "e96de8017cb93317acb8cfb8fd4791cb27b2736bbee9d70752bf6c53de585de0"
+  }
+}
