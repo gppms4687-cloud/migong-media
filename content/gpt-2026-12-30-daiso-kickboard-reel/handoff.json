@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "content_id": "2026-12-30-daiso-kickboard-reel",
+  "format": "reel",
+  "mode": "scheduled",
+  "approved_at": "2026-12-30T21:57:00+09:00",
+  "slot": "2026-12-30 21:00",
+  "source_request_sha256": "023b027ffb937d26b6fabb8d3b59b397a2d90a29521c13e57bf0d00dd2921af4",
+  "topics": [
+    "다이소 킥보드 눈바람 외출"
+  ],
+  "sha256": {
+    "out/reel.mp4": "b709295e299ac46783cbc1ed71642e95b4fe33ce1f7847deb0d1ad2d15928346",
+    "out/caption.txt": "17049974ce6369fa13136fc68caadb99b05cf0e23082927dc16f9e58afbd08b3",
+    "out/threads_01.jpg": "77fd595ef8d73fd75f6c2ac47a2f92d312fa948bb6ab77c1b012a915bbdc3fd8",
+    "post.json": "b0b01f79a54b0f025e0007c12a7beb9e9bef619d53b0bccb2fbad29af16f6949"
+  }
+}
