@@ -29,8 +29,8 @@ def upload_slots_for(day):
     return UPLOAD_SLOTS_KST if day >= SEVEN_SLOT_START else PREVIOUS_UPLOAD_SLOTS_KST
 
 
-# 직접 찍은 것만 올리는 새 방식(2026-12-23 공주 결정). 시작 월요일 날짜를 넣기 전에는 꺼져 있다.
-OWN_FOOTAGE_START: str | None = None
+# 직접 찍은 것만 올리는 새 방식(2026-12-23 공주 결정). 2026-12-30 승인으로 2027-01-02부터 켠다.
+OWN_FOOTAGE_START: str | None = "2027-01-02"
 OWN_SLOT_KST = "21:00"
 # 요일(월=0) → (형식, 분야). 일요일은 쉰다.
 WEEK = {0: ("reel", "home"), 1: ("carousel", "home"), 2: ("reel", "outing"),

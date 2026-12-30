@@ -8,8 +8,13 @@ from insta_auto import config as C, handoff as H, pipeline as P
 START = "2026-12-28"
 
 
-def test_dormant_by_default():
-    assert C.OWN_FOOTAGE_START is None and not C.own_started("2027-01-04")
+def test_dormant_when_start_date_is_unset(monkeypatch):
+    monkeypatch.setattr(C, "OWN_FOOTAGE_START", None)
+    assert not C.own_started("2027-01-04")
+
+
+def test_configured_start_day():
+    assert C.OWN_FOOTAGE_START == "2027-01-02" and not C.own_started("2027-01-01") and C.own_started("2027-01-02")
 
 
 def test_started_from_the_start_day(monkeypatch):

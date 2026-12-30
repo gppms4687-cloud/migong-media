@@ -1,0 +1,44 @@
+{
+  "slot": "2027-01-02 21:00",
+  "approved": true,
+  "ai_generated": false,
+  "feed_format": "reel_only",
+  "pillar": "outing",
+  "slides": [],
+  "reel": {
+    "enabled": true,
+    "prebuilt": true,
+    "as": "reels",
+    "share_to_feed": true
+  },
+  "caption": {
+    "hook": "눈바람 쌩쌩 부는 밤, 32개월 아기가 킥보드 타고 다이소 간다며 나섰어요 🛴❄️",
+    "summary": "눈 맞으면서도 계단은 스스로 척척, 다이소에서는 장난감 진열대부터 꽃 코너까지 야무지게 구경! 😆\n\"이렇게 눈이 오는데 꼭 킥보드를 타야 돼?\" 하는데도 신난 표정은 숨길 수 없었습니다.",
+    "cta": "👉 눈 오는 날 저녁의 소소한 산책 기록. 저장해 두고 눈 그친 날 아이와 함께 걸어보세요 🌨️",
+    "hashtags": [
+      "#다이소",
+      "#32개월아기",
+      "#겨울외출",
+      "#킥보드",
+      "#미공맘온더로드"
+    ]
+  },
+  "threads": {
+    "enabled": false
+  },
+  "coupang": {
+    "enabled": false,
+    "items": []
+  },
+  "handoff": {
+    "schema": 2,
+    "content_id": "2027-01-02-daiso-kickboard-reel",
+    "mode": "scheduled"
+  },
+  "threads_companion": {
+    "alt": "다이소 꽃 코너에서 분홍 귀달이 털모자와 크림색 패딩, 분홍 딸기 무늬 털부츠를 신은 32개월 아기가 꽃 바구니와 화분 사이를 뒷모습으로 걸어가고 있어요. 얼굴은 보이지 않아요.",
+    "product_verified": false,
+    "body": "눈바람 쌩쌩 부는 밤, 32개월 아기가 킥보드 타고 다이소 간다며 나섰어요 🛴❄️\n계단은 스스로 척척 올라가고, 다이소에서는 캐릭터 진열대부터 꽃 코너까지 야무지게 구경했어요 😆\n\"이렇게 눈이 오는데 꼭 킥보드를 타야 돼?\" 하는데도 신난 표정은 숨길 수 없었답니다 🌨️\n\n#다이소 #32개월아기 #겨울외출 #킥보드 #미공맘온더로드",
+    "reply": ""
+  }
+}
