@@ -117,7 +117,8 @@ def reel(post, folder, target):
         if long:
             scenes.append((i,s["tip"],s))
     scenes.append((6,post["caption"]["cta"].replace("👉","").strip(),slides[-1]))
-    seconds = 4 if long else 3
+    short = post["editorial"].get("short_form") is True and not long
+    seconds = 2 if short else (4 if long else 3)
     base = ["ffmpeg","-nostdin","-v","error","-y","-filter_complex_threads","2"]
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -144,7 +145,8 @@ def reel(post, folder, target):
                 src = ["-i",str(folder/s["image"])]
                 motion = ("scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,"
                           f"zoompan=z='1+0.14*on/{frames}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={frames}:s=1080x1920:fps=30")
-            graph = "[0:v]"+motion+"[bg];[bg][1:v]overlay=x='-min(1,max(0,1-t/0.48))*980':y=0:format=auto,format=yuv420p"
+            overlay_x = "0" if short else "-min(1,max(0,1-t/0.48))*980"
+            graph = "[0:v]"+motion+f"[bg];[bg][1:v]overlay=x='{overlay_x}':y=0:format=auto,format=yuv420p"
             subprocess.run(base+src+["-i",str(root/"layer.png"),"-filter_complex",graph,
                 "-an","-frames:v",str(frames),"-c:v","libx264","-threads","3","-preset","veryfast",
                 "-crf","21","-map_metadata","-1",str(root/f"{n}.mp4")],check=True)

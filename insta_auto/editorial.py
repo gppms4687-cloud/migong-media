@@ -21,6 +21,25 @@ ONE_A_DAY_START = "2026-12-28"
 ONE_A_DAY_SLOT = "21:00"
 ONE_A_DAY_CATEGORY = "나들이"
 
+# 2026-12-30 owner-approved growth trial. Existing unmarked approvals retain legacy rules.
+GROWTH_START = "2026-12-30"
+GROWTH_SLOTS = {"01:00": "reel", "04:00": "reel", "08:00": "carousel",
+                "11:00": "reel", "14:00": "reel", "17:00": "carousel", "21:00": "reel"}
+
+
+def growth_format_for(slot):
+    value = slot if isinstance(slot, str) else slot.strftime("%Y-%m-%d %H:%M")
+    return GROWTH_SLOTS.get(value[11:]) if value[:10] >= GROWTH_START else None
+
+
+def check_growth(plan, slot, fmt):
+    need(fmt in ("reel", "carousel") and fmt == growth_format_for(slot), "Growth slot/format mismatch")
+    # Retain the original outing/photo-safety gate; only relax the hour for new approvals.
+    check_one_a_day(plan, slot.replace(hour=21, minute=0))
+    need(type(plan.get("short_form", False)) is bool and
+         (not plan.get("short_form") or (fmt == "reel" and not plan.get("long_form"))),
+         "Short-format experiment is for reels only")
+
 
 def one_a_day(day):
     return ONE_A_DAY_START is not None and day >= ONE_A_DAY_START
@@ -154,7 +173,7 @@ def review_caption(caption):
     need(3 <= len(set(lines[-1].split())) <= 5 and
          all(re.fullmatch(r"#[\w]+", t) for t in lines[-1].split()), "태그 확인")
     need(not re.search(r"https?://|www\.|(?:^|\n)\s*(자료|출처|이미지|확인일)\s*[·:：]", caption), "공개 캡션 확인")
-    need(sum(k in lines[-2] for k in ("저장", "공유", "프로필", "보내")) == 1, "행동 유도 한 가지만")
+    need(sum(k in lines[-2] for k in ("저장", "공유", "프로필", "보내", "팔로우")) == 1, "행동 유도 한 가지만")
     return lines
 
 
@@ -241,12 +260,12 @@ def check_motion(video):
     need(sum(n > 30 for n in changes) >= 3, "첫 2초 움직임 부족")
 
 
-def audit(folder, long_form=False):
+def audit(folder, long_form=False, short_form=False):
     for i in range(1, 6):
         with Image.open(folder / f"slide_{i:02}.jpg") as im:
             need(im.format == "JPEG" and im.size == (1080, 1350), "4:5 카드 필요")
     video = folder / "reel.mp4"
     seconds = reel_seconds(video)
-    lo, hi = (45, 60) if long_form else (20, 30)
+    lo, hi = (10, 18) if short_form else ((45, 60) if long_form else (20, 30))
     need(lo - .05 <= seconds <= hi + .05, "릴스 길이 확인")
     check_motion(video)

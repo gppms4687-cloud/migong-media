@@ -48,8 +48,10 @@ def get_account(base, token, uid, platform, login="instagram"):
                 {"fields": "id,permalink,timestamp,media_type" + (",media_product_type" if ig else ""), "limit": 25})
 
 
-def verify_receipts(row, platform, recent):
+def verify_receipts(row, platform, recent, growth_format=None):
     keys = ("ig_carousel", "ig_reel") if platform == "Instagram" else ("threads",)
+    if platform == "Instagram" and growth_format in {"reel", "carousel"}:
+        keys = ("ig_reel",) if growth_format == "reel" else ("ig_carousel",)
     records = {str(x.get("id")): x for x in recent.get("data", []) if isinstance(x, dict)}
     ok = True
     for key in keys:
@@ -82,6 +84,10 @@ def main():
     if not target:
         target = next((name for name in reversed(state) if any(state[name].get(k) for k in ("ig_carousel", "ig_reel", "threads"))), "")
     row = state.get(target, {})
+    growth_format = None
+    manifest = ROOT / "content" / target / "handoff.json"
+    if manifest.is_file():
+        growth_format = json.loads(manifest.read_text()).get("growth_format")
     print(f"Ledger target: {target or 'none'}; LIVE_PUBLISH={'yes' if s.live_publish else 'not yes'}")
     failed = 0
     for platform, base, token, uid in (
@@ -89,7 +95,7 @@ def main():
         ("Threads", s.threads_base, s.threads_token, s.threads_user_id),
     ):
         try:
-            failed += not verify_receipts(row, platform, get_account(base, token, uid, platform, s.ig_login_type))
+            failed += not verify_receipts(row, platform, get_account(base, token, uid, platform, s.ig_login_type), growth_format)
         except Exception as exc:
             print(f"{platform}: UNVERIFIED ({exc if isinstance(exc, RuntimeError) else type(exc).__name__})")
             failed += 1

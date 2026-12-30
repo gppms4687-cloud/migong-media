@@ -85,6 +85,10 @@ def skip_reason(record):
         return "old format after start"
     if record.get("schema") == 2 and not C.own_started(record["slot"][:10]):
         return "own-footage schedule not started"
+    if record.get("schema") == 1 and record.get("growth_format") is not None:
+        if record.get("mode") != "scheduled" or record["growth_format"] != editorial.growth_format_for(record["slot"]):
+            return "invalid growth slot/format"
+        return None
     if (record.get("schema") == 1 and record.get("mode") == "scheduled" and editorial.one_a_day(record["slot"][:10])
             and record["slot"][11:] != editorial.ONE_A_DAY_SLOT):
         return "outside the one-a-day schedule"
@@ -98,6 +102,8 @@ def required_ids(post):
         return ("ig_reel",) if post["feed_format"] == "reel_only" else ("ig_carousel",)
     if schema == IMMEDIATE_CAROUSEL_SCHEMA:
         return ("ig_carousel",)
+    if schema == 1 and post.get("growth_format") in {"reel", "carousel"}:
+        return ("ig_reel",) if post["growth_format"] == "reel" else ("ig_carousel",)
     return ("ig_carousel", "ig_reel")
 
 
@@ -206,6 +212,10 @@ def validate_source(src, now):
     slot = pipeline.slot_time({"slot": slot_text})
     require(slot.strftime("%H:%M") in C.upload_slots_for(slot.date().isoformat()), "Use an Instagram publication slot")
     check_window(mode, a, slot, now)
+    growth_format = q.get("growth_format")
+    if growth_format is not None:
+        require(v3 and mode == "scheduled" and growth_format in {"reel", "carousel"}
+                and growth_format == editorial.growth_format_for(slot), "Invalid growth format or slot")
     require(not old_format_closed({"schema": 1, "slot": slot_text}), "Old format is closed; use an own-footage bundle")
     links = q.get("affiliate_links", [])
     require(isinstance(links, list) and all(isinstance(x, str) and
@@ -218,7 +228,10 @@ def validate_source(src, now):
     if v3:
         plan = read_json(src / "editorial.json")
         if mode == "scheduled":
-            editorial.check_one_a_day(plan, slot)
+            if growth_format:
+                editorial.check_growth(plan, slot, growth_format)
+            else:
+                editorial.check_one_a_day(plan, slot)
         elif editorial.one_a_day(a.date().isoformat()):
             editorial.check_photo_origins(plan)
         naver = editorial.review(plan, raw, links, slot.date())
@@ -241,6 +254,11 @@ def validate_source(src, now):
         "coupang": {"enabled": bool(links), "items": [{"link": x} for x in links]},
         "handoff": {"schema": 1, "content_id": cid, "mode": mode}
     }
+    if growth_format:
+        p["growth_format"] = growth_format
+        p["feed_format"] = "reel_only" if growth_format == "reel" else "carousel"
+        p["reel"]["enabled"] = growth_format == "reel"
+        p["short_form"] = growth_format == "reel" and plan.get("short_form") is True
     if v3:
         p["editorial_category"] = plan["category"]
         p["long_form"] = bool(plan.get("long_form"))
@@ -483,7 +501,10 @@ def check_media(folder):
             (streams[0].get("width"), streams[0].get("height")) == (1080, 1920), "Reel must be H.264, 1080x1920")
     post = pipeline.load_post(folder)
     if "editorial_category" in post:
-        editorial.audit(out, post["long_form"])
+        if post.get("growth_format") == "reel" and post.get("short_form") is True:
+            editorial.audit(out, post["long_form"], short_form=True)
+        else:
+            editorial.audit(out, post["long_form"])
     problems = pipeline.check(folder)
     require(not problems, "Package check failed: " + "; ".join(problems))
 
@@ -590,7 +611,8 @@ def stage(src, root=C.ROOT, now=None):
             "schema": 1, "content_id": q["content_id"], "mode": q["mode"],
             "approved_at": q["approved_at"], "slot": post["slot"],
             "source_request_sha256": digest(src / REQUEST),
-            "topics": [t["title"] for t in q["topics"]], "sha256": files
+            "topics": [t["title"] for t in q["topics"]], "sha256": files,
+            **({"growth_format": q["growth_format"]} if q.get("growth_format") else {})
         })
         temp.rename(dest)
     return True
@@ -674,9 +696,14 @@ def verify(folder, now, check_expiry=True):
         regular(folder / n)
         require(digest(folder / n) == value, f"Public bundle changed: {n}")
     p = pipeline.load_post(folder)
+    growth_format = m.get("growth_format")
+    require(growth_format == p.get("growth_format"), "Growth manifest mismatch")
+    if growth_format is not None:
+        require(growth_format in {"reel", "carousel"} and m["mode"] == "scheduled"
+                and growth_format == editorial.growth_format_for(m["slot"]), "Invalid growth format or slot")
     require(p.get("approved") is True and p.get("handoff") == {"schema": 1, "content_id": cid, "mode": m["mode"]}
-            and p.get("threads") == {"enabled": False} and p.get("feed_format") == "carousel"
-            and p.get("reel") == {"enabled": True, "prebuilt": True, "as": "reels", "share_to_feed": False}
+            and p.get("threads") == {"enabled": False} and p.get("feed_format") == ("reel_only" if growth_format == "reel" else "carousel")
+            and p.get("reel") == {"enabled": growth_format != "carousel", "prebuilt": True, "as": "reels", "share_to_feed": False}
             and not p.get("story", {}).get("enabled") and p["slot"] == m["slot"], "Unsafe or inconsistent publication settings")
     require(("threads_companion" in p) == (THREAD_IMAGE in assets), "Threads manifest mismatch")
     if "threads_companion" in p:
@@ -832,7 +859,7 @@ def publish(folder, live, now, allow_scheduled=False, *, allow_reel_recovery=Fal
     check_window(marker["mode"], parse_time(marker["approved_at"]), pipeline.slot_time(post), now)
     if marker["mode"] == "scheduled":
         require(allow_scheduled and pipeline.slot_time(post) <= now, "Scheduled post not due")
-    recover = marker.get("schema") == 1 and allow_reel_recovery and bool(done.get("ig_carousel")) and not done.get("ig_reel")
+    recover = marker.get("schema") == 1 and not marker.get("growth_format") and allow_reel_recovery and bool(done.get("ig_carousel")) and not done.get("ig_reel")
     require(not any(done.values()) or recover, "Partial or ambiguous prior publication; reconcile manually")
     if not live:
         print(f"{folder.name}: validated; no API call, no journal")
@@ -956,7 +983,7 @@ def main(argv=None):
     if (args.cmd == "due" and os.environ.get("GITHUB_EVENT_NAME") == "schedule"
             and now.date().isoformat() >= C.SEVEN_SLOT_START and due_count == 0
             and not C.own_started(now.date().isoformat())
-            and (not editorial.one_a_day(now.date().isoformat()) or now.hour >= int(editorial.ONE_A_DAY_SLOT[:2]))):
+            and (now.date().isoformat() >= editorial.GROWTH_START or not editorial.one_a_day(now.date().isoformat()) or now.hour >= int(editorial.ONE_A_DAY_SLOT[:2]))):
         print("No received approval in the current publication window; check the source bridge.")
         return 1
     return int(bool(failed))
