@@ -470,9 +470,13 @@ def verify_own(folder, m, now, check_expiry):
         regular(folder / name)
         require(digest(folder / name) == value, f"Public bundle changed: {name}")
     p = pipeline.load_post(folder)
+    # Owner-shot reels go on the grid by default; the owner may direct a
+    # single bundle off the grid (share_to_feed False) before its slot.
+    reel_ok = (p.get("reel") in (OWN_REEL, {**OWN_REEL, "share_to_feed": False})
+               if fmt == "reel" else p.get("reel") == {"enabled": False})
     require(p.get("approved") is True and p.get("handoff") == {"schema": 2, "content_id": cid, "mode": "scheduled"}
             and p.get("threads") == {"enabled": False} and p.get("feed_format") == OWN_FORMATS[fmt]
-            and p.get("reel") == (OWN_REEL if fmt == "reel" else {"enabled": False})
+            and reel_ok
             and not p.get("story", {}).get("enabled") and p["slot"] == m["slot"],
             "Unsafe or inconsistent publication settings")
     check_companion(p["threads_companion"], folder / "out" / THREAD_IMAGE,

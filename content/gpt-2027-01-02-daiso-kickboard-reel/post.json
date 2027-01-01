@@ -9,7 +9,7 @@
     "enabled": true,
     "prebuilt": true,
     "as": "reels",
-    "share_to_feed": true
+    "share_to_feed": false
   },
   "caption": {
     "hook": "눈바람 쌩쌩 부는 밤, 32개월 아기가 킥보드 타고 다이소 간다며 나섰어요 🛴❄️",

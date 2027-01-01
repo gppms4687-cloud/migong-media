@@ -256,6 +256,22 @@ def test_reel_goes_to_profile_grid(world, platform):
     assert platform.posts("InstagramClient", "/media")[-1]["share_to_feed"] == "false"
 
 
+def test_owner_directed_reel_off_grid(world, platform):
+    source = world()
+    H.stage(source, world.media, MONDAY)
+    folder = staged(world, source)
+    post = H.read_json(folder / "post.json")
+    post["reel"]["share_to_feed"] = False
+    H.dump(folder / "post.json", post)
+    marker = H.read_json(folder / "handoff.json")
+    marker["sha256"]["post.json"] = H.digest(folder / "post.json")
+    H.dump(folder / "handoff.json", marker)
+    H.verify(folder, MONDAY)
+    go(folder)
+    created = platform.posts("InstagramClient", "/media")
+    assert [p["share_to_feed"] for p in created] == ["false"]
+
+
 def test_threads_follows_single_instagram_id(world, platform):
     for fmt, now, key in (("reel", MONDAY, "ig_reel"), ("carousel", TUESDAY, "ig_carousel")):
         source = world(fmt)
