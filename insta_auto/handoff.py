@@ -843,7 +843,7 @@ def publish_companion(folder, post, settings):
     print(f"{folder.name}: threads={parent} reply={done.get('threads_reply', '-')}")
 
 
-def publish(folder, live, now, allow_scheduled=False, *, allow_reel_recovery=False):
+def publish(folder, live, now, allow_scheduled=False, *, allow_reel_recovery=False, publish_now=False):
     marker, post = verify(folder, now, check_expiry=False)
     state = pipeline._state()
     done = state.get(folder.name, {})
@@ -858,7 +858,9 @@ def publish(folder, live, now, allow_scheduled=False, *, allow_reel_recovery=Fal
     require(not (folder / WITHDRAWN).exists(), "The owner has withdrawn this post")
     check_window(marker["mode"], parse_time(marker["approved_at"]), pipeline.slot_time(post), now)
     if marker["mode"] == "scheduled":
-        require(allow_scheduled and pipeline.slot_time(post) <= now, "Scheduled post not due")
+        # publish_now: the owner asked for this already-approved bundle to go up immediately
+        # (manual dispatch --now). Everything else, including approval window, is unchanged.
+        require(allow_scheduled and (publish_now or pipeline.slot_time(post) <= now), "Scheduled post not due")
     recover = marker.get("schema") == 1 and not marker.get("growth_format") and allow_reel_recovery and bool(done.get("ig_carousel")) and not done.get("ig_reel")
     require(not any(done.values()) or recover, "Partial or ambiguous prior publication; reconcile manually")
     if not live:
@@ -933,6 +935,8 @@ def main(argv=None):
             a.add_argument("after")
         if name == "one":
             a.add_argument("folder", type=Path)
+            a.add_argument("--now", action="store_true",
+                           help="소유자 지시로 승인된 예약 글 1건을 예약 시각 전에 지금 게시")
     args = p.parse_args(argv)
     if args.cmd == "stage":
         print("staged" if stage(args.source.resolve()) else "already staged; no change")
@@ -973,7 +977,11 @@ def main(argv=None):
             # originating push may reconcile. Scheduled runs never retry partial work.
             explicit = (args.cmd == "one" or (args.cmd == "changes" and marker["mode"] == "immediate" and len(folders) == 1
                         and int(os.environ.get("GITHUB_RUN_ATTEMPT", "1")) > 1))
-            publish(folder, args.live, now, allow_scheduled=True, allow_reel_recovery=explicit)
+            # --now or an explicit manual workflow dispatch of this exact folder (post input)
+            # means the owner asked for it to go up immediately.
+            manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+            publish(folder, args.live, now, allow_scheduled=True, allow_reel_recovery=explicit,
+                    publish_now=(args.cmd == "one" and (bool(getattr(args, "now", False)) or manual)))
         except Exception as e:
             # Don't print request URLs, credentials, or private file content.
             print(f"{folder.name}: held ({type(e).__name__})")

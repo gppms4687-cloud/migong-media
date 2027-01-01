@@ -408,3 +408,44 @@ def test_withdrawal_after_publishing_is_reported(world, platform):
     go(staged(world, folder))
     withdraw(world, folder)
     assert H.sync(world.topics, world.media, MONDAY) == 1
+
+
+def test_owner_now_dispatch_publishes_approved_bundle_before_its_slot(world, platform):
+    source = world()  # slot 2026-12-28 21:00
+    H.stage(source, world.media, MONDAY)
+    public = staged(world, source)
+    early = MONDAY - timedelta(hours=5)
+    with pytest.raises(ValueError, match="Scheduled post not due"):
+        H.publish(public, True, early, allow_scheduled=True)
+    H.publish(public, True, early, allow_scheduled=True, publish_now=True)
+    row = P._state()["gpt-" + source.name]
+    assert row["ig_reel"] and row["threads"]
+    calls = len(platform.calls)
+    # Already complete, so the original slot cannot publish the same bundle again.
+    H.publish(public, True, MONDAY, allow_scheduled=True)
+    assert len(platform.calls) == calls
+
+
+def test_now_flag_only_comes_from_explicit_one_dispatch(world, monkeypatch):
+    source = world()
+    H.stage(source, world.media, MONDAY)
+    public = staged(world, source)
+    seen = []
+    monkeypatch.setattr(H, "publish", lambda folder, *a, **k: seen.append(k))
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return MONDAY
+    monkeypatch.setattr(H, "datetime", Clock)
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    assert H.main(["one", str(public), "--now"]) == 0
+    assert seen[-1]["publish_now"] is True
+    assert H.main(["one", str(public)]) == 0
+    assert seen[-1]["publish_now"] is False
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")  # explicit manual dispatch of this folder
+    assert H.main(["one", str(public)]) == 0
+    assert seen[-1]["publish_now"] is True
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    assert H.main(["one", str(public)]) == 0
+    assert seen[-1]["publish_now"] is False

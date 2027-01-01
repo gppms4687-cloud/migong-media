@@ -29,3 +29,22 @@ class CheckPublication(unittest.TestCase):
         recent["data"][1]["media_product_type"] = "FEED"
         self.assertFalse(verify_receipts(row, "Instagram", recent))
         self.assertFalse(verify_receipts({}, "Threads", {"data":[]}))
+
+
+class OwnFootageReceipts(unittest.TestCase):
+    def test_own_reel_receipt_needs_only_the_reel(self):
+        row = {"ig_reel": "2", "threads": "3"}
+        recent = {"data": [
+            {"id": "2", "permalink": "https://www.instagram.com/reel/def/", "timestamp": "2026-12-29T00:00:00+0000",
+             "media_type": "VIDEO", "media_product_type": "REELS"},
+        ]}
+        self.assertTrue(verify_receipts(row, "Instagram", recent, own_format="reel"))
+        self.assertFalse(verify_receipts(row, "Instagram", recent))
+
+    def test_own_carousel_receipt_needs_only_the_carousel(self):
+        row = {"ig_carousel": "1"}
+        recent = {"data": [
+            {"id": "1", "permalink": "https://www.instagram.com/p/abc/", "timestamp": "2026-12-29T00:00:00+0000",
+             "media_type": "CAROUSEL_ALBUM", "media_product_type": "FEED"},
+        ]}
+        self.assertTrue(verify_receipts(row, "Instagram", recent, own_format="carousel"))
